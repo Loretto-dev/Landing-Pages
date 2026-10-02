@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OnV Pisos | Radier e Pisos de Concreto com Acabamento Mecanizado</title>
+  <meta name="description" content="Radier e pisos de concreto com acabamento mecanizado para lojas, galpões, clínicas, escritórios e residências. Mais resistência, maior planicidade e execução mais rápida. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#16233F">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="OnV Pisos — O começo de algo sólido">
+  <meta property="og:description" content="Radier e pisos de concreto com acabamento mecanizado. Faça seu orçamento pelo WhatsApp.">
+  <meta property="og:image" content="assets/radier-detalhe.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/radier-hero.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "OnV — Obra no Varejo | Pisos de Concreto e Radier",
+    "description": "Pisos de concreto e radier com acabamento mecanizado. Construção e reforma de lojas de varejo, galpões, clínicas e escritórios.",
+    "telephone": ["+55-16-99131-2269", "+55-11-98206-7199"],
+    "email": "contato@obranovarejo.com.br",
+    "url": "https://obranovarejo.com.br",
+    "logo": "assets/logo.svg",
+    "image": "assets/radier-detalhe.jpg",
+    "slogan": "Sua obra em boas mãos",
+    "founder": {
+      "@type": "Person",
+      "name": "Francisco José Junqueira",
+      "jobTitle": "Engenheiro",
+      "sameAs": "https://www.linkedin.com/in/francisco-jos%C3%A9-junqueira-88132542/"
+    },
+    "sameAs": ["https://www.instagram.com/onvpisos/"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #16233F;
+      --navy-900: #0D162B;
+      --navy-700: #22325A;
+      --red: #E1251B;
+      --red-700: #BE1B12;
+      --orange: #F29A2E;
+      --paper: #F5F4F1;
+      --white: #FFFFFF;
+      --ink: #17203A;
+      --muted: #5A6278;
+      --line: #E2E1DC;
+      --wa: #1FAF52;
+      --wa-700: #168C41;
+      --radius: 14px;
+      --shadow: 0 18px 50px -20px rgba(13, 22, 43, .35);
+      --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; letter-spacing: .005em; text-transform: uppercase; }
+    p { margin: 0; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    .accent { color: var(--red); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--orange); border-radius: 2px; }
+    .section { padding: 96px 0; }
+    .section-head { max-width: 720px; margin-bottom: 52px; }
+    .section-head h2 { font-size: clamp(32px, 4.4vw, 50px); margin: 14px 0 16px; color: var(--navy); }
+    .section-head p { color: var(--muted); font-size: 18px; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 14px 26px;
+      border-radius: 10px; border: 2px solid transparent;
+      font: 700 16px/1.2 var(--font-body); text-decoration: none; text-align: center;
+      cursor: pointer; transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease, border-color .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 12px 28px -12px rgba(31,175,82,.7); }
+    .btn-wa:hover { background: var(--wa-700); }
+    .btn-ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
+    .btn-ghost:hover { background: var(--navy); color: #fff; }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-light:hover { background: var(--paper); }
+    .btn-lg { min-height: 60px; padding: 16px 30px; font-size: 17px; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand svg { width: 52px; height: 44px; flex: none; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-text strong { font-family: var(--font-display); font-size: 21px; color: var(--navy); text-transform: uppercase; letter-spacing: .01em; }
+    .brand-text span { font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink); }
+    .nav a:hover { color: var(--red); }
+    .header .btn { min-height: 46px; padding: 10px 18px; font-size: 15px; }
+
+    /* Hero */
+    .hero { position: relative; background: #fff; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); max-height: 900px; }
+    .hero-copy { padding: 72px 48px 72px 0; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+    .hero h1 { font-size: clamp(44px, 6.6vw, 88px); color: var(--navy); margin: 18px 0 6px; }
+    .hero h1 .accent { display: block; }
+    .hero .rule { width: 92px; height: 5px; background: var(--orange); border-radius: 3px; margin: 22px 0 24px; }
+    .hero-lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 560px; }
+    .hero-lead strong { color: var(--ink); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: var(--navy); }
+    .hero-proof li { display: flex; align-items: center; gap: 8px; }
+    .hero-proof svg { width: 20px; height: 20px; color: var(--wa); flex: none; }
+
+    .hero-media { position: relative; }
+    .hero-photo, .hero-edge {
+      position: absolute; top: 0; bottom: 0; left: 0;
+      right: calc(-1 * (max(0px, (100vw - var(--container)) / 2) + 24px));
+    }
+    .hero-photo { z-index: 1; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%, 10% 52%); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+    .hero-edge {
+      background: linear-gradient(to bottom, var(--red) 0 52%, var(--navy) 52%);
+      clip-path: polygon(calc(18% - 16px) 0, 100% 0, 100% 100%, -16px 100%, calc(10% - 16px) 52%);
+    }
+    .hero-badge {
+      position: absolute; right: 0; bottom: 40px; z-index: 3;
+      background: var(--navy); color: #fff; padding: 20px 26px 20px 30px;
+      font-family: var(--font-display); text-transform: uppercase; font-size: 19px; line-height: 1.3; letter-spacing: .02em;
+      border-left: 6px solid var(--red);
+      box-shadow: var(--shadow);
+    }
+    .hero-badge b { color: #FF5A50; font-weight: 600; }
+
+    /* Clientes */
+    .clients { background: var(--navy); color: #fff; padding: 34px 0; }
+    .clients .container { display: flex; align-items: center; gap: 36px; }
+    .clients-title { flex: none; max-width: 210px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #C5CCDD; line-height: 1.45; }
+    .clients-title b { color: var(--orange); }
+    .marquee { overflow: hidden; flex: 1; min-width: 0; width: 100%; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track { display: flex; gap: 56px; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee-track span { font-family: var(--font-display); font-size: 28px; font-weight: 600; text-transform: uppercase; color: #fff; opacity: .82; white-space: nowrap; letter-spacing: .03em; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Vantagens */
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .benefit {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px 26px; position: relative; overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .benefit:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .benefit::after { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--red) 0 60%, var(--orange) 60%); }
+    .benefit .icon { width: 56px; height: 56px; border-radius: 12px; background: #FDECEB; color: var(--red); display: grid; place-items: center; margin-bottom: 20px; }
+    .benefit .icon svg { width: 30px; height: 30px; }
+    .benefit h3 { font-size: 22px; color: var(--navy); margin-bottom: 10px; }
+    .benefit p { color: var(--muted); font-size: 16px; }
+
+    /* Serviços */
+    .services { background: #fff; }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .service {
+      display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start;
+      padding: 30px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line);
+    }
+    .service .num { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--orange); font-weight: 700; }
+    .service h3 { font-size: 24px; color: var(--navy); margin-bottom: 10px; }
+    .service p { color: var(--muted); font-size: 16px; }
+    .service ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .service li { display: flex; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .service li::before { content: "✓"; color: var(--red); font-weight: 800; }
+    .service-feature { grid-column: 1 / -1; grid-template-columns: 1.1fr .9fr; padding: 0; overflow: hidden; background: var(--navy); border: 0; color: #fff; }
+    .service-feature .body { padding: 40px; display: grid; grid-template-columns: auto 1fr; gap: 20px; }
+    .service-feature h3 { color: #fff; font-size: 30px; }
+    .service-feature p { color: #C5CCDD; }
+    .service-feature li { color: #fff; }
+    .service-feature li::before { color: var(--orange); }
+    .service-feature img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+
+    /* Processo */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; position: relative; }
+    .step { position: relative; padding-top: 70px; }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; top: 0; left: 0; width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--navy); color: #fff;
+      font-family: var(--font-display); font-size: 22px; font-weight: 600;
+      box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--line);
+    }
+    .step:not(:last-child)::after { content: ""; position: absolute; top: 26px; left: 66px; right: -6px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+    .step h3 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 16px; }
+    .steps-cta { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .steps-cta small { color: var(--muted); font-size: 15px; }
+
+    /* Engenheiro */
+    .engineer { background: var(--navy-900); color: #fff; position: relative; overflow: hidden; }
+    .engineer::before { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border: 60px solid rgba(242,154,46,.08); border-radius: 50%; }
+    .engineer-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; position: relative; }
+    .engineer-card {
+      background: linear-gradient(160deg, var(--navy-700), var(--navy));
+      border-radius: 18px; padding: 40px 34px; border: 1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .engineer-card .avatar { width: 116px; height: 116px; margin: 0 auto 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(255,255,255,.1); }
+    .engineer-card .avatar svg { width: 76px; height: 64px; }
+    .engineer-card h3 { font-size: 26px; }
+    .engineer-card .role { color: var(--orange); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin: 8px 0 22px; }
+    .engineer-card .links { display: grid; gap: 10px; }
+    .engineer-card a.link { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,.07); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .15s; }
+    .engineer-card a.link:hover { background: rgba(255,255,255,.14); }
+    .engineer-card a.link svg { width: 18px; height: 18px; }
+    .engineer h2 { font-size: clamp(34px, 4.4vw, 54px); margin: 14px 0 20px; }
+    .engineer .lead { color: #C5CCDD; font-size: 18px; margin-bottom: 26px; }
+    .checks { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+    .checks li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+    .checks svg { width: 22px; height: 22px; color: var(--orange); flex: none; margin-top: 2px; }
+
+    /* Formulário */
+    .quote-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+    .quote-aside h2 { font-size: clamp(34px, 4.4vw, 52px); color: var(--navy); margin: 14px 0 18px; }
+    .quote-aside p { color: var(--muted); font-size: 18px; margin-bottom: 26px; }
+    .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .contact-list a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); text-decoration: none; font-weight: 600; transition: border-color .15s, transform .15s; }
+    .contact-list a:hover { border-color: var(--navy); transform: translateX(3px); }
+    .contact-list .ci { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--paper); color: var(--navy); }
+    .contact-list .ci svg { width: 22px; height: 22px; }
+    .contact-list small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
+    .form {
+      background: #fff; border-radius: 18px; padding: 36px; box-shadow: var(--shadow); border-top: 6px solid var(--red);
+    }
+    .form h3 { font-size: 26px; color: var(--navy); margin-bottom: 6px; }
+    .form > p { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: grid; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%; font: 500 16px/1.4 var(--font-body); color: var(--ink);
+      padding: 14px 14px; border-radius: 10px; border: 1.5px solid #D4D6DD; background: #FBFBFA;
+      transition: border-color .15s, box-shadow .15s; appearance: none; -webkit-appearance: none;
+    }
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316233F' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 42px; }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(22,35,63,.12); background: #fff; }
+    .field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--red); }
+    .form .btn { width: 100%; margin-top: 6px; }
+    .form-note { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); margin-top: 14px; }
+    .form-note svg { width: 16px; height: 16px; }
+
+    /* FAQ */
+    .faq { background: #fff; }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
+    .faq-list { display: grid; gap: 12px; }
+    details { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); overflow: hidden; }
+    details[open] { background: #fff; border-color: #CBD0DB; box-shadow: 0 10px 30px -18px rgba(13,22,43,.35); }
+    summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 22px; font-weight: 700; font-size: 17px; color: var(--navy); position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 12px; height: 12px; border-right: 2.5px solid var(--red); border-bottom: 2.5px solid var(--red); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+    details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+    details .answer { padding: 0 22px 22px; color: var(--muted); font-size: 16px; }
+
+    /* CTA final */
+    .final-cta { background: var(--red); color: #fff; position: relative; overflow: hidden; padding: 88px 0; }
+    .final-cta::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 0 58%, rgba(13,22,43,.22) 58% 70%, var(--navy) 70%); }
+    .final-cta .container { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+    .final-cta h2 { font-size: clamp(34px, 4.8vw, 58px); }
+    .final-cta h2 span { color: var(--navy-900); }
+    .final-cta p { font-size: 19px; margin-top: 16px; color: #FFE4E1; max-width: 560px; }
+    .final-cta .actions { display: grid; gap: 12px; justify-items: stretch; }
+    .final-cta .btn-light svg { color: var(--wa); }
+
+    /* Rodapé */
+    .footer { background: var(--navy-900); color: #AEB6C9; padding: 56px 0 110px; font-size: 15px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+    .footer .brand-text strong { color: #fff; }
+    .footer h4 { color: #fff; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 14px; }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: #fff; }
+    .footer .tagline { margin-top: 16px; max-width: 340px; }
+    .footer .copy { border-top: 1px solid rgba(255,255,255,.08); margin-top: 40px; padding-top: 22px; font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* WhatsApp flutuante + barra mobile */
+    .wa-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      width: 64px; height: 64px; border-radius: 50%; background: var(--wa); color: #fff;
+      display: grid; place-items: center; box-shadow: 0 14px 32px -10px rgba(31,175,82,.8);
+      transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.06); }
+    .wa-float svg { width: 34px; height: 34px; }
+    .wa-float::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wa); animation: pulse 2.2s ease-out infinite; }
+    @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+    .mobile-bar { display: none; }
+
+    /* Animações de entrada */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .marquee-track, .wa-float::after { animation: none; }
+      .marquee-track { flex-wrap: wrap; width: auto; gap: 18px 36px; }
+      .marquee-track [aria-hidden="true"] { display: none; }
+    }
+
+    /* Responsivo */
+    @media (max-width: 1080px) {
+      .nav a:not(.btn) { display: none; }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+      .step:nth-child(2)::after { display: none; }
+    }
+    @media (max-width: 900px) {
+      body { font-size: 16px; }
+      .section { padding: 72px 0; }
+      .hero-grid { grid-template-columns: 1fr; min-height: 0; max-height: none; }
+      .hero-copy { padding: 48px 0 40px; }
+      .hero-media { height: 340px; margin: 0 -24px; }
+      .hero-photo { right: 0; clip-path: polygon(0 12%, 50% 0, 100% 12%, 100% 100%, 0 100%); }
+      .hero-photo img { object-position: center 70%; }
+      .hero-edge { display: none; }
+      .hero-badge { bottom: 22px; font-size: 16px; padding: 14px 18px 14px 20px; }
+      .clients .container { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .clients-title { max-width: none; }
+      .services-grid, .engineer-grid, .quote-grid, .faq-grid, .final-cta .container, .footer-grid { grid-template-columns: 1fr; }
+      .service-feature { grid-template-columns: 1fr; }
+      .service-feature img { min-height: 220px; max-height: 280px; }
+      .engineer-grid { gap: 40px; }
+      .final-cta::before { background: linear-gradient(170deg, transparent 0 62%, var(--navy) 62%); }
+      .wa-float { display: none; }
+      .mobile-bar {
+        display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,.97); border-top: 1px solid var(--line);
+        box-shadow: 0 -10px 30px -15px rgba(13,22,43,.35);
+        transform: translateY(110%); transition: transform .3s ease;
+      }
+      .mobile-bar.is-visible { transform: none; }
+      .mobile-bar .btn { min-height: 50px; padding: 10px 14px; font-size: 15px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .hero-media { margin: 0 -16px; height: 300px; }
+      .header .container { height: 64px; }
+      html { scroll-padding-top: 72px; }
+      .brand svg { width: 44px; height: 38px; }
+      .brand-text strong { font-size: 18px; }
+      .brand-text span { font-size: 9px; }
+      .header .btn span { display: none; }
+      .header .btn { padding: 10px 12px; min-height: 44px; }
+      .hero-ctas .btn { width: 100%; }
+      .benefits-grid, .steps { grid-template-columns: 1fr; }
+      .step { padding-top: 0; padding-left: 72px; min-height: 52px; }
+      .step::after { display: none !important; }
+      .service { grid-template-columns: 1fr; gap: 8px; padding: 24px; }
+      .service-feature { padding: 0; }
+      .service-feature .body { grid-template-columns: 1fr; padding: 28px 24px; gap: 8px; }
+      .checks { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .form { padding: 26px 20px; }
+      .engineer-card { padding: 32px 22px; }
+      .marquee-track span { font-size: 22px; }
+      .steps-cta .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 120 100">
+        <polygon fill="#16233F" points="2,34 24,34 52,90 45,100"/>
+        <polygon fill="#E1251B" points="42,52 63,16 84,52 71,52 56,98 46,98 56,52"/>
+        <polygon fill="#F29A2E" points="74,48 90,6 118,6 115,17 97,17 85,48"/>
+      </symbol>
+      <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.83 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.66-1.74A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.17 29 16S23.2 3 16.04 3Zm0 23.8c-1.98 0-3.9-.53-5.6-1.53l-.4-.24-3.95 1.03 1.05-3.85-.26-.4A10.77 10.77 0 0 1 5.23 16c0-5.96 4.85-10.8 10.81-10.8 5.95 0 10.77 4.84 10.77 10.8 0 5.96-4.82 10.8-10.77 10.8Zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.21.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.32-.38.49-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.55-.73-.56h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.78.25 1.48.21 2.04.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.7 2.7L16.5 9"/></g></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+    </defs>
+  </svg>
+
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="#topo" aria-label="OnV — Obras no Varejo, início">
+        <svg aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="brand-text"><strong>Obras no Varejo</strong><span>Pisos de concreto & radier</span></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#vantagens">Vantagens</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#engenheiro">Engenheiro</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="btn btn-wa" href="https://wa.me/5516991312269?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20piso%20de%20concreto%2Fradier." target="_blank" rel="noopener" data-cta="header">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg><span>Orçamento no WhatsApp</span>
+          <span class="sr-only">Abrir WhatsApp</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Pisos de concreto & radier</span>
+          <h1>O começo de algo <span class="accent">sólido.</span></h1>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="hero-lead">
+            Radier e pisos de concreto com <strong>acabamento mecanizado</strong> para lojas, galpões, clínicas, escritórios e residências.
+            <strong>Mais resistência, maior planicidade e execução mais rápida</strong> — com engenheiro responsável acompanhando a sua obra.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-wa btn-lg" href="#orcamento" data-cta="hero-form">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg>
+              Quero meu orçamento
+            </a>
+            <a class="btn btn-ghost btn-lg" href="tel:+5516991312269" data-cta="hero-call">
+              <svg aria-hidden="true"><use href="#i-phone"/></svg>
+              (16) 99131-2269
+            </a>
+          </div>
+          <ul class="hero-proof">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Atendimento direto com o engenheiro</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Orçamento pelo WhatsApp</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Atendimento na região</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-edge" aria-hidden="true"></div>
+          <div class="hero-photo">
+            <img src="assets/radier-hero.jpg" alt="Laje de radier em concreto recém-executada, com acabamento liso, ao pôr do sol" width="390" height="1120" fetchpriority="high">
+          </div>
+          <p class="hero-badge">Radier é <b>fundação.</b><br>É <b>segurança.</b><br>É <b>tranquilidade.</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="clients" aria-label="Marcas atendidas">
+      <div class="container">
+        <p class="clients-title">Marcas que já confiaram suas obras à <b>Obra no Varejo</b></p>
+        <div class="marquee">
+          <div class="marquee-track">
+            <span>Subway</span><span>Bob's</span><span>Domino's</span><span>Giraffas</span><span>Spoleto</span><span>Gendai</span><span>Milano</span><span>Samara</span><span>Sniper</span>
+            <span aria-hidden="true">Subway</span><span aria-hidden="true">Bob's</span><span aria-hidden="true">Domino's</span><span aria-hidden="true">Giraffas</span><span aria-hidden="true">Spoleto</span><span aria-hidden="true">Gendai</span><span aria-hidden="true">Milano</span><span aria-hidden="true">Samara</span><span aria-hidden="true">Sniper</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VANTAGENS -->
+    <section class="section" id="vantagens">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Por que radier e piso mecanizado</span>
+          <h2>Uma base que <span class="accent">não te dá dor de cabeça</span> depois</h2>
+          <p>Piso mal executado vira trinca, desnível e retrabalho. A gente resolve isso na origem — com concreto bem dosado, nivelamento preciso e acabamento feito por máquina.</p>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Mais resistência</h3>
+            <p>Concreto armado e adensado para suportar carga, tráfego e uso intenso por muitos anos.</p>
+          </article>
+          <article class="benefit reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="12" cy="12" r="1.6"/><path d="M6 8v3M18 8v3"/></svg></div>
+            <h3>Maior planicidade</h3>
+            <p>Superfície nivelada e uniforme, pronta para receber revestimento, prateleiras ou máquinas.</p>
+          </article>
+          <article class="benefit reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <h3>Execução mais rápida</h3>
+            <p>Acabamento mecanizado e equipe organizada: sua obra avança e você abre as portas antes.</p>
+          </article>
+          <article class="benefit reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg></div>
+            <h3>Base ideal para sua obra</h3>
+            <p>No radier, fundação e contrapiso nascem juntos: menos etapas, menos material e mais segurança.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section services" id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">O que fazemos</span>
+          <h2>Do radier à <span class="accent">loja pronta</span></h2>
+          <p>Especialistas em pisos de concreto e radier, com experiência em construção e reforma de lojas de varejo, galpões, clínicas e escritórios.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service service-feature reveal">
+            <div class="body">
+              <span class="num">01</span>
+              <div>
+                <h3>Radier</h3>
+                <p>Fundação em laje de concreto armado que distribui o peso da construção por toda a área — e já entrega o piso nivelado. Solução sólida, durável e segura para a base do seu projeto.</p>
+                <ul>
+                  <li>Fundação e piso em uma única etapa</li>
+                  <li>Ideal para casas, galpões e salões comerciais</li>
+                  <li>Menos escavação e obra mais limpa</li>
+                </ul>
+              </div>
+            </div>
+            <img src="assets/radier-detalhe.jpg" alt="Detalhe da borda de um radier de concreto com arranques de aço" width="490" height="690" loading="lazy">
+          </article>
+
+          <article class="service reveal">
+            <span class="num">02</span>
+            <div>
+              <h3>Piso de concreto mecanizado</h3>
+              <p>Piso de concreto com acabamento por máquina (alisadora), garantindo superfície lisa, resistente e de fácil limpeza.</p>
+              <ul>
+                <li>Galpões, depósitos e garagens</li>
+                <li>Áreas comerciais e industriais</li>
+                <li>Acabamento uniforme, sem emendas visíveis</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service reveal">
+            <span class="num">03</span>
+            <div>
+              <h3>Construção e reforma de lojas</h3>
+              <p>A experiência da <strong>Obra no Varejo</strong> em lojas de grandes redes, aplicada à sua obra comercial.</p>
+              <ul>
+                <li>Obra rápida</li>
+                <li>Com qualidade</li>
+                <li>Dentro do seu orçamento</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Seu orçamento em <span class="accent">4 passos simples</span></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <h3>Chame no WhatsApp</h3>
+            <p>Conte o tipo de obra, a cidade e a área aproximada em m².</p>
+          </div>
+          <div class="step reveal">
+            <h3>Avaliação técnica</h3>
+            <p>O engenheiro analisa seu projeto e indica a melhor solução para o solo e o uso.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Orçamento claro</h3>
+            <p>Você recebe a proposta com escopo e prazo definidos, sem surpresas.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Execução e entrega</h3>
+            <p>Equipe e equipamentos na obra, com acabamento mecanizado e acompanhamento técnico.</p>
+          </div>
+        </div>
+        <div class="steps-cta reveal">
+          <a class="btn btn-wa btn-lg" href="#orcamento" data-cta="steps">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            Começar meu orçamento
+          </a>
+          <small>Leva menos de 1 minuto.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGENHEIRO -->
+    <section class="section engineer" id="engenheiro">
+      <div class="container engineer-grid">
+        <aside class="engineer-card reveal">
+          <div class="avatar"><svg aria-hidden="true"><use href="#i-logo"/></svg></div>
+          <h3>Eng. Francisco José Junqueira</h3>
+          <p class="role">Engenheiro responsável</p>
+          <div class="links">
+            <a class="link" href="https://www.linkedin.com/in/francisco-jos%C3%A9-junqueira-88132542/" target="_blank" rel="noopener" data-cta="linkedin">
+              <svg aria-hidden="true"><use href="#i-linkedin"/></svg> Ver perfil no LinkedIn
+            </a>
+            <a class="link" href="https://www.instagram.com/onvpisos/" target="_blank" rel="noopener" data-cta="instagram">
+              <svg aria-hidden="true"><use href="#i-insta"/></svg> @onvpisos
+            </a>
+          </div>
+        </aside>
+        <div class="reveal">
+          <span class="eyebrow">Sua obra em boas mãos</span>
+          <h2>Construímos mais que pisos. <span class="accent">Construímos confiança.</span></h2>
+          <p class="lead">
+            À frente da OnV está o <strong>Eng. Francisco José Junqueira</strong>, da Construtora Obra no Varejo — especializada na construção de lojas de varejo, galpões, clínicas e escritórios.
+            Você fala direto com quem entende de obra e assina pela qualidade do serviço.
+          </p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Responsabilidade técnica de engenharia</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Experiência com grandes redes do varejo</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Acabamento mecanizado</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Compromisso com prazo e orçamento</li>
+          </ul>
+          <a class="btn btn-wa btn-lg" href="https://wa.me/5516991312269?text=Ol%C3%A1%20Eng.%20Francisco!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20a%20minha%20obra." target="_blank" rel="noopener" data-cta="engineer">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            Falar com o engenheiro
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section class="section" id="orcamento">
+      <div class="container quote-grid">
+        <div class="quote-aside reveal">
+          <span class="eyebrow">Orçamento</span>
+          <h2>Vamos tirar sua obra do papel com uma <span class="accent">base sólida</span></h2>
+          <p>Preencha os dados ao lado e a mensagem chega pronta no nosso WhatsApp. Se preferir, fale com a gente pelos canais abaixo.</p>
+          <ul class="contact-list">
+            <li>
+              <a href="https://wa.me/5516991312269" target="_blank" rel="noopener" data-cta="contact-wa16">
+                <span class="ci" style="color:var(--wa)"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+                <span>(16) 99131-2269<small>WhatsApp e ligações</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+5511982067199" data-cta="contact-call11">
+                <span class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <span>(11) 98206-7199<small>Ligações</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:contato@obranovarejo.com.br?subject=Or%C3%A7amento%20-%20Piso%20de%20concreto%20%2F%20Radier" data-cta="contact-email">
+                <span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+                <span>contato@obranovarejo.com.br<small>E-mail</small></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="quote-form" novalidate>
+          <h3>Orçamento em 1 minuto</h3>
+          <p>Quanto mais detalhes, mais rápido e preciso será o seu orçamento.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-nome">Seu nome *</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required placeholder="Ex.: João Silva">
+            </div>
+            <div class="field">
+              <label for="f-cidade">Cidade da obra *</label>
+              <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" required placeholder="Ex.: Ribeirão Preto">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-tipo">Tipo de serviço *</label>
+              <select id="f-tipo" name="tipo" required>
+                <option value="" selected disabled>Selecione</option>
+                <option>Radier (fundação + piso)</option>
+                <option>Piso de concreto mecanizado</option>
+                <option>Construção ou reforma de loja</option>
+                <option>Galpão / área industrial</option>
+                <option>Clínica ou escritório</option>
+                <option>Ainda não sei — quero orientação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-area">Área aproximada (m²)</label>
+              <input id="f-area" name="area" type="text" inputmode="numeric" placeholder="Ex.: 250">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-prazo">Quando pretende começar?</label>
+            <select id="f-prazo" name="prazo">
+              <option value="">Selecione</option>
+              <option>O quanto antes</option>
+              <option>Em até 30 dias</option>
+              <option>Em 1 a 3 meses</option>
+              <option>Só estou pesquisando</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Detalhes da obra (opcional)</label>
+            <textarea id="f-msg" name="mensagem" placeholder="Ex.: terreno já limpo, projeto pronto, uso para depósito..."></textarea>
+          </div>
+          <button class="btn btn-wa btn-lg" type="submit" data-cta="form-submit">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            Enviar e receber meu orçamento
+          </button>
+          <p class="form-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Seus dados são usados apenas para o contato sobre o orçamento.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="duvidas">
+      <div class="container faq-grid">
+        <div class="section-head reveal" style="margin-bottom:0">
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2>Tudo o que você precisa saber <span class="accent">antes de concretar</span></h2>
+          <p>Não encontrou sua dúvida? Chame no WhatsApp e responda direto com o engenheiro.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>O que é radier?</summary>
+            <div class="answer">É um tipo de fundação rasa feita com uma laje contínua de concreto armado sob toda a área da construção. Ele distribui as cargas de forma uniforme sobre o solo e, ao mesmo tempo, já funciona como contrapiso.</div>
+          </details>
+          <details>
+            <summary>Quais as vantagens do radier em relação à fundação convencional?</summary>
+            <div class="answer">Menos escavação, menos etapas e execução mais rápida, já que fundação e piso são feitos juntos. O resultado é uma base resistente e nivelada, com economia de tempo e de mão de obra. A viabilidade depende do tipo de solo e do projeto — por isso fazemos a avaliação técnica antes.</div>
+          </details>
+          <details>
+            <summary>O que é acabamento mecanizado?</summary>
+            <div class="answer">É o alisamento do concreto feito com máquina (alisadora/“bambolê”) logo após a concretagem. Ele deixa a superfície mais plana, compacta e resistente ao desgaste do que o acabamento manual, e pode até dispensar o contrapiso em muitos usos.</div>
+          </details>
+          <details>
+            <summary>Que tipos de obra vocês atendem?</summary>
+            <div class="answer">Radier e pisos de concreto para residências, galpões, depósitos e áreas comerciais, além de construção e reforma de lojas de varejo, clínicas e escritórios.</div>
+          </details>
+          <details>
+            <summary>Atendem a minha cidade?</summary>
+            <div class="answer">Atendemos na região. Informe a cidade da obra no formulário ou no WhatsApp e confirmamos a disponibilidade para o seu endereço.</div>
+          </details>
+          <details>
+            <summary>Como faço para receber um orçamento?</summary>
+            <div class="answer">É só preencher o formulário desta página ou chamar no WhatsApp (16) 99131-2269 com o tipo de obra, a cidade e a área aproximada. Se tiver projeto ou fotos do local, envie também — isso agiliza a proposta.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta">
+      <div class="container">
+        <div class="reveal">
+          <h2>Sua obra começa pela base. <span>Comece certo.</span></h2>
+          <p>Fale agora com a OnV e receba seu orçamento de radier ou piso de concreto mecanizado.</p>
+        </div>
+        <div class="actions reveal">
+          <a class="btn btn-light btn-lg" href="https://wa.me/5516991312269?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20piso%20de%20concreto%2Fradier." target="_blank" rel="noopener" data-cta="final-wa">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            Pedir orçamento no WhatsApp
+          </a>
+          <a class="btn btn-ghost btn-lg" style="color:#fff;border-color:rgba(255,255,255,.7)" href="tel:+5516991312269" data-cta="final-call">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg>
+            Ligar agora
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#topo" aria-label="Voltar ao topo">
+            <span style="background:#fff;border-radius:10px;padding:6px 8px;display:grid"><svg width="44" height="38" aria-hidden="true"><use href="#i-logo"/></svg></span>
+            <span class="brand-text"><strong>Obras no Varejo</strong><span>Pisos de concreto & radier</span></span>
+          </a>
+          <p class="tagline">Pisos de concreto & radier com acabamento mecanizado. Construção de lojas de varejo, galpões, clínicas e escritórios. Sua obra em boas mãos.</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5516991312269" target="_blank" rel="noopener" data-cta="footer-wa">WhatsApp (16) 99131-2269</a></li>
+            <li><a href="tel:+5511982067199" data-cta="footer-call11">(11) 98206-7199</a></li>
+            <li><a href="mailto:contato@obranovarejo.com.br" data-cta="footer-email">contato@obranovarejo.com.br</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Redes</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/onvpisos/" target="_blank" rel="noopener">Instagram @onvpisos</a></li>
+            <li><a href="https://www.linkedin.com/in/francisco-jos%C3%A9-junqueira-88132542/" target="_blank" rel="noopener">LinkedIn — Eng. Francisco J. Junqueira</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© <span id="year">2026</span> OnV — Obra no Varejo. Todos os direitos reservados.</span>
+        <span>Radier é fundação. É segurança. É tranquilidade.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5516991312269?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20piso%20de%20concreto%2Fradier." target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp" data-cta="float">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <a class="btn btn-ghost" href="tel:+5516991312269" data-cta="bar-call"><svg aria-hidden="true"><use href="#i-phone"/></svg>Ligar</a>
+    <a class="btn btn-wa" href="https://wa.me/5516991312269?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20piso%20de%20concreto%2Fradier." target="_blank" rel="noopener" data-cta="bar-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento</a>
+  </div>
+
+  <script>
+    (function () {
+      var WA_NUMBER = '5516991312269';
+      window.dataLayer = window.dataLayer || [];
+
+      // Rastreamento de cliques nos CTAs (pronto para Google Tag Manager / Meta Pixel)
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-cta]');
+        if (!el) return;
+        var href = el.getAttribute('href') || '';
+        var channel = href.indexOf('wa.me') > -1 ? 'whatsapp' : href.indexOf('tel:') === 0 ? 'phone' : href.indexOf('mailto:') === 0 ? 'email' : 'other';
+        window.dataLayer.push({ event: 'cta_click', cta_location: el.getAttribute('data-cta'), cta_channel: channel });
+        if (typeof window.fbq === 'function' && (channel === 'whatsapp' || channel === 'phone')) window.fbq('track', 'Contact');
+      });
+
+      // Formulário -> mensagem pronta no WhatsApp
+      var form = document.getElementById('quote-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        ['f-nome', 'f-cidade', 'f-tipo'].forEach(function (id) {
+          var f = document.getElementById(id);
+          var invalid = !f.value.trim();
+          f.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+          if (invalid && ok) { f.focus(); ok = false; }
+        });
+        if (!ok) return;
+
+        var d = new FormData(form);
+        var lines = [
+          'Olá! Vim pelo site e gostaria de um orçamento.',
+          '',
+          '*Nome:* ' + d.get('nome').trim(),
+          '*Cidade da obra:* ' + d.get('cidade').trim(),
+          '*Serviço:* ' + d.get('tipo')
+        ];
+        if (d.get('area').trim()) lines.push('*Área aproximada:* ' + d.get('area').trim() + ' m²');
+        if (d.get('prazo')) lines.push('*Início:* ' + d.get('prazo'));
+        if (d.get('mensagem').trim()) lines.push('*Detalhes:* ' + d.get('mensagem').trim());
+
+        window.dataLayer.push({ event: 'generate_lead', service_type: d.get('tipo') });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+
+        var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        var win = window.open(url, '_blank', 'noopener');
+        if (!win) window.location.href = url;
+      });
+      form.addEventListener('input', function (e) {
+        if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) e.target.setAttribute('aria-invalid', 'false');
+      });
+
+      // Revelação suave ao rolar
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Barra fixa no mobile depois do hero (esconde quando o formulário está visível)
+      var bar = document.getElementById('mobile-bar');
+      var hero = document.querySelector('.hero');
+      var quote = document.getElementById('orcamento');
+      var heroOut = false, quoteIn = false;
+      function sync() { bar.classList.toggle('is-visible', heroOut && !quoteIn); }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { heroOut = !en[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(hero);
+        new IntersectionObserver(function (en) { quoteIn = en[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(quote);
+      } else {
+        bar.classList.add('is-visible');
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
