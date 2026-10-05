@@ -3,6 +3,7 @@
 | Página | Pasta | Descrição |
 | --- | --- | --- |
 | OnV — Obra no Varejo · Pisos de Concreto & Radier ([ao vivo](https://onv-pisos.vercel.app)) | [`onv-pisos/`](onv-pisos/) | Landing page de conversão para radier e pisos de concreto com acabamento mecanizado (Eng. Francisco José Junqueira). |
+| Clínica Essencial — Harmonização Facial em Franca-SP | [`clinica-essencial/`](clinica-essencial/) | Landing page de conversão (WhatsApp) para a Clínica Essencial Estética Avançada. |
 
 ## onv-pisos
 
@@ -24,3 +25,15 @@ Para publicar, basta servir a pasta `onv-pisos/` em qualquer hospedagem estátic
 - `og:image` / JSON-LD usam caminhos relativos; troque por URLs absolutas quando o domínio final estiver definido.
 - Adicione o snippet do GTM / Meta Pixel no `<head>` se for rodar tráfego pago.
 - O texto "Atendimento na região" é genérico — vale citar as cidades atendidas.
+
+## clinica-essencial
+
+Página estática (HTML + CSS + JS puro). Visualizar: `npx serve clinica-essencial`.
+
+- CTAs, formulário, botão flutuante e barra mobile levam ao WhatsApp `(16) 99407-1646`; eventos `cta_click` / `generate_lead` no `dataLayer`.
+- Paleta e logos extraídas da identidade visual (dourado `#C0A04D`, nude `#E2CABD`, taupe `#7F6F63`).
+
+**Para ajustar antes de publicar**
+- Confirmar a lista de procedimentos (hoje: harmonização facial, contorno/volume, qualidade da pele).
+- Adicionar fotos reais da clínica/equipe e depoimentos autorizados; incluir responsável técnico e registro (CRM/CRBM etc.), conforme normas de publicidade em saúde.
+- Trocar caminhos relativos de `og:image`/JSON-LD por URLs absolutas e incluir GTM / Meta Pixel se for rodar tráfego pago.
