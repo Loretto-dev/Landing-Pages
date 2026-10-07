@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
   <title>Ana Beatriz Junqueira Munhoz Advocacia | Aposentadoria e Direito Previdenciário em Franca-SP</title>
   <meta name="description" content="Advocacia previdenciária em Franca-SP: aposentadoria, revisão de benefícios, BPC/LOAS, auxílio por incapacidade e pensão por morte. Análise do seu caso pelo WhatsApp.">
-  <meta name="theme-color" content="#0E2B26">
+  <meta name="theme-color" content="#141414">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,8 +22,9 @@
     "@type": "LegalService",
     "name": "Ana Beatriz Junqueira Munhoz Advocacia",
     "description": "Advocacia especializada em Direito Previdenciário: aposentadorias, revisões, BPC/LOAS, auxílios e pensões.",
-    "url": "http://junqadvocacia.com.br/",
-    "telephone": "+55-16-99268-4477",
+    "url": "https://junqadvocacia.com.br/",
+    "logo": "assets/logo.png",
+    "telephone": ["+55-16-99268-4477", "+55-16-3409-2363"],
     "image": "assets/ana-beatriz.webp",
     "address": {
       "@type": "PostalAddress",
@@ -39,11 +41,11 @@
 
   <style>
     :root{
-      --green:#0E2B26; --green-900:#081C19; --green-700:#173D36;
-      --gold:#C49A4A; --gold-700:#A67E32; --gold-100:#F3E8D0;
-      --cream:#FAF7F1; --white:#fff; --ink:#15211F; --muted:#5B6764; --line:#E6E0D3;
+      --green:#232323; --green-900:#141414; --green-700:#353535;
+      --gold:#E5383B; --gold-700:#B3141B; --gold-100:#F6ECEA;
+      --cream:#FAF8F7; --white:#fff; --ink:#15211F; --muted:#5B6764; --line:#E8E2E0;
       --wa:#1FAF52; --wa-700:#168C41; --radius:14px;
-      --shadow:0 18px 50px -22px rgba(8,28,25,.45);
+      --shadow:0 18px 50px -22px rgba(20,20,20,.45);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
@@ -69,6 +71,7 @@
     /* top bar */
     header{position:absolute;inset:0 0 auto 0;z-index:5;padding:18px 0}
     header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{height:62px;width:auto;background:#fff;border-radius:12px;padding:6px 12px}
     .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
     .mono{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);font-size:1.15rem}
     .brand b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.2rem;line-height:1.1}
@@ -76,15 +79,16 @@
     header .btn{padding:10px 20px;font-size:.9rem}
 
     /* hero */
-    .hero{background:radial-gradient(900px 500px at 85% 10%,rgba(196,154,74,.18),transparent 60%),linear-gradient(160deg,var(--green-900),var(--green) 60%,var(--green-700));color:#fff;padding:140px 0 80px}
+    .hero{background:radial-gradient(900px 500px at 85% 10%,rgba(229,56,59,.18),transparent 60%),linear-gradient(160deg,var(--green-900),var(--green) 60%,var(--green-700));color:#fff;padding:140px 0 80px}
     .hero-grid{display:grid;gap:48px;grid-template-columns:1.15fr .85fr;align-items:center}
     .hero h1{font-size:clamp(2.5rem,6vw,4.4rem)}
     .hero h1 em{color:var(--gold);font-style:italic}
     .hero p.sub{margin-top:20px;font-size:1.15rem;color:rgba(255,255,255,.82);max-width:54ch}
+    .hero .eyebrow,.services .eyebrow,.contact .eyebrow{color:var(--gold)}
     .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
     .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:.88rem;color:rgba(255,255,255,.75)}
     .trust span::before{content:"✓";color:var(--gold);margin-right:7px;font-weight:700}
-    .card-hero{background:rgba(255,255,255,.06);border:1px solid rgba(196,154,74,.35);border-radius:22px;padding:30px;backdrop-filter:blur(6px)}
+    .card-hero{background:rgba(255,255,255,.06);border:1px solid rgba(229,56,59,.35);border-radius:22px;padding:30px;backdrop-filter:blur(6px)}
     .card-hero h3{font-size:1.7rem;color:var(--gold)}
     .card-hero ul{list-style:none;margin:18px 0 22px;display:grid;gap:12px}
     .card-hero li{display:flex;gap:12px;font-size:.98rem;color:rgba(255,255,255,.88)}
@@ -103,7 +107,7 @@
     .services .lead{color:rgba(255,255,255,.75)}
     .svc-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:40px}
     .svc{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
-    .svc:hover{border-color:var(--gold);background:rgba(196,154,74,.07)}
+    .svc:hover{border-color:var(--gold);background:rgba(229,56,59,.07)}
     .svc h3{font-size:1.5rem;color:var(--gold);margin-bottom:8px}
     .svc p{font-size:.95rem;color:rgba(255,255,255,.78)}
     .center-cta{text-align:center;margin-top:40px}
@@ -119,7 +123,7 @@
     .about{background:var(--gold-100)}
     .about-grid{display:grid;gap:48px;grid-template-columns:.8fr 1.2fr;align-items:center}
     .portrait{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,var(--green),var(--green-700));display:grid;place-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
-    .portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(196,154,74,.5);border-radius:14px}
+    .portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(229,56,59,.5);border-radius:14px}
     .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
     .about ul{list-style:none;margin-top:22px;display:grid;gap:10px}
     .about li{padding-left:28px;position:relative}
@@ -170,7 +174,7 @@
       .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
       .portrait{max-width:300px;margin-inline:auto}
       .float{display:none}
-      .bar{display:block;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--green-900);padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(196,154,74,.4)}
+      .bar{display:block;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--green-900);padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(229,56,59,.4)}
       .bar .btn{width:100%;padding:14px}
       header .btn{display:none}
     }
@@ -182,8 +186,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Ana Beatriz Junqueira Munhoz Advocacia">
-      <span class="mono">AB</span>
-      <span><b>Ana Beatriz Junqueira Munhoz</b><small>Advocacia Previdenciária</small></span>
+      <img class="logo" src="assets/logo.png" alt="Ana Beatriz Junqueira Munhoz Advocacia" width="185" height="80">
     </a>
     <a class="btn btn-wa" data-wa="Olá, Dra. Ana Beatriz! Vim pelo site e gostaria de uma análise do meu caso." href="#contato">Falar no WhatsApp</a>
   </div>
@@ -315,7 +318,8 @@
           <p><b>Endereço:</b> Rua Miguel Elias, 2791 — Prolongamento Jardim Ângela Rosa, Franca-SP</p>
           <p><b>Atendimento:</b> Franca, Ribeirão Preto, Batatais e região (online para todo o Brasil*)</p>
           <p><b>WhatsApp:</b> <a href="https://wa.me/5516992684477" target="_blank" rel="noopener">(16) 99268-4477</a></p>
-          <p><b>Site:</b> <a href="http://junqadvocacia.com.br/" target="_blank" rel="noopener">junqadvocacia.com.br</a></p>
+          <p><b>Telefone:</b> <a href="tel:+551634092363">(16) 3409-2363</a></p>
+          <p><b>Site:</b> <a href="https://junqadvocacia.com.br/" target="_blank" rel="noopener">junqadvocacia.com.br</a></p>
         </div>
       </div>
       <form id="lead" novalidate>
