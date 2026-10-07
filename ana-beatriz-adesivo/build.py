@@ -18,8 +18,9 @@ pdfmetrics.registerFont(TTFont("Fig-B", "fonts/Figtree_wght_700.ttf"))
 WINE  = CMYKColor(0.20, 1.00, 0.95, 0.45)
 GOLD  = CMYKColor(0.00, 0.20, 0.70, 0.00)
 CREAM = CMYKColor(0.00, 0.08, 0.10, 0.00)
+BLUSH = CMYKColor(0.00, 0.14, 0.16, 0.00)
 
-GRAF_ALPHA = 0.08
+GRAF_ALPHA = 0.11
 TW, TH, BL = 85*mm, 54*mm, 3*mm
 PW, PH = TW + 2*BL, TH + 2*BL
 c = canvas.Canvas(OUT, pagesize=(PW, PH))
@@ -31,7 +32,7 @@ def spaced(x, y, text, font, size, color, tracking=0.0, align="l"):
     t = c.beginText(x, y); t.setFont(font, size); t.setFillColor(color); t.setCharSpace(tracking*size); t.textOut(text); c.drawText(t)
 
 # ---------- Página 1: FRENTE (grafismo translúcido + logo) ----------
-c.setFillColor(white); c.rect(0, 0, PW, PH, stroke=0, fill=1)
+c.setFillColor(BLUSH); c.rect(0, 0, PW, PH, stroke=0, fill=1)
 gh = PH; gw = gh*1290/547            # cobre a altura; recorta nas laterais
 c.saveState()
 p = c.beginPath(); p.rect(0, 0, PW, PH); c.clipPath(p, stroke=0, fill=0)
