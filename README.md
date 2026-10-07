@@ -3,7 +3,7 @@
 | Página | Pasta | Descrição |
 | --- | --- | --- |
 | OnV — Obra no Varejo · Pisos de Concreto & Radier ([ao vivo](https://onv-pisos.vercel.app)) | [`onv-pisos/`](onv-pisos/) | Landing page de conversão para radier e pisos de concreto com acabamento mecanizado (Eng. Francisco José Junqueira). |
-| Ana Beatriz Junqueira Munhoz Advocacia — Direito Previdenciário | [`ana-beatriz-advocacia/`](ana-beatriz-advocacia/) | Landing page de conversão para advocacia previdenciária em Franca-SP (Instagram + Google). Defina `WA_NUMBER` no script antes de publicar. |
+| Ana Beatriz Junqueira Munhoz Advocacia — Direito Previdenciário | [`ana-beatriz-advocacia/`](ana-beatriz-advocacia/) | Landing page de conversão para advocacia previdenciária em Franca-SP (Instagram + Google). |
 
 ## onv-pisos
 

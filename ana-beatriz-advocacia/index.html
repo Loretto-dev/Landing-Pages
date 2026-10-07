@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ana-beatriz.webp">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Sua aposentadoria merece uma análise séria — Ana Beatriz Junqueira Munhoz Advocacia">
   <meta property="og:description" content="Direito previdenciário em Franca-SP e região. Fale com a advogada pelo WhatsApp.">
@@ -21,6 +22,8 @@
     "name": "Ana Beatriz Junqueira Munhoz Advocacia",
     "description": "Advocacia especializada em Direito Previdenciário: aposentadorias, revisões, BPC/LOAS, auxílios e pensões.",
     "url": "http://junqadvocacia.com.br/",
+    "telephone": "+55-16-99268-4477",
+    "image": "assets/ana-beatriz.webp",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rua Miguel Elias, 2791, Prolongamento Jardim Ângela Rosa",
@@ -98,7 +101,7 @@
     .services{background:var(--green);color:#fff}
     .services h2{color:#fff}
     .services .lead{color:rgba(255,255,255,.75)}
-    .svc-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px}
+    .svc-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:40px}
     .svc{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
     .svc:hover{border-color:var(--gold);background:rgba(196,154,74,.07)}
     .svc h3{font-size:1.5rem;color:var(--gold);margin-bottom:8px}
@@ -117,7 +120,7 @@
     .about-grid{display:grid;gap:48px;grid-template-columns:.8fr 1.2fr;align-items:center}
     .portrait{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,var(--green),var(--green-700));display:grid;place-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
     .portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(196,154,74,.5);border-radius:14px}
-    .portrait span{font-family:"Cormorant Garamond",serif;font-size:7rem;color:var(--gold);font-weight:700}
+    .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
     .about ul{list-style:none;margin-top:22px;display:grid;gap:10px}
     .about li{padding-left:28px;position:relative}
     .about li::before{content:"✓";position:absolute;left:0;color:var(--gold-700);font-weight:700}
@@ -267,7 +270,7 @@
 
   <section id="sobre" class="about">
     <div class="wrap about-grid">
-      <div class="portrait" role="img" aria-label="Monograma Ana Beatriz"><span>AB</span></div>
+      <div class="portrait"><img src="assets/ana-beatriz.webp" alt="Dra. Ana Beatriz Junqueira Munhoz, advogada previdenciarista" width="1000" height="1000" loading="lazy"></div>
       <div>
         <span class="eyebrow">Sobre a advogada</span>
         <h2>Ana Beatriz Junqueira Munhoz</h2>
@@ -290,7 +293,7 @@
       <h2>Acompanhe e conheça o trabalho</h2>
       <p class="lead">Informação previdenciária gratuita no Instagram e avaliações de clientes no Google.</p>
       <div class="social-grid">
-        <a class="social" href="https://www.instagram.com/sobreaposentadoria?stkn=MTloMGhmM2wybnFr" target="_blank" rel="noopener" data-track="instagram">
+        <a class="social" href="https://www.instagram.com/sobreaposentadoria" target="_blank" rel="noopener" data-track="instagram">
           <span class="ic ig"><svg class="ico" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.500A4.500 4.500 0 1112 16.500 4.500 4.500 0 0112 7.500zm0 2A2.500 2.500 0 1012 14.500 2.500 2.500 0 0012 9.500zM17.500 6a1 1 0 110 2 1 1 0 010-2z"/></svg></span>
           <span><b>@sobreaposentadoria</b><small>Dicas e novidades sobre aposentadoria</small></span>
         </a>
@@ -311,6 +314,7 @@
         <div class="info">
           <p><b>Endereço:</b> Rua Miguel Elias, 2791 — Prolongamento Jardim Ângela Rosa, Franca-SP</p>
           <p><b>Atendimento:</b> Franca, Ribeirão Preto, Batatais e região (online para todo o Brasil*)</p>
+          <p><b>WhatsApp:</b> <a href="https://wa.me/5516992684477" target="_blank" rel="noopener">(16) 99268-4477</a></p>
           <p><b>Site:</b> <a href="http://junqadvocacia.com.br/" target="_blank" rel="noopener">junqadvocacia.com.br</a></p>
         </div>
       </div>
@@ -363,8 +367,7 @@
 <div class="bar"><a class="btn btn-wa" data-wa="Olá, Dra. Ana Beatriz! Vim pelo site e gostaria de atendimento." href="#contato">Falar com a advogada no WhatsApp</a></div>
 
 <script>
-  // >>> AJUSTAR: número de WhatsApp da advogada (DDI+DDD+número, só dígitos). Ex.: 5516999999999
-  const WA_NUMBER = "";
+    const WA_NUMBER = "5516992684477";
 
   document.getElementById("y").textContent = new Date().getFullYear();
 
