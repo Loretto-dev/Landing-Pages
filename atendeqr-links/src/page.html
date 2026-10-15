@@ -1,0 +1,333 @@
+<style>
+/* Layout: coluna de celular de até 460px. Topo Petróleo com logo, foto no balão do símbolo e ações; corpo Nuvem com fichas brancas; rodapé Petróleo com o símbolo. Visual claro único, paleta da marca atendeQR. */
+:root{
+  --petroleo:#0B2A33; --petroleo-2:#123B47; --petroleo-line:rgba(251,248,244,.14);
+  --manga:#FF9F2E; --manga-escura:#9C5200; --manga-soft:#FFE9CF;
+  --nuvem:#FBF8F4; --card:#FFFFFF; --ardosia:#3E5A60; --borda:rgba(11,42,51,.10);
+  --turquesa:#2EC4B6; --turquesa-escura:#0F8B7F;
+  --f-display:"Bricolage Grotesque", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:20px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--nuvem)}
+body{margin:0;color:var(--petroleo);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+h1,h2{margin:0;font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.col{max-width:460px;margin-inline:auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+:focus-visible{outline:3px solid var(--manga);outline-offset:3px;border-radius:12px}
+.light :focus-visible{outline-color:var(--manga-escura)}
+
+/* Topo */
+.top{background:var(--petroleo);color:var(--nuvem);border-radius:0 0 32px 32px}
+.top .col{padding-block:22px 28px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand img{height:30px;width:auto;display:block}
+.tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--manga)}
+.who{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:center}
+.photo{width:116px;height:116px;display:block}
+.who-text{min-width:0;display:flex;flex-direction:column;gap:6px}
+.who h1{font-size:34px;color:#fff}
+.role{font-weight:600;font-size:15px;line-height:1.35;color:var(--manga)}
+.pitch{font-size:16px;line-height:1.45;color:rgba(251,248,244,.86);padding-top:16px;border-top:1px solid var(--petroleo-line)}
+
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions-row.one{grid-template-columns:1fr}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;border-radius:999px;font-weight:700;font-size:16px;border:0;cursor:pointer;text-align:center;line-height:1.2}
+.btn-main{background:var(--manga);color:var(--petroleo);min-height:58px;font-size:17px}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(251,248,244,.38)}
+.phone-line{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:rgba(251,248,244,.78);font-variant-numeric:tabular-nums}
+.phone-line a{font-weight:600;color:#fff;letter-spacing:.01em}
+.phone-line svg{width:16px;height:16px;color:var(--manga)}
+
+/* Corpo */
+main.col{padding-block:28px 8px;display:flex;flex-direction:column;gap:28px}
+section{display:flex;flex-direction:column;gap:12px}
+.label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ardosia)}
+.stack{display:flex;flex-direction:column;gap:10px}
+
+.card{background:var(--card);border:1px solid var(--borda);border-radius:var(--r)}
+.chip{display:grid;grid-template-columns:44px 1fr 20px;gap:14px;align-items:center;padding:14px 16px}
+.chip .ico{width:44px;height:44px;border-radius:14px;background:var(--petroleo);color:var(--manga);display:grid;place-items:center}
+.chip-text{min-width:0;display:flex;flex-direction:column}
+.chip strong{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.chip small{font-size:14px;color:var(--ardosia);overflow-wrap:anywhere}
+.chip .go{color:var(--ardosia);width:18px;height:18px}
+
+/* Serviços */
+details.card{overflow:hidden}
+details summary{list-style:none;display:grid;grid-template-columns:1fr 36px;gap:12px;align-items:center;padding:18px 18px;cursor:pointer;border-radius:var(--r)}
+details summary::-webkit-details-marker{display:none}
+.sum-text{display:flex;flex-direction:column;gap:2px}
+.sum-text strong{font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:-.015em}
+.sum-text small{font-size:14px;color:var(--ardosia)}
+.toggle{width:36px;height:36px;border-radius:50%;background:var(--manga);color:var(--petroleo);display:grid;place-items:center}
+details[open] .toggle svg{transform:rotate(180deg)}
+.svc{list-style:none;margin:0;padding:0 10px 10px;display:flex;flex-direction:column;gap:4px}
+.svc a{display:grid;grid-template-columns:10px 1fr 18px;gap:12px;align-items:center;padding:13px 10px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.35}
+.svc a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--manga)}
+.svc a span{min-width:0}
+.svc a svg{width:18px;height:18px;color:var(--manga-escura)}
+.svc-hint{padding:0 20px 16px;font-size:13px;color:var(--ardosia)}
+
+/* Contato */
+.contact{padding:4px 16px}
+.contact-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0}
+.contact-row + .contact-row{border-top:1px solid var(--borda)}
+.contact-row div{min-width:0;display:flex;flex-direction:column}
+.contact-row small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ardosia)}
+.contact-row span{font-weight:600;font-size:16px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;user-select:all}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:var(--manga-soft);color:var(--manga-escura);font-weight:700;font-size:14px;cursor:pointer}
+.copy svg{width:16px;height:16px}
+.copy.done{background:var(--petroleo);color:#fff}
+
+/* Rodapé */
+footer{margin-top:28px;background:var(--petroleo);color:rgba(251,248,244,.82)}
+footer .col{padding-block:30px 34px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+footer img{width:44px;height:44px;display:block}
+footer p{font-size:15px;max-width:30ch}
+footer small{font-size:13px;font-weight:600;color:rgba(251,248,244,.5)}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip,.svc a,.copy,.toggle svg{transition:transform .16s ease, background-color .16s ease, box-shadow .16s ease}
+  .btn:active,.chip:active{transform:scale(.98)}
+}
+@media (hover:hover){
+  .btn-main:hover{background:#FFB45C}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--manga)}
+  a.chip:hover{border-color:rgba(11,42,51,.28)}
+  .svc a:hover{background:var(--nuvem)}
+}
+@media (max-width:360px){
+  .who{grid-template-columns:96px 1fr;gap:14px}
+  .photo{width:96px;height:96px}
+  .who h1{font-size:29px}
+  .actions-row{grid-template-columns:1fr}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1-1.5-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="col">
+    <div class="brand">
+      <img src="{{LOGO_DARK}}" alt="atendeQR" width="114" height="30">
+      <span class="tag" id="regiao">Todo o Brasil</span>
+    </div>
+
+    <div class="who">
+      <svg class="photo" viewBox="0 0 100 100" role="img" aria-label="Foto de Elivelton">
+        <defs><clipPath id="balao"><path d="M24 6H76A18 18 0 0 1 94 24V64A18 18 0 0 1 76 82H40L16 98L24 82A18 18 0 0 1 6 64V24A18 18 0 0 1 24 6Z"/></clipPath></defs>
+        <g clip-path="url(#balao)">
+          <rect width="100" height="100" fill="#123B47"/>
+          <text id="foto-inicial" x="50" y="58" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, sans-serif" font-weight="800" font-size="40" fill="#FBF8F4">E</text>
+          <image id="foto-img" x="6" y="4" width="88" height="94" preserveAspectRatio="xMidYMid slice" href=""/>
+        </g>
+        <path d="M24 6H76A18 18 0 0 1 94 24V64A18 18 0 0 1 76 82H40L16 98L24 82A18 18 0 0 1 6 64V24A18 18 0 0 1 24 6Z" fill="none" stroke="#FF9F2E" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="who-text">
+        <h1 id="nome">Elivelton</h1>
+        <p class="role" id="cargo">Especialista em Consultoria Empresarial e Tecnologia</p>
+      </div>
+    </div>
+    <p class="pitch" id="frase">Gestão de atendimento para estabelecimentos comerciais</p>
+
+    <div class="actions">
+      <a class="btn btn-main" id="btn-wa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+      <div class="actions-row" id="row2">
+        <a class="btn btn-ghost" id="btn-vcf" href="#"><svg class="i"><use href="#i-user"/></svg>Salvar contato</a>
+        <a class="btn btn-ghost" id="btn-sec" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-cal"/></svg><span id="btn-sec-label"></span></a>
+      </div>
+    </div>
+    <p class="phone-line"><svg class="i"><use href="#i-phone"/></svg><a id="tel-top" href="#">(16) 99119-6610</a></p>
+  </div>
+</header>
+
+<main class="col light">
+  <section aria-labelledby="h-svc">
+    <h2 class="label" id="h-svc">Serviços</h2>
+    <details class="card" id="servicos">
+      <summary>
+        <span class="sum-text"><strong>O que fazemos</strong><small id="svc-count"></small></span>
+        <span class="toggle" aria-hidden="true"><svg class="i"><use href="#i-down"/></svg></span>
+      </summary>
+      <ul class="svc" id="svc-list"></ul>
+      <p class="svc-hint">Toque em um serviço para conversar sobre ele no WhatsApp.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-emp" id="sec-emp">
+    <h2 class="label" id="h-emp">Empresa</h2>
+    <div class="stack" id="links-emp"></div>
+  </section>
+
+  <section aria-labelledby="h-pes" id="sec-pes">
+    <h2 class="label" id="h-pes">Elivelton</h2>
+    <div class="stack" id="links-pes"></div>
+  </section>
+
+  <section aria-labelledby="h-ctt">
+    <h2 class="label" id="h-ctt">Contato</h2>
+    <div class="card contact">
+      <div class="contact-row">
+        <div><small>Telefone e WhatsApp</small><span id="tel-txt">(16) 99119-6610</span></div>
+        <button class="copy" type="button" data-copy="tel"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
+      </div>
+      <div class="contact-row">
+        <div><small>E-mail</small><span id="mail-txt">elivelton@bravonte.com</span></div>
+        <button class="copy" type="button" data-copy="mail"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-grp" id="sec-grp" hidden>
+    <h2 class="label" id="h-grp">Grupo</h2>
+    <div class="stack" id="links-grp"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="col">
+    <img src="{{SYMBOL_DARK}}" alt="" width="44" height="44">
+    <p id="slogan">Gestão de atendimento para estabelecimentos comerciais</p>
+    <small>atendeQR</small>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI ===== */
+var NOME = "Elivelton Viveiro";
+var NOME_CURTO = "Elivelton";
+var EMPRESA = "atendeQR";
+var CARGO = "Especialista em Consultoria Empresarial e Tecnologia";
+var TELEFONE = "16991196610";               // DDD + número, só dígitos
+var EMAIL = "elivelton@bravonte.com";
+var REGIAO = "Todo o Brasil";
+var SITE_EMPRESA = "https://atendeqr.site";
+var INSTAGRAM_EMPRESA = "atendeqr";          // @ sem o arroba; vazio esconde
+var LINKEDIN_PESSOA = "eliveltonalves";      // /in/...; vazio esconde
+var INSTAGRAM_PESSOA = "eliveltonalves";     // @ sem o arroba; vazio esconde
+var SITE_GRUPO = "";                         // site do grupo / empresa-mãe; vazio esconde
+var NOME_GRUPO = "";                         // nome que aparece na ficha do grupo
+var MSG_PRINCIPAL = "Olá, " + NOME_CURTO + "! Peguei seu contato pelo cartão da " + EMPRESA + " e gostaria de conversar.";
+var BOTAO_SECUNDARIO = "";                   // ex.: "Agendar diagnóstico"; vazio esconde
+var MSG_SECUNDARIA = "";                     // mensagem do botão secundário
+var SERVICOS = [
+  "CRM para empresas que atendem clientes pelo WhatsApp",
+  "Plataforma de atendimento na mesa para bares e restaurantes",
+  "Tags/cartões/displays/placas/chaveiros com tecnologia NFC",
+  "Softwares de gestão sob medida",
+  "Sites e landing pages de alto padrão"
+];
+var VCF_URL = "{{VCF_URL}}";                 // endereço do .vcf hospedado; vazio gera o arquivo na hora
+var FOTO = "{{FOTO}}";                       // foto em data URI; vazio mostra a inicial
+/* ====================== */
+
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function wa(msg){ return "https://wa.me/55" + TELEFONE + "?text=" + encodeURIComponent(msg); }
+  function fmtTel(t){ return t.length === 11 ? "(" + t.slice(0,2) + ") " + t.slice(2,7) + "-" + t.slice(7) : t; }
+  function host(u){ return u.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+  function assunto(s){ return /^[A-ZÀ-Ú][A-ZÀ-Ú]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+  function chip(href, icon, title, sub){
+    var a = document.createElement("a");
+    a.className = "card chip"; a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span class="ico"><svg class="i"><use href="#' + icon + '"/></svg></span><span class="chip-text"><strong></strong><small></small></span><svg class="i go"><use href="#i-out"/></svg>';
+    a.querySelector("strong").textContent = title; a.querySelector("small").textContent = sub;
+    return a;
+  }
+
+  var telFmt = fmtTel(TELEFONE);
+  $("nome").textContent = NOME_CURTO;
+  $("cargo").textContent = CARGO;
+  $("regiao").textContent = REGIAO;
+  $("btn-wa").href = wa(MSG_PRINCIPAL);
+  $("tel-top").textContent = telFmt; $("tel-top").href = "tel:+55" + TELEFONE;
+  $("tel-txt").textContent = telFmt; $("mail-txt").textContent = EMAIL;
+
+  if (BOTAO_SECUNDARIO && MSG_SECUNDARIA) {
+    $("btn-sec").hidden = false; $("btn-sec-label").textContent = BOTAO_SECUNDARIO; $("btn-sec").href = wa(MSG_SECUNDARIA);
+  } else { $("row2").classList.add("one"); }
+
+  if (FOTO && FOTO.indexOf("{{") !== 0) { $("foto-img").setAttribute("href", FOTO); $("foto-inicial").remove(); }
+  else { $("foto-img").remove(); $("foto-inicial").textContent = NOME_CURTO.charAt(0); }
+
+  var list = $("svc-list");
+  SERVICOS.forEach(function(s){
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = wa("Olá, " + NOME_CURTO + "! Quero saber mais sobre " + assunto(s) + ".");
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span></span><svg class="i"><use href="#i-wa"/></svg>';
+    a.querySelector("span").textContent = s.replace(/\//g, "/\u200B");
+    li.appendChild(a); list.appendChild(li);
+  });
+  $("svc-count").textContent = SERVICOS.length + " serviços · toque para abrir";
+
+  var emp = $("links-emp");
+  if (SITE_EMPRESA) emp.appendChild(chip(SITE_EMPRESA, "i-globe", "Site da " + EMPRESA, host(SITE_EMPRESA)));
+  if (INSTAGRAM_EMPRESA) emp.appendChild(chip("https://instagram.com/" + INSTAGRAM_EMPRESA, "i-ig", "Instagram da " + EMPRESA, "@" + INSTAGRAM_EMPRESA));
+  if (!emp.children.length) $("sec-emp").hidden = true;
+
+  var pes = $("links-pes");
+  $("h-pes").textContent = NOME_CURTO;
+  if (LINKEDIN_PESSOA) pes.appendChild(chip("https://linkedin.com/in/" + LINKEDIN_PESSOA, "i-in", "LinkedIn", "linkedin.com/in/" + LINKEDIN_PESSOA));
+  if (INSTAGRAM_PESSOA) pes.appendChild(chip("https://instagram.com/" + INSTAGRAM_PESSOA, "i-ig", "Instagram", "@" + INSTAGRAM_PESSOA));
+  if (!pes.children.length) $("sec-pes").hidden = true;
+
+  if (SITE_GRUPO) {
+    $("sec-grp").hidden = false;
+    $("links-grp").appendChild(chip(SITE_GRUPO, "i-building", NOME_GRUPO || host(SITE_GRUPO), host(SITE_GRUPO)));
+  }
+
+  function vcard(){
+    var p = NOME.split(" "), last = p.length > 1 ? p.pop() : "", first = p.join(" ");
+    var l = ["BEGIN:VCARD","VERSION:3.0","N:" + last + ";" + first + ";;;","FN:" + NOME,"ORG:" + EMPRESA,"TITLE:" + CARGO,
+      "TEL;TYPE=CELL,VOICE:+55" + TELEFONE,"EMAIL;TYPE=INTERNET:" + EMAIL];
+    if (SITE_EMPRESA) l.push("URL:" + SITE_EMPRESA);
+    if (LINKEDIN_PESSOA) l.push("X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/" + LINKEDIN_PESSOA);
+    l.push("NOTE:Atendimento: " + REGIAO, "END:VCARD");
+    return l.join("\r\n");
+  }
+  var vcf = $("btn-vcf");
+  if (VCF_URL && VCF_URL.indexOf("{{") !== 0) { vcf.href = VCF_URL; }
+  else {
+    vcf.addEventListener("click", function(e){
+      e.preventDefault();
+      var url = URL.createObjectURL(new Blob([vcard()], {type:"text/vcard;charset=utf-8"}));
+      var a = document.createElement("a"); a.href = url; a.download = NOME_CURTO.toLowerCase() + ".vcf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    });
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var text = b.dataset.copy === "tel" ? telFmt : EMAIL, label = b.querySelector("span");
+      function ok(){ b.classList.add("done"); label.textContent = "Copiado"; b.querySelector("use").setAttribute("href", "#i-check");
+        setTimeout(function(){ b.classList.remove("done"); label.textContent = "Copiar"; b.querySelector("use").setAttribute("href", "#i-copy"); }, 1800); }
+      function fallback(){ var s = window.getSelection(), r = document.createRange(); r.selectNodeContents(b.previousElementSibling.querySelector("span")); s.removeAllRanges(); s.addRange(r); }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+    });
+  });
+})();
+</script>
