@@ -36,10 +36,12 @@ def foto():
         return None, None
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-    sq = ImageOps.fit(im, (400, 400), centering=(0.5, 0.35))
-    buf = io.BytesIO(); sq.save(buf, "JPEG", quality=82, optimize=True)
-    b64 = base64.b64encode(buf.getvalue()).decode()
-    return "data:image/jpeg;base64," + b64, b64
+    def jpg(img):
+        buf = io.BytesIO(); ImageOps.fit(img, (400, 400), centering=(0.5, 0.35)).save(buf, "JPEG", quality=82, optimize=True)
+        return base64.b64encode(buf.getvalue()).decode()
+    rosto = os.path.join(A, "foto-rosto.jpg")  # recorte quadrado no rosto para o .vcf, se existir
+    face = ImageOps.exif_transpose(Image.open(rosto)).convert("RGB") if os.path.exists(rosto) else im
+    return "data:image/jpeg;base64," + jpg(im), jpg(face)
 
 
 def vcard(photo_b64):
