@@ -2,28 +2,28 @@
   const C=window.APROXIMA||{};
   const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const st=document.createElement('style');
-  st.textContent='.fd{display:grid;gap:12px;width:min(26rem,100%)}.fd label{display:grid;gap:6px;font-weight:700;font-size:.88rem}.fd input{width:100%;background:#0F2342;border:1.5px solid var(--linha);color:var(--papel);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px}.fd input:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}.fd .er{color:#FF7A7A;font-size:.85rem;min-height:1.2em;margin:0}.passo{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar);font-weight:800}.codigo{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--ambar);letter-spacing:.06em}.zapgrande{display:flex;align-items:center;justify-content:center;gap:12px;width:min(26rem,100%);padding:20px 24px;border-radius:18px;background:var(--zap);color:#062b14;font-weight:800;font-size:1.15rem;text-decoration:none}.msgtela{background:#005c4b;color:#e9edef;padding:14px 16px;border-radius:14px 14px 4px 14px;max-width:26rem;font-size:1rem}.centro .txt{align-items:center;text-align:center;margin-inline:auto}.centro p{margin-inline:auto}';
+  st.textContent='.fd{display:grid;gap:12px;width:min(26rem,100%)}.fd label{display:grid;gap:6px;font-weight:700;font-size:.88rem}.fd input{width:100%;background:#0F2342;border:1.5px solid var(--linha);color:var(--papel);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px}.fd input:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}.fd .er{color:#FF7A7A;font-size:.85rem;min-height:1.2em;margin:0}.passo{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar);font-weight:800}.codigo{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--ambar);letter-spacing:.06em}.zapgrande{display:flex;align-items:center;justify-content:center;gap:12px;width:min(26rem,100%);padding:20px 24px;border-radius:18px;background:var(--zap);color:#062b14;font-weight:800;font-size:1.15rem;text-decoration:none}.msgtela{background:#005c4b;color:#e9edef;padding:14px 16px;border-radius:14px 14px 4px 14px;max-width:26rem;font-size:1rem}.centro .txt{align-items:center;text-align:center;margin-inline:auto}.centro p{margin-inline:auto}.semnav .barra{display:none}.lista4{display:grid;gap:10px;list-style:none;margin:0;padding:0;counter-reset:n}.lista4 li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center}.lista4 li:before{counter-increment:n;content:counter(n);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sinal);color:var(--noite);font-family:var(--f-display);font-weight:800}.lista4 b{display:block}.lista4 span{color:var(--nevoa);font-size:.92rem}';
   document.head.appendChild(st);
   const sec=(label,inner,cls)=>{const s=document.createElement('section');s.className='slide solo '+(cls||'');s.setAttribute('aria-label',label);s.innerHTML='<div class="txt">'+inner+'</div>';return s};
   const barra=document.querySelector('.barra');
   const pedido=ls.get('aproxima-pedido')||{};
   const cod=()=>pedido.id?pedido.id.slice(0,8).toUpperCase():'';
   const zapUrl=txt=>'https://wa.me/'+(C.whatsapp||'5516991196610')+'?text='+encodeURIComponent(txt);
+  const sE=sec('Como funciona o pedido','<div class="eyebrow in">Pedido automático</div><h2 class="in">Como funciona o seu pedido.</h2><ol class="lista4 in"><li><div><b>Você informa seus dados</b><span>Nome, WhatsApp e empresa, para gerar o número do pedido.</span></div></li><li><div><b>Faz o pagamento automático</b><span>Pelo link seguro. Ao pagar, você volta para esta página.</span></div></li><li><div><b>Preenche o formulário</b><span>Logotipo, cores, links e serviços. Os arquivos sobem direto.</span></div></li><li><div><b>Fala com a nossa equipe</b><span>Você avisa pelo WhatsApp e recebe a prévia da arte e da página para aprovar.</span></div></li></ol><div class="cta in"><button class="btn" type="button" id="comecar">Começar meu pedido</button></div>');
   const s9=sec('Seus dados','<div class="passo in">Passo 1 de 4</div><h2 class="in">Primeiro, quem é você?</h2><p class="in">Com isso criamos o número do seu pedido.</p><form class="fd in" id="fd" novalidate><label>Nome<input id="fdNome" autocomplete="name" placeholder="Ex.: Ana Souza"></label><label>WhatsApp com DDD<input id="fdZap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999"></label><label>Empresa<input id="fdEmp" autocomplete="organization" placeholder="Ex.: Souza Engenharia"></label><p class="er" id="fdEr" role="alert"></p><button class="btn" type="submit" id="fdBtn">Continuar para o pagamento</button></form>');
-  const s10=sec('Pagamento','<div class="passo in">Passo 2 de 4</div><h2 class="in">Agora o pagamento.</h2><p class="in">Seu pedido: <span class="codigo" id="cod10"></span></p><p class="in">R$ 149,90 por cartão, com arte, página de links e QR Code. Pague e volte aqui para continuar.</p><div class="cta in"><a class="btn" id="pagar" target="_blank" rel="noopener" href="#">Pagar agora</a><button class="btn sec" type="button" id="paguei">Já paguei, continuar</button></div><p class="in" style="font-size:.85rem" id="avPg"></p>');
-  const s11=sec('Formulário do pedido','<div class="passo in">Passo 3 de 4</div><h2 class="in">Conte o que vai no seu cartão.</h2><p class="in">Logotipo, cores, links, serviços e contatos. Leva poucos minutos e dá para enviar os arquivos direto pelo formulário.</p><div class="cta in"><a class="btn" id="irForm" href="/pedido">Preencher o formulário</a></div>');
-  const s12=sec('Fale com a equipe','<div class="passo in">Passo 4 de 4</div><h2 class="in">Fale com a nossa equipe.</h2><p class="in">Assim que enviar o formulário, avise por aqui. Esta é a mensagem que vai ser enviada:</p><div class="msgtela in" id="msg12"></div><a class="zapgrande in" id="zap12" target="_blank" rel="noopener" href="#">Chamar no WhatsApp</a>','centro');
-  [s9,s10,s11,s12].forEach(s=>barra.parentNode.insertBefore(s,barra));
+  const s10=sec('Pagamento','<div class="passo in">Passo 2 de 4</div><h2 class="in">Agora o pagamento.</h2><p class="in">Seu pedido: <span class="codigo" id="cod10"></span></p><p class="in">R$ 149,90 por cartão, com arte, página de links e QR Code. Depois de pagar, você volta automaticamente para preencher o formulário.</p><div class="cta in"><a class="btn" id="pagar" href="#">Seguir para pagamento automático</a></div><p class="in" style="font-size:.9rem;color:var(--ambar);margin:0" id="avPg"></p>');
+  const s11=sec('Formulário do pedido','<div class="passo in">Passo 3 de 4</div><h2 class="in">Pagamento recebido. Agora o formulário.</h2><p class="in">Logotipo, cores, links, serviços e contatos. Leva poucos minutos e dá para enviar os arquivos direto pelo formulário.</p><div class="cta in"><a class="btn" id="irForm" href="/pedido">Preencher o formulário</a></div>');
+  const s12=sec('Solicitar pelo WhatsApp','<h2 class="in">Você continuará sua solicitação pelo WhatsApp.</h2><p class="in">Nossa equipe atende você por lá: dados, pagamento e envio do material, tudo pela conversa. Esta é a mensagem que vai ser enviada:</p><div class="msgtela in">Olá! Quero solicitar meu cartão Aproxima.</div><a class="zapgrande in" id="zap12" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a>','centro');
+  [sE,s9,s10,s11,s12].forEach(s=>barra.parentNode.insertBefore(s,barra));
+  const q=new URLSearchParams(location.search);
+  const mp=q.get('payment_id')||q.get('collection_id')||'';
+  const mpSt=q.get('status')||q.get('collection_status')||'';
   function atualiza(){
     const c=cod();
     document.getElementById('cod10').textContent=c||'(preencha o passo 1)';
-    document.getElementById('irForm').href='/pedido?'+(pedido.id?'p='+pedido.id+'&':'')+'pago=1';
-    const msg=c?'Já fiz meu pedido, é o número: '+c:'Olá! Quero fazer meu pedido do cartão Aproxima.';
-    document.getElementById('msg12').textContent=msg;
-    document.getElementById('zap12').href=zapUrl(msg);
-    const pg=document.getElementById('pagar'),av=document.getElementById('avPg');
-    if(C.pagamentoUrl){pg.href=C.pagamentoUrl;pg.textContent='Pagar com Mercado Pago';av.textContent=''}
-    else{pg.href=zapUrl('Olá! Quero pagar o cartão Aproxima.'+(c?' Pedido número: '+c:''));pg.textContent='Pedir o link de pagamento no WhatsApp';av.textContent='Depois de pagar, volte e toque em "Já paguei, continuar".'}
+    document.getElementById('irForm').href='/pedido?'+(pedido.id?'p='+pedido.id+'&':'')+'pago=1'+(mp?'&mp='+encodeURIComponent(mp):'');
+    document.getElementById('zap12').href=zapUrl('Olá! Quero solicitar meu cartão Aproxima.');
+    document.getElementById('pagar').href=C.pagamentoUrl||'#';
   }
   atualiza();
   document.getElementById('fd').addEventListener('submit',async e=>{
@@ -36,15 +36,23 @@
       const r=await fetch(C.supabaseUrl+'/rest/v1/rpc/aproxima_salvar_pedido',{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_dados:{nome:nome,whatsapp:zap,empresa:emp},p_arquivos:null,p_final:false})});
       if(!r.ok)throw 0;
       Object.assign(pedido,{id:id,nome:nome,whatsapp:zap,empresa:emp});ls.set('aproxima-pedido',pedido);atualiza();
-      window.irSlide(9);
+      window.irSlide(10);
     }catch(x){er.textContent='Não foi possível salvar agora. Tente de novo ou chame a equipe no WhatsApp.'}
     b.disabled=false;b.textContent='Continuar para o pagamento';
   });
   if(pedido.nome){fdNome.value=pedido.nome;fdZap.value=pedido.whatsapp||'';fdEmp.value=pedido.empresa||''}
-  document.getElementById('paguei').onclick=()=>{window.irSlide(pedido.id?10:8)};
+  document.getElementById('comecar').onclick=()=>window.irSlide(9);
+  document.getElementById('pagar').addEventListener('click',e=>{
+    if(!C.pagamentoUrl){e.preventDefault();document.getElementById('avPg').textContent='O pagamento automático está sendo ativado e abre em breve. Para pedir agora, fale com a equipe pelo WhatsApp.'}
+  });
   const pedir=document.getElementById('pedir'),jp=document.getElementById('japaguei');
-  if(pedir)pedir.addEventListener('click',e=>{e.preventDefault();window.irSlide(8)});
-  if(pedir)pedir.href='#s9';
+  if(pedir){pedir.textContent='Continuar meu pedido por aqui';pedir.href='#';pedir.addEventListener('click',e=>{e.preventDefault();window.irSlide(8)})}
+  if(jp){jp.textContent='Solicitar pelo WhatsApp';jp.href='#';jp.addEventListener('click',e=>{e.preventDefault();window.irSlide(12)})}
+  // volta do pagamento: ?pago=1 ou parametros do Mercado Pago levam ao passo 3
+  if((q.get('pago')==='1'||mp||mpSt==='approved')&&pedido.id){
+    window.__voltaPagamento=true;
+    if(mp){fetch(C.supabaseUrl+'/rest/v1/rpc/aproxima_salvar_pedido',{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey,'Content-Type':'application/json'},body:JSON.stringify({p_id:pedido.id,p_dados:{pagamento:{payment_id:mp,status:mpSt||'informado'}},p_arquivos:null,p_final:false})}).catch(()=>{})}
+  }
   const ps=[...document.querySelectorAll('.slide')].find(s=>s.getAttribute('aria-label')==='Próximo passo');
   if(ps){const p=[...ps.querySelectorAll('p')].find(x=>/Pagamento seguro/.test(x.textContent));if(p)p.textContent='São 4 passos rápidos: seus dados, pagamento, formulário e contato com a equipe.'}
 })();
@@ -54,7 +62,8 @@
   const ant=document.getElementById('ant'), prox=document.getElementById('prox');
   let i=0;
   const ini=parseInt((location.hash||'').replace('#s',''),10);
-  if(ini>=1&&ini<=slides.length) i=ini-1;
+  if(ini>=1&&ini<=8) i=ini-1;
+  if(window.__voltaPagamento) i=11;
 
   slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir para o slide '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)});
 
@@ -62,13 +71,14 @@
     if(n<0||n>=slides.length) return;
     slides.forEach((s,k)=>{s.classList.toggle('active',k===n);s.classList.toggle('prev',k<n);s.setAttribute('aria-hidden',k===n?'false':'true')});
     [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===n?'true':'false'));
-    i=n;cont.textContent=(n+1)+' / '+slides.length;prog.style.width=((n+1)/slides.length*100)+'%';
+    document.body.classList.toggle('semnav',n>=7);i=n;cont.textContent=(n+1)+' / '+slides.length;prog.style.width=((n+1)/slides.length*100)+'%';
     ant.disabled=n===0;prox.disabled=n===slides.length-1;
     slides[n].scrollTop=0;
     if(slides[n].querySelector('.demo')) t0=performance.now();
   }
   ant.onclick=()=>go(i-1);prox.onclick=()=>go(i+1);
   document.addEventListener('keydown',e=>{
+    if(i>=7)return;
     if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
     if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
     if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}
@@ -76,7 +86,7 @@
   });
   let x0=null,y0=null;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+  document.addEventListener('touchend',e=>{if(x0===null||i>=7)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3) go(dx<0?i+1:i-1);x0=null},{passive:true});
 
   // destaca o passo em sincronia com a animação de 10s
