@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C1B33">
+<meta name="robots" content="noindex">
+<title>Aproxima | Dados do seu cartão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: coluna única de formulário com cabeçalho da marca e blocos numerados por ordem real de preenchimento; identidade escura única da Aproxima. */
+:root{
+  --noite:#0C1B33; --noite-2:#13284A; --linha:#24406B; --campo:#0F2342;
+  --sinal:#2EE6B8; --ambar:#FFB547; --papel:#EEF3FA; --nevoa:#9DB0CC; --erro:#FF7A7A;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noite);color:var(--papel);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(900px 500px at 90% -5%,rgba(46,230,184,.10),transparent 60%)}
+.wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.logo svg{width:1.5em;height:1.5em}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.05rem;margin:0}
+.lead{color:var(--nevoa);margin:0;max-width:36rem}
+.lead b{color:var(--papel)}
+fieldset{border:1px solid var(--linha);background:var(--noite-2);border-radius:18px;padding:clamp(16px,3vw,24px);margin:0;min-width:0;display:flex;flex-direction:column;gap:16px}
+legend{padding:0;float:left;width:100%;margin-bottom:2px}
+legend+*{clear:both}
+.tit{display:flex;align-items:center;gap:12px}
+.pill{white-space:nowrap;flex:none;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--noite);background:var(--sinal);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.sub{color:var(--nevoa);font-size:.9rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+label,.lb{font-size:.88rem;font-weight:700}
+.opt{font-weight:500;color:var(--nevoa)}
+.dica{font-size:.8rem;color:var(--nevoa)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea,select{
+  width:100%;background:var(--campo);border:1.5px solid var(--linha);color:var(--papel);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;min-width:0}
+textarea{min-height:92px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#5f7599}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.drop:focus-within,.chip:focus-within{outline:3px solid var(--ambar);outline-offset:2px}
+.erro input,.erro textarea,.erro .drop{border-color:var(--erro)}
+.msg{color:var(--erro);font-size:.82rem;display:none}
+.erro .msg{display:block}
+
+/* upload */
+.drop{position:relative;border:2px dashed var(--linha);background:var(--campo);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--sinal);background:rgba(46,230,184,.06)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop b{font-size:.95rem}.drop span{font-size:.8rem;color:var(--nevoa)}
+.arqs{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.arqs li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:var(--campo);border:1px solid var(--linha);border-radius:12px;padding:8px}
+.arqs .th{width:44px;height:44px;border-radius:8px;background:var(--noite) center/cover no-repeat;display:grid;place-items:center;font-size:.65rem;font-weight:800;color:var(--sinal)}
+.arqs .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem;font-weight:600}
+.arqs .nm small{display:block;color:var(--nevoa);font-weight:500;font-size:.74rem}
+.rm{background:none;border:0;color:var(--nevoa);font-size:1.3rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.rm:hover{color:var(--erro)}
+
+/* escolhas */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;border:1.5px solid var(--linha);background:var(--campo);border-radius:99px;padding:9px 16px;font-size:.9rem;font-weight:600;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip:has(input:checked){background:var(--sinal);color:var(--noite);border-color:var(--sinal)}
+.cores{display:flex;flex-wrap:wrap;gap:12px}
+.cor{display:flex;align-items:center;gap:8px;background:var(--campo);border:1.5px solid var(--linha);border-radius:12px;padding:6px 12px 6px 6px;font-size:.84rem;font-weight:600}
+.cor input{width:34px;height:34px;border:0;padding:0;background:none;border-radius:8px;cursor:pointer}
+.srv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;border:1px solid var(--linha);border-radius:12px;background:var(--campo)}
+.srv input,.srv textarea{background:var(--noite)}
+.srv textarea{min-height:60px}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-weight:500;font-size:.9rem}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--sinal)}
+.aviso{border-left:3px solid var(--ambar);background:rgba(255,181,71,.08);padding:12px 14px;border-radius:0 12px 12px 0;font-size:.88rem;color:var(--papel)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;background:var(--sinal);color:var(--noite);font:inherit;font-weight:800;font-size:1.02rem;border:0;cursor:pointer}
+.btn.sec{background:transparent;color:var(--papel);border:1.5px solid var(--linha)}
+.btn[disabled]{opacity:.55;cursor:default}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.estado{font-size:.9rem;color:var(--nevoa)}
+.ok{border:1px solid var(--sinal);background:rgba(46,230,184,.08);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.ok h2{font-size:1.3rem;color:var(--sinal)}
+.resumo{white-space:pre-wrap;background:var(--campo);border:1px solid var(--linha);border-radius:12px;padding:14px;font-size:.84rem;max-height:240px;overflow:auto;user-select:all}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.acoes .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="aviso" id="avPago" hidden style="margin-bottom:-8px">Pagamento recebido? Ótimo. Falta só preencher o formulário abaixo.</div>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="30" height="30" rx="7" fill="#2EE6B8"/><path d="M33 16a12 12 0 0 1 0 16M38 12a18 18 0 0 1 0 24M43 8a24 24 0 0 1 0 32" fill="none" stroke="#2EE6B8" stroke-width="3" stroke-linecap="round"/><path d="M12 30l6-12 6 12M14.5 25h7" fill="none" stroke="#0C1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Aproxima</div>
+    <h1>Vamos montar o seu cartão e a sua página de links.</h1>
+    <p class="lead">Preencha o que souber. Os campos com <b>*</b> são os essenciais; o resto deixa a página mais completa. Depois enviamos a prévia da arte e da página para você aprovar antes de produzir.</p>
+  </header>
+
+  <form id="form" novalidate>
+    <div style="display:flex;flex-direction:column;gap:20px">
+
+    <fieldset id="s1">
+      <legend class="tit"><span class="pill">Etapa 1</span><h2>Sobre você e a empresa</h2></legend>
+      <div class="grid">
+        <div class="f" data-req><label for="nome">Nome como deve aparecer *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Ana Souza"><span class="msg">Informe o nome.</span></div>
+        <div class="f"><label for="cargo">Cargo ou profissão</label><input id="cargo" name="cargo" type="text" placeholder="Ex.: Advogada, Engenheiro civil"></div>
+        <div class="f" data-req><label for="empresa">Nome da empresa *</label><input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Ex.: Souza Engenharia"><span class="msg">Informe o nome da empresa.</span></div>
+        <div class="f"><label for="registro">Registro profissional <span class="opt">(se tiver)</span></label><input id="registro" name="registro" type="text" placeholder="OAB, CRM, CRO, CREA…"></div>
+        <div class="f full"><label for="frase">Frase curta de apresentação <span class="opt">(opcional)</span></label><input id="frase" name="frase" type="text" maxlength="120" placeholder="Ex.: Pisos de concreto com acabamento de obra de alto padrão"><span class="dica">Até 120 caracteres.</span></div>
+        <div class="f full"><label class="check" for="regulada"><input id="regulada" name="regulada" type="checkbox"><span>Atuo em profissão regulamentada (advocacia, medicina, odontologia etc.)</span></label>
+          <div class="aviso" id="avisoReg" hidden>Nessas profissões, o conselho limita a publicidade. A página será feita só com informações objetivas, sem depoimentos, avaliações, promessas de resultado ou frases de captação. Vale conferir as regras do seu conselho antes de publicar.</div></div>
+      </div>
+    </fieldset>
+
+    <fieldset id="s2">
+      <legend class="tit"><span class="pill">Etapa 2</span><h2>Identidade visual</h2></legend>
+      <div class="f"><span class="lb">Logotipo <span class="opt">(PNG com fundo transparente, SVG ou PDF)</span></span>
+        <label class="drop" data-alvo="logo"><b>Toque para escolher ou arraste o arquivo</b><span>Até 20 MB por arquivo</span><input type="file" id="logo" accept="image/*,.pdf,.svg" multiple></label>
+        <ul class="arqs" data-lista="logo"></ul></div>
+      <div class="f"><span class="lb">Foto profissional <span class="opt">(opcional, com boa luz)</span></span>
+        <label class="drop" data-alvo="foto"><b>Escolher foto</b><span>JPG ou PNG, até 20 MB</span><input type="file" id="foto" accept="image/*"></label>
+        <ul class="arqs" data-lista="foto"></ul></div>
+      <div class="f"><span class="lb">Cores da marca <span class="opt">(se tiver)</span></span>
+        <div class="cores" id="cores"></div>
+        <button type="button" class="btn sec" id="addCor" style="align-self:flex-start;padding:8px 14px;font-size:.88rem">+ Adicionar cor</button>
+        <span class="dica">Não tem certeza? Pode pular, tiramos do logotipo.</span></div>
+      <div class="f"><span class="lb">Estilo preferido</span>
+        <div class="chips" role="radiogroup" aria-label="Estilo preferido">
+          <label class="chip"><input type="radio" name="estilo" value="Sóbrio e clássico">Sóbrio e clássico</label>
+          <label class="chip"><input type="radio" name="estilo" value="Moderno e limpo">Moderno e limpo</label>
+          <label class="chip"><input type="radio" name="estilo" value="Colorido e ousado">Colorido e ousado</label>
+          <label class="chip"><input type="radio" name="estilo" value="Não sei, confio em vocês">Não sei, confio em vocês</label>
+        </div></div>
+      <div class="f"><label for="ref">Um cartão ou site que você gosta <span class="opt">(opcional)</span></label><input id="ref" name="ref" type="text" placeholder="Link ou descrição"><span class="dica">Se for imagem, anexe abaixo.</span>
+        <label class="drop" data-alvo="refarq"><b>Anexar imagem de referência</b><span>Opcional</span><input type="file" id="refarq" accept="image/*,.pdf" multiple></label>
+        <ul class="arqs" data-lista="refarq"></ul></div>
+    </fieldset>
+
+    <fieldset id="s3">
+      <legend class="tit"><span class="pill">Etapa 3</span><h2>Contatos e redes da página de links</h2></legend>
+      <div class="grid">
+        <div class="f" data-req><label for="whats">WhatsApp com DDD *</label><input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999"><span class="msg">Informe o WhatsApp com DDD.</span></div>
+        <div class="f"><label for="msgz">Mensagem que o cliente já envia ao clicar</label><input id="msgz" name="msgz" type="text" placeholder="Ex.: Olá, peguei seu cartão e gostaria de um orçamento"></div>
+        <div class="f"><label for="email">E-mail <span class="opt">(opcional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></div>
+        <div class="f"><label for="fixo">Telefone fixo <span class="opt">(opcional)</span></label><input id="fixo" name="fixo" type="tel" placeholder="(16) 3333-3333"></div>
+        <div class="f"><label for="insta">Instagram <span class="opt">(opcional)</span></label><input id="insta" name="insta" type="text" placeholder="@seuperfil"></div>
+        <div class="f"><label for="face">Facebook <span class="opt">(opcional)</span></label><input id="face" name="face" type="text" placeholder="Link ou nome da página"></div>
+        <div class="f"><label for="linkedin">LinkedIn <span class="opt">(opcional)</span></label><input id="linkedin" name="linkedin" type="text" placeholder="Link do perfil"></div>
+        <div class="f"><label for="tiktok">TikTok ou YouTube <span class="opt">(opcional)</span></label><input id="tiktok" name="tiktok" type="text" placeholder="Link ou @"></div>
+        <div class="f full"><label for="site">Site <span class="opt">(opcional)</span></label><input id="site" name="site" type="text" inputmode="url" placeholder="www.suaempresa.com.br"></div>
+        <div class="f full"><label for="end">Endereço <span class="opt">(ou escreva "atendo só online")</span></label><input id="end" name="end" type="text" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></div>
+        <div class="f full"><label for="hor">Horário de atendimento <span class="opt">(opcional)</span></label><input id="hor" name="hor" type="text" placeholder="Ex.: Segunda a sexta, 8h às 18h"></div>
+      </div>
+    </fieldset>
+
+    <fieldset id="s4">
+      <legend class="tit"><span class="pill">Etapa 4</span><h2>Serviços ou produtos</h2></legend>
+      <p class="sub">De 3 a 6 principais, com uma linha sobre cada um.</p>
+      <div id="srvs" style="display:flex;flex-direction:column;gap:10px"></div>
+      <button type="button" class="btn sec" id="addSrv" style="align-self:flex-start;padding:8px 14px;font-size:.88rem">+ Adicionar serviço</button>
+      <div class="grid">
+        <div class="f"><label for="agenda">Link de agendamento <span class="opt">(opcional)</span></label><input id="agenda" name="agenda" type="text" placeholder="Calendly, Google Agenda…"></div>
+        <div class="f"><label for="gmb">Link de avaliações do Google <span class="opt">(opcional)</span></label><input id="gmb" name="gmb" type="text" placeholder="Link do Google Meu Negócio"></div>
+      </div>
+      <div class="f"><span class="lb">Catálogo, cardápio ou portfólio <span class="opt">(PDF ou imagens, opcional)</span></span>
+        <label class="drop" data-alvo="catalogo"><b>Anexar arquivos</b><span>Até 20 MB por arquivo</span><input type="file" id="catalogo" accept="image/*,.pdf" multiple></label>
+        <ul class="arqs" data-lista="catalogo"></ul></div>
+    </fieldset>
+
+    <fieldset id="s5">
+      <legend class="tit"><span class="pill">Etapa 5</span><h2>Pedido</h2></legend>
+      <div class="grid">
+        <div class="f"><label for="qtd">Quantidade de cartões</label><input id="qtd" name="qtd" type="number" min="1" inputmode="numeric" placeholder="Ex.: 10"></div>
+        <div class="f"><label for="prazo">Prazo desejado <span class="opt">(opcional)</span></label><input id="prazo" name="prazo" type="text" placeholder="Ex.: até o fim do mês"></div>
+        <div class="f full"><label for="obs">Observações <span class="opt">(opcional)</span></label><textarea id="obs" name="obs" placeholder="Algo mais que devemos saber?"></textarea></div>
+      </div>
+      <div class="f" data-req><label class="check" for="lgpd"><input id="lgpd" name="lgpd" type="checkbox"><span>Autorizo o uso destes dados e arquivos para criar meu cartão e minha página de links, que ficarão públicos para quem receber o cartão. *</span></label><span class="msg">Marque para enviar.</span></div>
+    </fieldset>
+
+    <div class="acoes">
+      <button class="btn" type="submit" id="enviar">Enviar informações</button>
+      <button class="btn sec" type="button" id="copiar">Copiar resumo</button>
+      <span class="estado" id="estado" role="status" aria-live="polite"></span>
+    </div>
+    </div>
+  </form>
+
+  <section class="ok" id="feito" hidden>
+    <h2>Recebemos tudo! Pedido <span id="cod"></span></h2>
+    <p class="lead" id="feitoTxt">Seus dados e arquivos chegaram. Em breve você recebe a prévia do cartão e da página para aprovar.</p>
+    <div class="resumo" id="resumo"></div>
+    <div class="acoes"><a class="btn" id="zap" href="#" target="_blank" rel="noopener">Avisar no WhatsApp</a><button class="btn sec" type="button" id="copiar2">Copiar resumo</button></div>
+  </section>
+</div>
+
+<script src="/config.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const MAX=20*1024*1024;
+  const arquivos={logo:[],foto:[],refarq:[],catalogo:[]};
+  const ROT={logo:'Logotipo',foto:'Foto',refarq:'Referência',catalogo:'Catálogo/portfólio'};
+  let envioOk=false;const C=window.APROXIMA||{};const idPedido=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)}));
+
+  // cores e serviços dinâmicos
+  const cores=$('#cores');
+  function addCor(v){const d=document.createElement('label');d.className='cor';d.innerHTML='<input type="color" aria-label="Cor"><span>Cor</span>';d.querySelector('input').value=v||'#0C1B33';
+    d.querySelector('input').addEventListener('input',e=>d.querySelector('span').textContent=e.target.value.toUpperCase());d.querySelector('span').textContent=(v||'#0C1B33').toUpperCase();cores.appendChild(d)}
+  addCor('#0C1B33');
+  $('#addCor').onclick=()=>{if(cores.children.length<5)addCor('#2EE6B8')};
+
+  const srvs=$('#srvs');
+  function addSrv(){const n=srvs.children.length+1;const d=document.createElement('div');d.className='srv';
+    d.innerHTML='<input type="text" placeholder="Serviço ou produto '+n+'" aria-label="Serviço '+n+'"><textarea placeholder="Uma linha sobre ele" aria-label="Descrição do serviço '+n+'"></textarea>';srvs.appendChild(d);
+    if(srvs.children.length>=6)$('#addSrv').hidden=true}
+  for(let i=0;i<3;i++)addSrv();
+  $('#addSrv').onclick=addSrv;
+
+  $('#regulada').onchange=e=>$('#avisoReg').hidden=!e.target.checked;
+
+  // uploads
+  function tam(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+  function pinta(k){
+    const ul=document.querySelector('[data-lista="'+k+'"]');ul.innerHTML='';
+    arquivos[k].forEach((f,i)=>{
+      const li=document.createElement('li');const th=document.createElement('div');th.className='th';
+      if(f.type.startsWith('image/')&&f.type!=='image/svg+xml'){th.style.backgroundImage='url('+URL.createObjectURL(f)+')'}else{th.textContent=(f.name.split('.').pop()||'').slice(0,4).toUpperCase()}
+      const nm=document.createElement('div');nm.className='nm';nm.textContent=f.name;const sm=document.createElement('small');sm.textContent=tam(f.size);nm.appendChild(sm);
+      const rm=document.createElement('button');rm.type='button';rm.className='rm';rm.setAttribute('aria-label','Remover '+f.name);rm.textContent='×';rm.onclick=()=>{arquivos[k].splice(i,1);pinta(k)};
+      li.append(th,nm,rm);ul.appendChild(li)});
+  }
+  function adiciona(k,files){
+    const unico=k==='foto';let rej=[];
+    for(const f of files){
+      if(f.size>MAX){rej.push(f.name+' passa de 20 MB');continue}
+      if(unico)arquivos[k]=[f];else if(arquivos[k].length<10)arquivos[k].push(f)}
+    pinta(k);$('#estado').textContent=rej.length?rej.join('; '):'';
+  }
+  $$('.drop').forEach(d=>{
+    const k=d.dataset.alvo,inp=d.querySelector('input');
+    inp.addEventListener('change',()=>{adiciona(k,[...inp.files]);inp.value=''});
+    ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
+    ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));
+    d.addEventListener('drop',e=>adiciona(k,[...e.dataTransfer.files]));
+  });
+
+  // rascunho local
+  const campos=$$('#form input[type=text],#form input[type=email],#form input[type=tel],#form input[type=number],#form textarea');
+  try{const r=JSON.parse(localStorage.getItem('aproxima-rascunho')||'{}');campos.forEach(c=>{if(r[c.id])c.value=r[c.id]})}catch(e){}
+  $('#form').addEventListener('input',()=>{try{const r={};campos.forEach(c=>{if(c.id&&c.value)r[c.id]=c.value});localStorage.setItem('aproxima-rascunho',JSON.stringify(r))}catch(e){}});
+
+  function dados(){
+    const v=id=>($('#'+id).value||'').trim();
+    const g=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''};
+    return {
+      nome:v('nome'),cargo:v('cargo'),empresa:v('empresa'),registro:v('registro'),frase:v('frase'),profissaoRegulamentada:$('#regulada').checked,
+      cores:$$('#cores input').map(i=>i.value.toUpperCase()),estilo:g('estilo'),referencia:v('ref'),
+      whatsapp:v('whats'),mensagemWhatsapp:v('msgz'),email:v('email'),telefoneFixo:v('fixo'),instagram:v('insta'),facebook:v('face'),linkedin:v('linkedin'),tiktokYoutube:v('tiktok'),site:v('site'),endereco:v('end'),horario:v('hor'),
+      servicos:$$('.srv').map(s=>({titulo:s.querySelector('input').value.trim(),descricao:s.querySelector('textarea').value.trim()})).filter(s=>s.titulo||s.descricao),
+      agendamento:v('agenda'),avaliacoesGoogle:v('gmb'),quantidade:v('qtd'),prazo:v('prazo'),observacoes:v('obs')};
+  }
+  function resumo(d,anexos){
+    const L=[];const add=(r,x)=>{if(x&&String(x).length)L.push(r+': '+x)};
+    add('Nome',d.nome);add('Cargo',d.cargo);add('Empresa',d.empresa);add('Registro',d.registro);add('Frase',d.frase);
+    if(d.profissaoRegulamentada)L.push('Profissão regulamentada: sim (seguir regras de publicidade do conselho)');
+    add('Cores',d.cores.join(', '));add('Estilo',d.estilo);add('Referência',d.referencia);
+    add('WhatsApp',d.whatsapp);add('Mensagem do WhatsApp',d.mensagemWhatsapp);add('E-mail',d.email);add('Telefone fixo',d.telefoneFixo);
+    add('Instagram',d.instagram);add('Facebook',d.facebook);add('LinkedIn',d.linkedin);add('TikTok/YouTube',d.tiktokYoutube);add('Site',d.site);add('Endereço',d.endereco);add('Horário',d.horario);
+    d.servicos.forEach((s,i)=>add('Serviço '+(i+1),s.titulo+(s.descricao?' — '+s.descricao:'')));
+    add('Agendamento',d.agendamento);add('Avaliações Google',d.avaliacoesGoogle);add('Quantidade',d.quantidade);add('Prazo',d.prazo);add('Observações',d.observacoes);
+    const nom=Object.keys(arquivos).filter(k=>arquivos[k].length).map(k=>ROT[k]+': '+arquivos[k].map(f=>f.name).join(', '));
+    if(nom.length)L.push('Arquivos: '+(anexos?'enviados ('+nom.join(' | ')+')':'enviar separadamente ('+nom.join(' | ')+')'));
+    return 'Pedido de cartão Aproxima\n\n'+L.join('\n');
+  }
+  async function copia(btn,txt){
+    const orig=btn.textContent;
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Resumo copiado'}
+    catch(e){const r=document.createRange();const el=$('#resumo');if(!$('#feito').hidden){r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}btn.textContent='Selecione e copie'}
+    setTimeout(()=>btn.textContent=orig,2200);
+  }
+  $('#copiar').onclick=function(){copia(this,resumo(dados(),false))};
+  $('#copiar2').onclick=function(){copia(this,$('#resumo').textContent)};
+
+  function valida(){
+    let primeiro=null;
+    $$('[data-req]').forEach(w=>{
+      const i=w.querySelector('input');const ruim=i.type==='checkbox'?!i.checked:!i.value.trim();
+      w.classList.toggle('erro',ruim);if(ruim&&!primeiro)primeiro=i});
+    if(primeiro){primeiro.focus();primeiro.scrollIntoView({block:'center',behavior:'smooth'})}
+    return !primeiro;
+  }
+
+  $('#form').addEventListener('submit',async e=>{
+    e.preventDefault();if(envioOk)return;
+    if(!valida()){$('#estado').textContent='Faltam campos essenciais.';return}
+    const btn=$('#enviar');btn.disabled=true;const est=$('#estado');
+    const d=dados();
+    const total=Object.values(arquivos).reduce((a,l)=>a+l.length,0);
+    try{
+      const H={apikey:C.anonKey,Authorization:'Bearer '+C.anonKey};
+      const anexos=[];let n=0;
+      for(const k of Object.keys(arquivos)){for(const f of arquivos[k]){
+        n++;est.textContent='Enviando arquivo '+n+' de '+total+'…';
+        const seguro=f.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-80);
+        const path=idPedido+'/'+k+'-'+n+'-'+seguro;
+        const r=await fetch(C.supabaseUrl+'/storage/v1/object/aproxima-uploads/'+path,{method:'POST',headers:{...H,'Content-Type':f.type||'application/octet-stream','x-upsert':'false'},body:f});
+        if(!r.ok)throw new Error('upload '+r.status);
+        anexos.push({tipo:ROT[k],nome:f.name,path:path,url:C.supabaseUrl+'/storage/v1/object/public/aproxima-uploads/'+path,contentType:f.type,bytes:f.size})}}
+      est.textContent='Enviando dados…';
+      d.pagamentoInformado=new URLSearchParams(location.search).get('pago')==='1';
+      const r2=await fetch(C.supabaseUrl+'/rest/v1/aproxima_pedidos',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:idPedido,dados:d,arquivos:anexos})});
+      if(!r2.ok)throw new Error('db '+r2.status);
+      envioOk=true;$('#form').hidden=true;$('#feito').hidden=false;
+      const cod=idPedido.slice(0,8).toUpperCase();
+      $('#cod').textContent=cod;
+      $('#resumo').textContent=resumo(d,true);
+      $('#zap').href='https://wa.me/'+(C.whatsapp||'5516991196610')+'?text='+encodeURIComponent('Olá! Enviei o formulário do meu cartão Aproxima. Código do pedido: '+cod);
+      try{localStorage.removeItem('aproxima-rascunho')}catch(x){}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){
+      btn.disabled=false;
+      est.textContent='Não foi possível enviar daqui. Toque em "Copiar resumo", cole no WhatsApp e mande os arquivos junto.';
+    }
+  });
+})();
+
+  if(new URLSearchParams(location.search).get('pago')==='1')document.getElementById('avPago').hidden=false;
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"cleanUrls":true,"rewrites":[{"source":"/c/:slug","destination":"/c/index.html"}]}
