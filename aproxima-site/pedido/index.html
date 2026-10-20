@@ -17,6 +17,7 @@
   --f-body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
   color-scheme:dark;
 }
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;background:var(--noite);color:var(--papel);font-family:var(--f-body);font-size:16px;line-height:1.5;
   padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -189,11 +190,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
     </div>
   </form>
 
-  <section class="ok" id="feito" hidden>
+  <section class="ok" id="feito" hidden style="align-items:center;text-align:center">
     <h2>Recebemos tudo! Pedido <span id="cod"></span></h2>
-    <p class="lead" id="feitoTxt">Seus dados e arquivos chegaram. Em breve você recebe a prévia do cartão e da página para aprovar.</p>
-    <div class="resumo" id="resumo"></div>
-    <div class="acoes"><a class="btn" id="zap" href="#" target="_blank" rel="noopener">Avisar no WhatsApp</a><button class="btn sec" type="button" id="copiar2">Copiar resumo</button></div>
+    <p class="lead" id="feitoTxt">Agora é só avisar nossa equipe pelo WhatsApp. Esta é a mensagem que vai ser enviada:</p>
+    <div id="msgz2" style="background:#005c4b;color:#e9edef;padding:14px 16px;border-radius:14px 14px 4px 14px;max-width:26rem;font-size:1rem"></div>
+    <a class="btn" id="zap" href="#" target="_blank" rel="noopener" style="background:#25D366;color:#062b14;width:min(26rem,100%);padding:20px 24px;border-radius:18px;font-size:1.15rem">Chamar no WhatsApp</a>
+    <details style="max-width:100%;text-align:left"><summary class="estado" style="cursor:pointer">Ver resumo do pedido</summary><div class="resumo" id="resumo" style="margin-top:8px"></div></details>
+    <div class="acoes"><button class="btn sec" type="button" id="copiar2">Copiar resumo</button></div>
   </section>
 </div>
 
@@ -204,9 +207,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
   const MAX=20*1024*1024;
   const arquivos={logo:[],foto:[],refarq:[],catalogo:[]};
   const ROT={logo:'Logotipo',foto:'Foto',refarq:'Referência',catalogo:'Catálogo/portfólio'};
-  let envioOk=false;const C=window.APROXIMA||{};const idPedido=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)}));
+  let envioOk=false;const C=window.APROXIMA||{};const qp=new URLSearchParams(location.search).get('p');const idPedido=(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(qp||'')?qp.toLowerCase():crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)}));
 
   // cores e serviços dinâmicos
+  try{const sv=JSON.parse(localStorage.getItem('aproxima-pedido')||'null');if(sv&&sv.id===idPedido){if(sv.nome)$('#nome').value=sv.nome;if(sv.whatsapp)$('#whats').value=sv.whatsapp;if(sv.empresa)$('#empresa').value=sv.empresa}}catch(e){}
   const cores=$('#cores');
   function addCor(v){const d=document.createElement('label');d.className='cor';d.innerHTML='<input type="color" aria-label="Cor"><span>Cor</span>';d.querySelector('input').value=v||'#0C1B33';
     d.querySelector('input').addEventListener('input',e=>d.querySelector('span').textContent=e.target.value.toUpperCase());d.querySelector('span').textContent=(v||'#0C1B33').toUpperCase();cores.appendChild(d)}
@@ -250,7 +254,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 
   // rascunho local
   const campos=$$('#form input[type=text],#form input[type=email],#form input[type=tel],#form input[type=number],#form textarea');
-  try{const r=JSON.parse(localStorage.getItem('aproxima-rascunho')||'{}');campos.forEach(c=>{if(r[c.id])c.value=r[c.id]})}catch(e){}
+  try{const r=JSON.parse(localStorage.getItem('aproxima-rascunho')||'{}');campos.forEach(c=>{if(r[c.id]&&!c.value)c.value=r[c.id]})}catch(e){}
   $('#form').addEventListener('input',()=>{try{const r={};campos.forEach(c=>{if(c.id&&c.value)r[c.id]=c.value});localStorage.setItem('aproxima-rascunho',JSON.stringify(r))}catch(e){}});
 
   function dados(){
@@ -312,13 +316,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
         anexos.push({tipo:ROT[k],nome:f.name,path:path,url:C.supabaseUrl+'/storage/v1/object/public/aproxima-uploads/'+path,contentType:f.type,bytes:f.size})}}
       est.textContent='Enviando dados…';
       d.pagamentoInformado=new URLSearchParams(location.search).get('pago')==='1';
-      const r2=await fetch(C.supabaseUrl+'/rest/v1/aproxima_pedidos',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:idPedido,dados:d,arquivos:anexos})});
+      const r2=await fetch(C.supabaseUrl+'/rest/v1/rpc/aproxima_salvar_pedido',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_id:idPedido,p_dados:d,p_arquivos:anexos,p_final:true})});
       if(!r2.ok)throw new Error('db '+r2.status);
+      const stf=await r2.json();if(!stf)throw new Error('pedido ja enviado');
       envioOk=true;$('#form').hidden=true;$('#feito').hidden=false;
       const cod=idPedido.slice(0,8).toUpperCase();
       $('#cod').textContent=cod;
       $('#resumo').textContent=resumo(d,true);
-      $('#zap').href='https://wa.me/'+(C.whatsapp||'5516991196610')+'?text='+encodeURIComponent('Olá! Enviei o formulário do meu cartão Aproxima. Código do pedido: '+cod);
+      const msg='Já fiz meu pedido, é o número: '+cod;$('#msgz2').textContent=msg;$('#zap').href='https://wa.me/'+(C.whatsapp||'5516991196610')+'?text='+encodeURIComponent(msg);
       try{localStorage.removeItem('aproxima-rascunho')}catch(x){}
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(err){
