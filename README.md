@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | OnV — Obra no Varejo · Pisos de Concreto & Radier ([ao vivo](https://onv-pisos.vercel.app)) | [`onv-pisos/`](onv-pisos/) | Landing page de conversão para radier e pisos de concreto com acabamento mecanizado (Eng. Francisco José Junqueira). |
 | Ana Beatriz Junqueira Munhoz Advocacia — Direito Previdenciário | [`ana-beatriz-advocacia/`](ana-beatriz-advocacia/) | Landing page de conversão para advocacia previdenciária em Franca-SP (Instagram + Google). |
+| Daniela Consórcios — Links | [`daniela-consorcios-links/`](daniela-consorcios-links/) | Página de links (mobile-first) da Daniela, especialista em consórcios: WhatsApp com mensagem pré-preenchida por objetivo (Casa, Carro, Viagem, Cirurgia, Alavancagem), Instagram e prévia OG. |
 | Ana Beatriz Junqueira Munhoz — Links | [`ana-beatriz-links/`](ana-beatriz-links/) | Página de links (estilo cartão de perfil) com grafismo e logo do perfil dela. |
 
 ## onv-pisos
