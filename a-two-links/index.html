@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A/TWO Produções | Cinema como olhar</title>
+<meta name="description" content="A/TWO Produções, produtora audiovisual em Franca-SP. Casamentos, celebrações e empresas: storymaker, fotografia e filmes. Fale com a gente pelo WhatsApp.">
+<meta name="theme-color" content="#0D0202">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A/TWO Produções | Cinema como olhar">
+<meta property="og:description" content="Vida real não se repete. Por isso merece cinema. Casamentos, celebrações e empresas.">
+<meta property="og:image" content="https://a-two-producoes.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap">
+<link rel="preload" as="image" href="assets/aline-audair.webp">
+<style>
+/* Layout: coluna de celular, tom de sala de cinema. Topo preto-vinho com a marca A/TWO, foto da dupla e CTA; corpo com as duas vertentes da marca (Memória = eventos, Presença = empresas), portfólio do site, prova social e contato. Paleta do manual: #B4451D, #731A12, #0D0202. */
+:root{
+  --black:#0D0202; --wine:#731A12; --wine-2:#5A140E; --rust:#B4451D; --flame:#F0662F;
+  --paper:#F4ECE6; --paper-2:#E9DDD4; --mute:#C7B3AA; --line:rgba(244,236,230,.14);
+  --f:"Inter Tight", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:14px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black)}
+body{color:var(--paper);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+p,h1,h2,h3,blockquote,figure{margin:0}
+.col{max-width:460px;margin-inline:auto;padding-inline:18px}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* marca */
+.mark{font-weight:400;letter-spacing:.09em;line-height:1;color:var(--flame)}
+.mark i{font-style:normal;font-weight:300;margin-inline:.02em}
+
+/* topo */
+.top{background:radial-gradient(ellipse 120% 55% at 50% 0%,rgba(115,26,18,.75) 0%,rgba(13,2,2,0) 70%),var(--black)}
+.top .col{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:34px 34px}
+.top .mark{font-size:clamp(44px,15vw,58px)}
+.kicker{margin-top:10px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.photo{position:relative;margin-top:26px;width:100%;border-radius:18px;overflow:hidden;aspect-ratio:960/698;background:#2a201c}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(13,2,2,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.top h1{margin-top:24px;font-size:clamp(30px,9vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.top h1 span{color:var(--flame)}
+.lead{margin-top:10px;color:var(--mute);font-size:15.5px;max-width:34ch}
+
+/* botões */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:600;font-size:16px;text-decoration:none;padding:16px 20px;border-radius:var(--r);border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--rust);color:#fff}
+.btn-main:hover{background:var(--flame);transform:translateY(-1px)}
+.btn-line{border-color:rgba(244,236,230,.5);color:var(--paper);font-size:14.5px;padding:14px 10px;white-space:nowrap}
+.btn-line:hover{border-color:var(--flame);color:#fff}
+.cta{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:24px}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.note b{color:var(--paper);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* corpo */
+.rule{height:3px;background:linear-gradient(90deg,var(--wine),var(--rust),var(--flame),var(--rust),var(--wine))}
+main .col{padding-block:38px 46px;display:flex;flex-direction:column;gap:40px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--flame);font-weight:500}
+h2.t{margin-top:8px;font-size:26px;font-weight:500;letter-spacing:-.015em;line-height:1.1}
+.sub{margin-top:6px;font-size:14.5px;color:var(--mute)}
+
+/* vertentes */
+.side{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.side-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 18px 16px}
+.side.mem .side-hd{background:linear-gradient(135deg,var(--wine) 0%,var(--wine-2) 100%)}
+.side.pre .side-hd{background:linear-gradient(135deg,var(--rust) 0%,#8E3415 100%)}
+.side-hd h3{font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1}
+.side-hd small{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.82)}
+.ig{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12.5px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;background:rgba(13,2,2,.35);border:1px solid rgba(255,255,255,.25)}
+.ig svg{width:15px;height:15px}
+.svc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:15px 18px;text-decoration:none;border-top:1px solid var(--line);background:#160706;transition:background-color .18s}
+.svc:hover{background:#21100d}
+.svc .n{font-size:13px;font-weight:600;color:var(--flame);font-variant-numeric:tabular-nums;padding-top:2px}
+.svc b{display:block;font-weight:600;font-size:16px;line-height:1.25}
+.svc small{display:block;margin-top:3px;font-size:13.5px;color:var(--mute);line-height:1.4}
+.svc .go{font-size:12px;font-weight:600;color:var(--paper);padding:6px 10px;border:1px solid var(--line);border-radius:999px;margin-top:1px;white-space:nowrap}
+
+/* portfólio */
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pf a{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:14px;border-radius:var(--r);text-decoration:none;border:1px solid var(--line);background:#160706;overflow:hidden;transition:border-color .2s,transform .2s}
+.pf a:hover{border-color:var(--flame);transform:translateY(-1px)}
+.pf a::after{content:"A/";position:absolute;right:-6px;bottom:-18px;font-size:72px;font-weight:300;letter-spacing:.04em;color:rgba(240,102,47,.09);line-height:1}
+.pf b{font-weight:600;font-size:16px}
+.pf small{font-size:12.5px;color:var(--mute)}
+.pf a:last-child:nth-child(odd){grid-column:1/-1;min-height:84px}
+.pf .arrow{position:absolute;top:12px;right:14px;color:var(--flame);font-size:16px}
+
+/* prova social */
+.quotes{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.q{padding:16px 18px;border-radius:var(--r);background:var(--paper);color:var(--black)}
+.q blockquote{font-size:16px;line-height:1.45;letter-spacing:-.005em}
+.q blockquote::before{content:"“";display:block;font-size:40px;line-height:.6;margin-bottom:4px;color:var(--rust)}
+.q figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--wine)}
+.brands{margin-top:22px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{font-size:13.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--paper)}
+.link{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 14px 14px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;margin-top:12px;background:#160706;transition:border-color .2s}
+.link:hover{border-color:var(--flame)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--wine);display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.link b{display:block;font-weight:600;font-size:16px;line-height:1.25}
+.link small{display:block;color:var(--mute);font-size:13.5px}
+.arrow{color:var(--flame);font-size:17px}
+
+/* processo */
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:s}
+.steps li{padding:14px;border-radius:var(--r);border:1px solid var(--line);counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font-size:12px;font-weight:600;color:var(--flame);margin-bottom:6px}
+.steps b{display:block;font-weight:600;font-size:15.5px}
+.steps small{display:block;margin-top:2px;font-size:13px;color:var(--mute);line-height:1.35}
+
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:16px;padding:16px 18px;border-radius:var(--r);border:1px dashed rgba(244,236,230,.35)}
+.contact small{display:block;font-size:12.5px;color:var(--mute)}
+.contact .num{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;user-select:all}
+.copy{font:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--rust);background:var(--rust);color:#fff;cursor:pointer}
+.copy:hover{background:var(--flame)}
+
+/* rodapé */
+footer{background:var(--wine);color:rgba(244,236,230,.8);font-size:12.5px}
+footer .col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-block:36px 42px}
+footer .mark{font-size:30px;color:var(--flame)}
+.tag{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--paper);line-height:1.7;max-width:30ch}
+
+@media (prefers-reduced-motion:no-preference){
+  .photo,.top h1,.lead,.cta{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .top h1{animation-delay:.06s}.lead{animation-delay:.1s}.cta{animation-delay:.14s}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="col">
+    <p class="mark" aria-label="A/TWO">A<i>/</i>TWO</p>
+    <p class="kicker">Produções · Franca-SP</p>
+    <figure class="photo">
+      <img src="assets/aline-audair.webp" alt="Aline e Audair, fundadores da A/TWO Produções, com câmera e drone" width="960" height="698" fetchpriority="high">
+      <figcaption>Aline &amp; Audair</figcaption>
+    </figure>
+    <h1><span class="sr">A/TWO Produções · </span>Cinema como <span>olhar.</span></h1>
+    <p class="lead">O que uma vida quer eternizar. O que uma marca precisa mostrar.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://wa.me/message/GA3UHR36BT5RG1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        Vamos conversar
+      </a>
+      <div class="cta-row">
+        <a class="btn btn-line" href="assets/a-two-producoes.vcf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6.5 6.5-6.5 1.4 0 2.7.4 3.7 1.2M18 14v6M15 17h6"/></svg>
+          Salvar contato
+        </a>
+        <a class="btn btn-line" href="https://www.atwoaudiovisual.com.br" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          Ver o site
+        </a>
+      </div>
+    </div>
+    <p class="note">WhatsApp · <b>(16) 99965-3784</b></p>
+  </div>
+</header>
+<div class="rule"></div>
+
+<main>
+  <div class="col">
+
+    <section aria-labelledby="s-svc">
+      <p class="eyebrow">Serviços</p>
+      <h2 class="t" id="s-svc">O que você deseja registrar?</h2>
+      <p class="sub">Toque em um serviço e fale direto com a gente pelo WhatsApp.</p>
+
+      <div class="side mem">
+        <div class="side-hd">
+          <div><h3>Memória</h3><small>Casamentos, festas e celebrações</small></div>
+          <a class="ig" href="https://www.instagram.com/atwo.eventos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@atwo.eventos</a>
+        </div>
+        <div data-svc="0"></div>
+      </div>
+
+      <div class="side pre">
+        <div class="side-hd">
+          <div><h3>Presença</h3><small>Empresas, marcas e eventos corporativos</small></div>
+          <a class="ig" href="https://www.instagram.com/atwo.corporativo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@atwo.corporativo</a>
+        </div>
+        <div data-svc="1"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-pf">
+      <p class="eyebrow">Portfólio</p>
+      <h2 class="t" id="s-pf">Veja nossos trabalhos</h2>
+      <div class="pf">
+        <a href="https://atwoaudiovisual.com.br/casamentos" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↗</span><b>Casamentos</b><small>Foto, filme e storymaker</small></a>
+        <a href="https://atwoaudiovisual.com.br/celebracoes" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↗</span><b>Celebrações</b><small>15 anos e outros marcos</small></a>
+        <a href="https://atwoaudiovisual.com.br/filmes" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↗</span><b>Filmes</b><small>Histórias para sentir de novo</small></a>
+        <a href="https://atwoaudiovisual.com.br/corporativo" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↗</span><b>Corporativo</b><small>Foto e vídeo para marcas</small></a>
+        <a href="https://atwoaudiovisual.com.br/drone" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↗</span><b>Drone</b><small>Imagens aéreas</small></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-ps">
+      <p class="eyebrow">Quem confiou</p>
+      <h2 class="t" id="s-ps">Histórias que confiaram no nosso olhar</h2>
+      <div class="quotes">
+        <figure class="q"><blockquote>Seu trabalho é impecável. Obrigada por ter eternizado nosso sonho!</blockquote><figcaption>Leticia Damando</figcaption></figure>
+        <figure class="q"><blockquote>Vocês conseguiram registrar momentos tão especiais de uma forma linda.</blockquote><figcaption>Eponina Frade</figcaption></figure>
+        <figure class="q"><blockquote>Obrigada por eternizar pedacinhos desse dia que ficará para sempre na nossa memória!</blockquote><figcaption>Maria Eduarda Paiva</figcaption></figure>
+      </div>
+      <p class="brands">Marcas atendidas</p>
+      <div class="chips">
+        <span>Heat BBQ</span><span>La Borgata</span><span>La Veríssima</span><span>Darinis Burguer</span><span>Pizzaria Lá Italia</span><span>Fermilão Belezaria</span><span>Centro Estético Corporio</span><span>Clube de Permuta</span><span>Ave Palavra</span><span>Dra. Daniely Branquinho</span>
+      </div>
+      <a class="link" href="https://share.google/alduESqXxWU84Q8SZ" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span>
+        <span><b>Avaliações no Google</b><small>Veja e deixe sua avaliação</small></span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section aria-labelledby="s-pr">
+      <p class="eyebrow">Como funciona</p>
+      <h2 class="t" id="s-pr">Do primeiro contato à entrega</h2>
+      <ol class="steps">
+        <li><b>Conversamos</b><small>Entendemos o que você quer contar.</small></li>
+        <li><b>Planejamos</b><small>Definimos detalhes e direção.</small></li>
+        <li><b>Registramos</b><small>O plano vira imagem.</small></li>
+        <li><b>Entregamos</b><small>O trabalho pronto, como combinado.</small></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="s-ct">
+      <p class="eyebrow">Contato</p>
+      <h2 class="t" id="s-ct">Fale com a A/TWO</h2>
+      <a class="link" href="https://www.instagram.com/atwo.eventos" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></span>
+        <span><b>Instagram Eventos</b><small>@atwo.eventos</small></span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/atwo.corporativo" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></span>
+        <span><b>Instagram Corporativo</b><small>@atwo.corporativo</small></span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="contact">
+        <div><small>WhatsApp · Franca-SP e região</small><span class="num" id="num">(16) 99965-3784</span></div>
+        <button class="copy" type="button" id="copy-num">Copiar</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="col">
+    <p class="mark" aria-hidden="true">A<i>/</i>TWO</p>
+    <p class="tag">Vida real não se repete. Por isso merece cinema.</p>
+    <p>A/TWO Produções · Produtora audiovisual · Franca-SP</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WA = '5516999653784';
+  var SVC = [[
+    ['01','Storymaker para Eventos','Cobertura em tempo real de casamentos e celebrações, com registros espontâneos e vídeos editados para reviver cada momento.'],
+    ['02','Fotografia de Casamentos e Eventos','Fotografia documental com olhar editorial, valorizando emoções, conexões e momentos verdadeiros.'],
+    ['03','Filmes de Casamentos e Eventos','Produções cinematográficas que transformam momentos especiais em histórias para sentir novamente.']
+  ],[
+    ['04','Produção Audiovisual Mensal para Empresas','Planejamento criativo, roteiros, captação e edição de vídeos e fotos que valorizam sua marca.'],
+    ['05','Fotografia Corporativa e Comercial','Retratos profissionais, produtos e ambientes fotografados para fortalecer a imagem do seu negócio.'],
+    ['06','Cobertura de Eventos Corporativos','Storymaker, fotografia e vídeo para registrar e comunicar eventos, lançamentos, palestras e experiências empresariais.']
+  ]];
+  var esc = function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+  document.querySelectorAll('[data-svc]').forEach(function(box){
+    SVC[+box.getAttribute('data-svc')].forEach(function(s){
+      var a=document.createElement('a');
+      a.className='svc';a.target='_blank';a.rel='noopener';
+      a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, A/TWO! Vim pelo cartão e quero saber mais sobre '+s[1]+'.');
+      a.innerHTML='<span class="n">'+s[0]+'</span><span><b>'+esc(s[1])+'</b><small>'+esc(s[2])+'</small></span><span class="go">Orçar</span>';
+      box.appendChild(a);
+    });
+  });
+  var b=document.getElementById('copy-num');
+  b.addEventListener('click',function(){
+    function reset(l){b.textContent=l;setTimeout(function(){b.textContent='Copiar'},1800)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var s=getSelection();s.removeAllRanges();s.addRange(r);reset('Selecionado')}
+    try{navigator.clipboard.writeText('+55 16 99965-3784').then(function(){reset('Copiado')},fallback)}catch(e){fallback()}
+  });
+})();
+</script>
+</body>
+</html>
