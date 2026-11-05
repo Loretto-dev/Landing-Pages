@@ -41,10 +41,10 @@
   });
   if(pedido.nome){fdNome.value=pedido.nome;fdZap.value=pedido.whatsapp||'';fdEmp.value=pedido.empresa||''}
   document.getElementById('comecar').onclick=()=>window.irSlide(9);
-  // Pagamento Pix estático (chave em config.js) (BR Code gerado no navegador, sem API)
+  // Pagamento Pix estático: BR Code gerado no navegador com a chave de config.js
   const avPg=document.getElementById('avPg'),pgEr=document.getElementById('pgEr');
   const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
-  const limpa=(t,n)=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 .\-@]/g,'').toUpperCase().slice(0,n).trim();
+  const limpa=(t,n)=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 .\-@]/g,'').toUpperCase().slice(0,n).trim();
   function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
   function brcode(px,valor,txid){
     const conta=tlv('00','br.gov.bcb.pix')+tlv('01',px.chave.trim())+tlv('02',('Pedido '+txid).slice(0,40));
