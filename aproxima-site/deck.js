@@ -41,7 +41,7 @@
   });
   if(pedido.nome){fdNome.value=pedido.nome;fdZap.value=pedido.whatsapp||'';fdEmp.value=pedido.empresa||''}
   document.getElementById('comecar').onclick=()=>window.irSlide(9);
-  // Pagamento Pix estático da conta Cora (BR Code gerado no navegador, sem API)
+  // Pagamento Pix estático (chave em config.js) (BR Code gerado no navegador, sem API)
   const avPg=document.getElementById('avPg'),pgEr=document.getElementById('pgEr');
   const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
   const limpa=(t,n)=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 .\-@]/g,'').toUpperCase().slice(0,n).trim();
@@ -73,7 +73,7 @@
     b.textContent='Código copiado';setTimeout(()=>b.textContent='Copiar código Pix',2500);
   });
   document.getElementById('pgFeito').addEventListener('click',()=>{
-    fetch(C.supabaseUrl+'/rest/v1/rpc/aproxima_salvar_pedido',{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey,'Content-Type':'application/json'},body:JSON.stringify({p_id:pedido.id,p_dados:{pagamento:{via:'pix_cora',identificador:cod(),valor:'149.90',status:'informado_pelo_cliente',em:new Date().toISOString()}},p_arquivos:null,p_final:false})}).catch(()=>{});
+    fetch(C.supabaseUrl+'/rest/v1/rpc/aproxima_salvar_pedido',{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey,'Content-Type':'application/json'},body:JSON.stringify({p_id:pedido.id,p_dados:{pagamento:{via:'pix',identificador:cod(),valor:'149.90',status:'informado_pelo_cliente',em:new Date().toISOString()}},p_arquivos:null,p_final:false})}).catch(()=>{});
     pedido.pago=true;ls.set('aproxima-pedido',pedido);atualiza();window.irSlide(11);
   });
   const pedir=document.getElementById('pedir'),jp=document.getElementById('japaguei');
