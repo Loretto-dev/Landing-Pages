@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Aprovação | Aproxima</title>
+<meta name="theme-color" content="#0C1B33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600&display=swap">
+<style>
+:root{--night:#0C1B33;--night-2:#13284A;--card:#FFFFFF;--bg:#F2F4F8;--ink:#0C1B33;--soft:#5A6782;--line:#DCE1EA;--green:#2EE6B8;--green-ink:#0B7A5E;--amber:#FFB547;--red:#C2410C;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font-family:var(--f);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-touch-callout:none}
+.col{max-width:620px;margin-inline:auto;padding-inline:16px}
+h1,h2,p{margin:0}
+header{background:var(--night);color:#fff}
+header .col{padding-block:22px 26px}
+.brand{font-family:"Unbounded",var(--f);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--green)}
+header h1{margin-top:14px;font-size:26px;font-weight:800;line-height:1.15}
+header p{margin-top:8px;color:#B8C3D9;font-size:15px}
+.who{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.who label{font-size:13px;color:#B8C3D9}
+.who input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
+.who input::placeholder{color:#7F8BA6}
+main .col{padding-block:22px 40px;display:flex;flex-direction:column;gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.item-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+.item-hd h2{font-size:18px;font-weight:800}
+.badge{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#EEF1F6;color:var(--soft);white-space:nowrap}
+.badge.ok{background:#D9FBF1;color:var(--green-ink)}
+.badge.adj{background:#FFF1DC;color:#9A5B00}
+.shots{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 12px;background:var(--card)}
+.shots.page{max-width:340px;margin-inline:auto;gap:0}
+.shots img{width:100%;height:auto;display:block;border-radius:10px;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.shots.page img{border-radius:0}
+.shots.page img:first-child{border-radius:14px 14px 0 0}.shots.page img:last-child{border-radius:0 0 14px 14px}
+.shots::after{content:"";position:absolute;inset:0}
+.cap{font-size:12.5px;color:var(--soft);padding:8px 18px 0}
+.act{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:800;font-size:15px;padding:14px 12px;border-radius:12px;border:1.5px solid transparent;cursor:pointer}
+.b-ok{background:var(--night);color:#fff}
+.b-ok:hover{background:var(--night-2)}
+.b-adj{background:#fff;color:var(--ink);border-color:var(--line)}
+.b-adj:hover{border-color:var(--ink)}
+.b-send{background:var(--amber);color:var(--night)}
+textarea{font:inherit;width:100%;min-height:110px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
+.adj{display:none;flex-direction:column;gap:10px}
+.adj.on{display:flex}
+.msg{font-size:14px;color:var(--soft)}
+.msg.err{color:var(--red)}
+.done{font-size:14px;padding:12px 14px;border-radius:12px;background:#F6F8FB;color:var(--soft)}
+.done b{color:var(--ink)}
+.note{font-size:13px;color:var(--soft);text-align:center;line-height:1.6}
+.gate{padding:60px 16px;text-align:center;color:var(--soft)}
+[hidden]{display:none!important}
+@media print{body{display:none}}
+</style>
+</head>
+<body oncontextmenu="return false">
+<header>
+  <div class="col">
+    <p class="brand">Aproxima</p>
+    <h1 id="ttl">Aprovação</h1>
+    <p>Confira cada item e toque em <b>Aprovar</b> ou <b>Pedir ajustes</b>. Se pedir ajustes, conte o que deseja mudar.</p>
+    <div class="who" id="who" hidden>
+      <label for="nome">Seu nome</label>
+      <input id="nome" autocomplete="name" placeholder="Ex.: Aline" maxlength="120">
+    </div>
+  </div>
+</header>
+<main>
+  <div class="col" id="list"><p class="gate" id="gate">Carregando…</p></div>
+</main>
+<script>
+(function(){
+  var SB='https://nlkcroygnjhwyhqywive.supabase.co/rest/v1/rpc/';
+  var KEY='sb_publishable_KJZtDo2GCumMy0mMHkEb5A_OhUmdtpX';
+  var SLUG=location.pathname.split('/').filter(Boolean)[0]||'';
+  var TOKEN=(location.hash.match(/t=([^&]+)/)||[])[1]||'';
+  var IMGS={
+    'pagina':{page:true,cap:'Prévia no celular. Na página real os botões funcionam.',src:['pagina-1.jpg','pagina-2.jpg','pagina-3.jpg','pagina-4.jpg']},
+    'cartao-aline':{cap:'Frente e verso. 85 x 54 mm. O QR real entra depois da aprovação.',src:['frente.jpg','verso-aline.jpg']},
+    'cartao-audair':{cap:'Frente e verso. 85 x 54 mm. O QR real entra depois da aprovação.',src:['frente.jpg','verso-audair.jpg']}
+  };
+  var $=function(id){return document.getElementById(id)};
+  function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+  try{var n=localStorage.getItem('aprov-nome');if(n)$('nome').value=n}catch(e){}
+  $('nome').addEventListener('change',function(){try{localStorage.setItem('aprov-nome',this.value)}catch(e){}});
+  function fmt(d){try{return new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function render(d){
+    $('ttl').textContent='Aprovação · '+d.cliente; document.title='Aprovação · '+d.cliente;
+    $('who').hidden=false;
+    var list=$('list'); list.textContent='';
+    d.itens.forEach(function(it){
+      var cfg=IMGS[it.id]; if(!cfg)return;
+      var r=d.respostas[it.id];
+      var box=el('section','item');
+      var hd=el('div','item-hd'); hd.appendChild(el('h2',null,it.titulo));
+      var badge=el('span','badge'+(r?(r.decisao==='aprovado'?' ok':' adj'):''),r?(r.decisao==='aprovado'?'Aprovado':'Ajustes pedidos'):'Aguardando');
+      hd.appendChild(badge); box.appendChild(hd);
+      var sh=el('div','shots'+(cfg.page?' page':''));
+      cfg.src.forEach(function(s){var i=new Image();i.src='img/'+s;i.alt='';i.draggable=false;i.decoding='async';sh.appendChild(i)});
+      box.appendChild(sh); box.appendChild(el('p','cap',cfg.cap));
+      var act=el('div','act');
+      if(r){var dn=el('p','done');dn.appendChild(el('b',null,(r.decisao==='aprovado'?'Aprovado':'Ajustes pedidos')));dn.appendChild(document.createTextNode((r.nome?' por '+r.nome:'')+' em '+fmt(r.em)+(r.comentario?': “'+r.comentario+'”':'')+'. Você pode responder de novo se mudar de ideia.'));act.appendChild(dn)}
+      var row=el('div','row'), bok=el('button','b-ok','Aprovar'), badj=el('button','b-adj','Pedir ajustes');
+      bok.type=badj.type='button'; row.appendChild(bok); row.appendChild(badj); act.appendChild(row);
+      var adj=el('div','adj'), ta=el('textarea'); ta.placeholder='O que você quer mudar? Ex.: trocar a cor do verso, corrigir meu cargo…'; ta.maxLength=2000;
+      var send=el('button','b-send','Enviar pedido de ajustes'); send.type='button';
+      adj.appendChild(ta); adj.appendChild(send); act.appendChild(adj);
+      var msg=el('p','msg'); act.appendChild(msg); box.appendChild(act); list.appendChild(box);
+      function go(dec,com,btn){
+        msg.className='msg'; msg.textContent='Enviando…'; btn.disabled=true;
+        rpc('aproxima_aprovacao_responder',{p_slug:SLUG,p_token:TOKEN,p_item:it.id,p_decisao:dec,p_comentario:com||null,p_nome:$('nome').value||null})
+          .then(function(ok){if(!ok)throw 0;return load()})
+          .catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Não foi possível enviar. Tente de novo em instantes.'});
+      }
+      bok.onclick=function(){go('aprovado',null,bok)};
+      badj.onclick=function(){adj.classList.toggle('on');if(adj.classList.contains('on'))ta.focus()};
+      send.onclick=function(){if(!ta.value.trim()){msg.className='msg err';msg.textContent='Escreva o que deseja ajustar.';ta.focus();return}go('ajustes',ta.value.trim(),send)};
+    });
+    list.appendChild(el('p','note','Prévias com marca d’água, apenas para aprovação. Os arquivos finais são liberados após a aprovação.'));
+  }
+  function load(){return rpc('aproxima_aprovacao_get',{p_slug:SLUG,p_token:TOKEN}).then(function(d){if(!d)throw 0;render(d)})}
+  load().catch(function(){$('gate').textContent='Link inválido ou expirado. Peça um novo link a quem enviou.'});
+  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+  document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'||k==='u'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>
