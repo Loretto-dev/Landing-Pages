@@ -1,0 +1,7 @@
+# Segredos nunca sobem
+.env
+.env.*
+*.pem
+*.key
+.vercel/
+node_modules/
