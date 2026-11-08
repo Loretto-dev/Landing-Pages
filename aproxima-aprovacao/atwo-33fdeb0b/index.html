@@ -22,6 +22,7 @@ header .col{padding-block:22px 26px}
 .brand{font-family:"Unbounded",var(--f);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--green)}
 header h1{margin-top:14px;font-size:26px;font-weight:800;line-height:1.15}
 header p{margin-top:8px;color:#B8C3D9;font-size:15px}
+.warn{margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,181,71,.14);border:1px solid rgba(255,181,71,.45);color:#FFD9A0;font-size:14px;line-height:1.45}
 .who{margin-top:16px;display:flex;flex-direction:column;gap:6px}
 .who label{font-size:13px;color:#B8C3D9}
 .who input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
@@ -68,6 +69,7 @@ textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
     <p class="brand">Aproxima</p>
     <h1 id="ttl">Aprovação</h1>
     <p>Confira cada item e toque em <b>Aprovar</b> ou <b>Pedir ajustes</b>. Se pedir ajustes, conte o que deseja mudar.</p>
+    <p class="warn">Prévias com marca d’água, apenas para aprovação. Os arquivos finais são liberados após a aprovação.</p>
     <div class="who" id="who" hidden>
       <label for="nome">Seu nome</label>
       <input id="nome" autocomplete="name" placeholder="Ex.: Aline" maxlength="120">
@@ -106,7 +108,7 @@ textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
       var badge=el('span','badge'+(r?(r.decisao==='aprovado'?' ok':' adj'):''),r?(r.decisao==='aprovado'?'Aprovado':'Ajustes pedidos'):'Aguardando');
       hd.appendChild(badge); box.appendChild(hd);
       var sh=el('div','shots'+(cfg.page?' page':''));
-      cfg.src.forEach(function(s){var i=new Image();i.src='img/'+s;i.alt='';i.draggable=false;i.decoding='async';sh.appendChild(i)});
+      cfg.src.forEach(function(s){var i=new Image();i.src='img/'+s+'?v=2';i.alt='';i.draggable=false;i.decoding='async';sh.appendChild(i)});
       box.appendChild(sh); box.appendChild(el('p','cap',cfg.cap));
       var act=el('div','act');
       if(r){var dn=el('p','done');dn.appendChild(el('b',null,(r.decisao==='aprovado'?'Aprovado':'Ajustes pedidos')));dn.appendChild(document.createTextNode((r.nome?' por '+r.nome:'')+' em '+fmt(r.em)+(r.comentario?': “'+r.comentario+'”':'')+'. Você pode responder de novo se mudar de ideia.'));act.appendChild(dn)}
@@ -126,7 +128,6 @@ textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
       badj.onclick=function(){adj.classList.toggle('on');if(adj.classList.contains('on'))ta.focus()};
       send.onclick=function(){if(!ta.value.trim()){msg.className='msg err';msg.textContent='Escreva o que deseja ajustar.';ta.focus();return}go('ajustes',ta.value.trim(),send)};
     });
-    list.appendChild(el('p','note','Prévias com marca d’água, apenas para aprovação. Os arquivos finais são liberados após a aprovação.'));
   }
   function load(){return rpc('aproxima_aprovacao_get',{p_slug:SLUG,p_token:TOKEN}).then(function(d){if(!d)throw 0;render(d)})}
   load().catch(function(){$('gate').textContent='Link inválido ou expirado. Peça um novo link a quem enviou.'});
