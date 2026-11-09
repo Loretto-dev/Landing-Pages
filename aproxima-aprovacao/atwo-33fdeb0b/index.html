@@ -83,7 +83,7 @@ textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
 (function(){
   var SB='https://nlkcroygnjhwyhqywive.supabase.co/rest/v1/rpc/';
   var KEY='sb_publishable_KJZtDo2GCumMy0mMHkEb5A_OhUmdtpX';
-  var SLUG=location.pathname.split('/').filter(Boolean)[0]||'';
+  var SLUG='atwo-33fdeb0b';
   var TOKEN=(location.hash.match(/t=([^&]+)/)||[])[1]||'';
   var IMGS={
     'pagina':{page:true,cap:'Prévia no celular. Na página real os botões funcionam.',src:['pagina-1.jpg','pagina-2.jpg','pagina-3.jpg','pagina-4.jpg']},
@@ -108,7 +108,7 @@ textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
       var badge=el('span','badge'+(r?(r.decisao==='aprovado'?' ok':' adj'):''),r?(r.decisao==='aprovado'?'Aprovado':'Ajustes pedidos'):'Aguardando');
       hd.appendChild(badge); box.appendChild(hd);
       var sh=el('div','shots'+(cfg.page?' page':''));
-      cfg.src.forEach(function(s){var i=new Image();i.src='img/'+s+'?v=2';i.alt='';i.draggable=false;i.decoding='async';sh.appendChild(i)});
+      cfg.src.forEach(function(s){var i=new Image();i.src='/atwo-33fdeb0b/img/'+s+'?v=2';i.alt='';i.draggable=false;i.decoding='async';sh.appendChild(i)});
       box.appendChild(sh); box.appendChild(el('p','cap',cfg.cap));
       var act=el('div','act');
       if(r){var dn=el('p','done');dn.appendChild(el('b',null,(r.decisao==='aprovado'?'Aprovado':'Ajustes pedidos')));dn.appendChild(document.createTextNode((r.nome?' por '+r.nome:'')+' em '+fmt(r.em)+(r.comentario?': “'+r.comentario+'”':'')+'. Você pode responder de novo se mudar de ideia.'));act.appendChild(dn)}

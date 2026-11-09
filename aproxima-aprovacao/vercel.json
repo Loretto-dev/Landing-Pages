@@ -1,4 +1,8 @@
 {
+  "rewrites": [
+    { "source": "/aprovacao", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-33fdeb0b/index.html" },
+    { "source": "/aprovacao/", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-33fdeb0b/index.html" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
