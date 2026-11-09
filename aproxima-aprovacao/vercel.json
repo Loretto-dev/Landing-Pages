@@ -1,14 +1,29 @@
 {
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-site/index.html" },
+    { "source": "/assets/:path*", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-site/assets/:path*" },
     { "source": "/aprovacao", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-33fdeb0b/index.html" },
-    { "source": "/aprovacao/", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-33fdeb0b/index.html" }
+    { "source": "/aprovacao/", "has": [{ "type": "host", "value": "atwo.aproximebrasil.online" }], "destination": "/atwo-33fdeb0b/index.html" },
+    { "source": "/", "destination": "/inicio.html" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
-      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
       { "key": "X-Frame-Options", "value": "DENY" },
-      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
       { "key": "X-Content-Type-Options", "value": "nosniff" }
+    ]},
+    { "source": "/aprovacao(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+      { "key": "Referrer-Policy", "value": "no-referrer" }
+    ]},
+    { "source": "/atwo-33fdeb0b/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+      { "key": "Referrer-Policy", "value": "no-referrer" }
+    ]},
+    { "source": "/inicio.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]},
+    { "source": "/assets/(.*)\\.vcf", "headers": [
+      { "key": "Content-Type", "value": "text/vcard; charset=utf-8" },
+      { "key": "Content-Disposition", "value": "attachment; filename=\"a-two-producoes.vcf\"" }
     ]}
   ]
 }

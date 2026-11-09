@@ -10,3 +10,7 @@ RPCs `aproxima_aprovacao_get(slug, token)` e `aproxima_aprovacao_responder(...)`
     join aproxima_aprovacoes a on a.id = r.aprovacao_id order by r.created_at desc;
 
 Deploy: `npx vercel --scope lorettodevs-projects deploy --prod --yes --name aproxima-aprovacao` dentro desta pasta.
+
+Página de links publicada no mesmo projeto: `atwo-site/` (cópia de `../a-two-links/`) é servida na raiz de
+`atwo.aproximebrasil.online` por rewrite de host (`/` e `/assets/*`). Ao mudar `a-two-links/`, copie de novo para `atwo-site/`.
+Outros hosts caem em `inicio.html` (placeholder).
