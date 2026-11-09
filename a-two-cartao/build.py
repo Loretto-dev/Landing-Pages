@@ -9,7 +9,7 @@ from reportlab.lib.colors import CMYKColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://a-two-producoes.vercel.app"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://atwo.aproximebrasil.online"
 for w in (300, 400, 500, 600):
     pdfmetrics.registerFont(TTFont(f"IT{w}", f"fonts/InterTight-{w}.ttf"))
 
