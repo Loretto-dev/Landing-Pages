@@ -49,6 +49,7 @@ p{margin:0;color:var(--nevoa);font-size:clamp(1rem,1.4vw,1.2rem);max-width:36rem
 /* ===== Logo ===== */
 .logo{display:flex;align-items:center;gap:14px;font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em}
 .logo svg{width:1.6em;height:1.6em;flex:none}
+.marca{display:flex;flex-direction:column;line-height:1}.marca small{font-family:var(--f-body);font-weight:700;font-size:.4em;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa);margin-top:.45em}
 .tag{font-family:var(--f-display);font-weight:500;font-size:clamp(1rem,1.8vw,1.35rem);color:var(--papel)}
 
 /* ===== Cartão 85x54 ===== */

@@ -1,4 +1,4 @@
-"""Arte do cartão NFC Aproxima: 85 x 54 mm, sangria 3 mm, frente + verso com QR.
+"""Arte do cartão NFC Aproxima by Bravonte Connect: 85 x 54 mm, sangria 3 mm, frente + verso com QR.
 Uso: python3 cartao.py pedido.json saida_dir
 pedido.json: {slug, url, nome, cargo, empresa, registro, cores:{fundo,destaque}, logo (caminho opcional)}
 Gera: <saida>/cartao-<slug>-grafica.pdf (marcas de corte), -sangria.pdf e previews PNG (se pdftoppm existir).

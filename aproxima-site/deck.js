@@ -13,7 +13,7 @@
   const s9=sec('Seus dados','<div class="passo in">Passo 1 de 4</div><h2 class="in">Primeiro, quem é você?</h2><p class="in">Com isso criamos o número do seu pedido.</p><form class="fd in" id="fd" novalidate><label>Nome<input id="fdNome" autocomplete="name" placeholder="Ex.: Ana Souza"></label><label>WhatsApp com DDD<input id="fdZap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999"></label><label>Empresa<input id="fdEmp" autocomplete="organization" placeholder="Ex.: Souza Engenharia"></label><p class="er" id="fdEr" role="alert"></p><button class="btn" type="submit" id="fdBtn">Continuar para o pagamento</button></form>');
   const s10=sec('Pagamento','<div class="passo in">Passo 2 de 4</div><h2 class="in">Agora o pagamento, por Pix.</h2><p class="in">Seu pedido: <span class="codigo" id="cod10"></span></p><p class="in">R$ 149,90 por cartão, com arte, página de links e QR Code. Pague pelo app do seu banco e depois toque em "Já fiz o Pix".</p><form class="fd in" id="fpg" novalidate><p class="er" id="pgEr" role="alert"></p><button class="btn" type="submit" id="pgBtn">Gerar Pix de R$ 149,90</button></form><div class="pix in" id="pix" hidden><div class="qrbox" id="pgQr" role="img" aria-label="QR Code Pix"></div><label class="cola">Pix copia e cola<textarea id="pgEmv" readonly rows="3"></textarea></label><button class="btn sec" type="button" id="pgCopiar">Copiar código Pix</button><button class="btn" type="button" id="pgFeito">Já fiz o Pix</button><p class="nota" id="pgSt">A conferência do pagamento é feita pela nossa equipe antes de produzir o cartão.</p></div><p class="in" style="font-size:.9rem;color:var(--ambar);margin:0" id="avPg"></p>');
   const s11=sec('Formulário do pedido','<div class="passo in">Passo 3 de 4</div><h2 class="in">Obrigado! Agora o formulário.</h2><p class="in">Logotipo, cores, links, serviços e contatos. Leva poucos minutos e dá para enviar os arquivos direto pelo formulário.</p><div class="cta in"><a class="btn" id="irForm" href="/pedido">Preencher o formulário</a></div>');
-  const s12=sec('Solicitar pelo WhatsApp','<h2 class="in">Você continuará sua solicitação pelo WhatsApp.</h2><p class="in">Nossa equipe atende você por lá: dados, pagamento e envio do material, tudo pela conversa. Esta é a mensagem que vai ser enviada:</p><div class="msgtela in">Olá! Quero solicitar meu cartão Aproxima.</div><a class="zapgrande in" id="zap12" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a>','centro');
+  const s12=sec('Solicitar pelo WhatsApp','<h2 class="in">Você continuará sua solicitação pelo WhatsApp.</h2><p class="in">Nossa equipe atende você por lá: dados, pagamento e envio do material, tudo pela conversa. Esta é a mensagem que vai ser enviada:</p><div class="msgtela in">Olá! Quero solicitar meu cartão Aproxima by Bravonte Connect.</div><a class="zapgrande in" id="zap12" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a>','centro');
   [sE,s9,s10,s11,s12].forEach(s=>barra.parentNode.insertBefore(s,barra));
   const q=new URLSearchParams(location.search);
   const mp=q.get('payment_id')||q.get('collection_id')||'';
@@ -22,7 +22,7 @@
     const c=cod();
     document.getElementById('cod10').textContent=c||'(preencha o passo 1)';
     document.getElementById('irForm').href='/pedido?'+(pedido.id?'p='+pedido.id+'&':'')+'pago=1'+(mp?'&mp='+encodeURIComponent(mp):'');
-    document.getElementById('zap12').href=zapUrl('Olá! Quero solicitar meu cartão Aproxima.');
+    document.getElementById('zap12').href=zapUrl('Olá! Quero solicitar meu cartão Aproxima by Bravonte Connect.');
   }
   atualiza();
   document.getElementById('fd').addEventListener('submit',async e=>{
@@ -59,7 +59,7 @@
     document.getElementById('pgEmv').value=emv;
     document.getElementById('fpg').hidden=true;document.getElementById('pix').hidden=false;
   }
-  function semPix(){avPg.innerHTML='O Pix automático está sendo ativado. Para pedir agora, <a href="'+zapUrl('Olá! Quero pagar meu cartão Aproxima. Pedido: '+cod())+'" target="_blank" rel="noopener" style="color:inherit">fale com a equipe pelo WhatsApp</a>.'}
+  function semPix(){avPg.innerHTML='O Pix automático está sendo ativado. Para pedir agora, <a href="'+zapUrl('Olá! Quero pagar meu cartão Aproxima by Bravonte Connect. Pedido: '+cod())+'" target="_blank" rel="noopener" style="color:inherit">fale com a equipe pelo WhatsApp</a>.'}
   document.getElementById('fpg').addEventListener('submit',e=>{
     e.preventDefault();pgEr.textContent='';avPg.textContent='';
     if(!pedido.id){window.irSlide(9);return}
