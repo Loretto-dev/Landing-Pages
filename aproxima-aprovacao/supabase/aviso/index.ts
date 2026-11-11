@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ erro: "metodo" }, 405);
   let id = "";
   try { id = String((await req.json()).id || ""); } catch { /* */ }
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ erro: "id" }, 400);
+  if (!/^\d{1,18}$/.test(id) && !/^[0-9a-f-]{36}$/i.test(id)) return json({ erro: "id" }, 400);
   const sb = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
   // reserva o aviso (uma vez só, e só para resposta recente)
   const { data: r } = await sb.from("aproxima_aprovacao_respostas")
