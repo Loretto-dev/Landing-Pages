@@ -51,11 +51,11 @@ SYM=logo('2afd8070-Si_mbolo_Bravonte_2.png',900)
 def front(c,o):
     W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
     sh=15*mm; sw=sh*4928/5238
-    c.drawImage(SYM,o+(W-sw)/2,o+H/2-sh/2+4.5*mm,sw,sh,mask='auto')
+    c.drawImage(SYM,o+(W-sw)/2,o+H/2-sh/2+2.5*mm,sw,sh,mask='auto')
     lw=38*mm; lh=lw/WR
     # nome da Bravonte abaixo do símbolo (só o texto do logotipo, recortado do horizontal)
-    c.drawImage(LBW,o+(W-lw)/2,o+H/2-sh/2+4.5*mm-6.5*mm-lh,lw,lh,mask='auto')
-    nfc(c,o+W-8*mm-3.6*mm,o+8*mm+3.6*mm,BEIGE,1.0)
+    c.drawImage(LBW,o+(W-lw)/2,o+H/2-sh/2+2.5*mm-6.5*mm-lh,lw,lh,mask='auto')
+    nfc(c,o+W/2-1.8*mm,o+H-10.5*mm,BEIGE,.8)
 def back(c,o):
     W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
     x=o+8*mm; top=o+H-8*mm; base=o+8*mm
