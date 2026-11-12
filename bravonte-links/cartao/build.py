@@ -48,12 +48,11 @@ def back(c,o):
     top=o+H-7*mm
     text(c,x,top-7*mm,'Ortega','Inter-Bold',17,NAVY,-.2)
     text(c,x,top-11.8*mm,'CEO','Inter-SemiBold',7.5,NAVY,.3)
-    lw=30*mm; lh=lw*1086/8000
-    c.drawImage(LN,x,top-20*mm,lw,lh,mask='auto')
-    y=o+7*mm+15.2*mm
-    for i,s in enumerate(['(11) 97641-2552','contato@bravonte.com','bravonte.com','@bravontecompany']):
-        text(c,x,y-i*4.1*mm,s,'Inter-Medium',7.2,NAVY,.1)
-    text(c,x,o+7*mm-2.2*mm,'VITÓRIA · FRANCA · SÃO PAULO','Inter-Regular',4.8,NAVY,.5)
+    y=o+H/2+1*mm
+    for i,s in enumerate(['(11) 97641-2552','bravonte.com']):
+        text(c,x,y-i*5*mm,s,'Inter-Medium',8.5,NAVY,.1)
+    lw=34*mm; lh=lw*1086/8000
+    c.drawImage(LN,x,o+7*mm,lw,lh,mask='auto')
     # QR
     q=segno.make(URL,error='m'); m=q.matrix; n=len(m); quiet=1
     box=26*mm; bx=o+W-7*mm-box; by=o+H/2-box/2+1.5*mm
