@@ -37,28 +37,41 @@ def text(c,x,y,s,font,size,col,sp=0,anchor='l'):
     fill(c,col); t=c.beginText(); t.setFont(font,size); t.setCharSpace(sp); w=pdfmetrics.stringWidth(s,font,size)+sp*(len(s)-1)
     if anchor=='c': x-=w/2
     t.setTextOrigin(x,y); t.textOut(s); c.drawText(t)
+def wordmark(n,w=1400):
+    im=Image.open(U+n).convert('RGBA'); a=im.split()[3]
+    cols=[a.crop((x,0,x+1,im.height)).getbbox() is not None for x in range(im.width)]
+    x=0
+    while cols[x]: x+=1          # percorre o escudo
+    while not cols[x]: x+=1      # vão entre escudo e texto
+    im=im.crop((x,0,im.width,im.height)); im=im.crop(im.getbbox())
+    im=im.resize((w,int(w*im.height/im.width)),Image.LANCZOS); b=io.BytesIO(); im.save(b,'PNG'); b.seek(0)
+    return ImageReader(b), im.width/im.height
+LBW,WR=wordmark('d324ed0e-Logotipo_Bravonte_versa_o_horizontal_2.png')
 SYM=logo('2afd8070-Si_mbolo_Bravonte_2.png',900)
 def front(c,o):
-    # minimalista: só o símbolo, muito espaço livre
     W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
     sh=15*mm; sw=sh*4928/5238
-    c.drawImage(SYM,o+(W-sw)/2,o+(H-sh)/2,sw,sh,mask='auto')
+    c.drawImage(SYM,o+(W-sw)/2,o+H/2-sh/2+4.5*mm,sw,sh,mask='auto')
+    lw=38*mm; lh=lw/WR
+    # nome da Bravonte abaixo do símbolo (só o texto do logotipo, recortado do horizontal)
+    c.drawImage(LBW,o+(W-lw)/2,o+H/2-sh/2+4.5*mm-6.5*mm-lh,lw,lh,mask='auto')
+    nfc(c,o+W-8*mm-3.6*mm,o+8*mm+3.6*mm,BEIGE,1.0)
 def back(c,o):
     W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
     x=o+8*mm; top=o+H-8*mm; base=o+8*mm
-    text(c,x,top-5*mm,'Ortega','Inter-Medium',13,BEIGE,-.1)
-    text(c,x,top-9.6*mm,'CEO','Inter-Regular',6.2,BEIGE,1.2)
+    text(c,x,top-5*mm,'Ortega','Inter-SemiBold',14,BEIGE,-.1)
+    text(c,x,top-9.8*mm,'CEO','Inter-Regular',6.4,BEIGE,1.2)
+    for i,s in enumerate(['(11) 97641-2552','bravonte.com']):
+        text(c,x,o+H/2-3*mm-i*4.6*mm,s,'Inter-Regular',7.6,BEIGE,.1)
     lw=27*mm; lh=lw*1086/8000
     c.drawImage(LB,x,base,lw,lh,mask='auto')
-    # QR discreto + símbolo de aproximação (obrigatório)
     q=segno.make(URL,error='m'); m=q.matrix; n=len(m)
-    box=17*mm; bx=o+W-8*mm-box; by=base-1*mm
-    fill(c,BEIGE); c.roundRect(bx,by,box,box,1.6*mm,stroke=0,fill=1)
-    pad=1.6*mm; cell=(box-2*pad)/n; fill(c,NAVY)
+    box=21*mm; bx=o+W-8*mm-box; by=o+H/2-box/2
+    fill(c,BEIGE); c.roundRect(bx,by,box,box,1.8*mm,stroke=0,fill=1)
+    pad=1.8*mm; cell=(box-2*pad)/n; fill(c,NAVY)
     for r in range(n):
         for k in range(n):
             if m[r][k]: c.rect(bx+pad+k*cell,by+box-pad-(r+1)*cell,cell+.02,cell+.02,stroke=0,fill=1)
-    nfc(c,bx+box/2-2.1*mm,by+box+7.2*mm,BEIGE,1.0)
 def nfc(c,cx,cy,col=NAVY,k=1.0):
     # símbolo de aproximação (contactless): 4 ondas abrindo para a direita
     c.setStrokeColorCMYK(*col); c.setLineWidth(.55*mm*0.8*k); c.setLineCap(1)
