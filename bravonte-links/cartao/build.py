@@ -70,7 +70,6 @@ def wm(c,o,px,py,w):   # marca d'água: canto superior esquerdo (px,py), largura
 def front(c,o):
     W,H=91*mm,60*mm; bg(c,o,508,330); wm(c,o,-60,-90,1130)
     cx,cy=P(o,508,330,H)
-    c.setStrokeColorCMYK(*BEIGE); c.setLineWidth(.35*mm); c.ellipse(cx-18.4*mm,cy-18.2*mm,cx+18.4*mm,cy+18.2*mm,stroke=1,fill=0)
     x,y=P(o,453,330,H); sw=110*SX; sh=117*SY
     c.drawImage(SYM,x,y,sw,sh,mask='auto')
     ww=445*SX; hh=ww/WR; x,y=P(o,285,392,H)
