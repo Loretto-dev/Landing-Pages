@@ -48,30 +48,48 @@ def wordmark(n,w=1400):
     return ImageReader(b), im.width/im.height
 LBW,WR=wordmark('d324ed0e-Logotipo_Bravonte_versa_o_horizontal_2.png')
 SYM=logo('2afd8070-Si_mbolo_Bravonte_2.png',900)
+from reportlab.lib.colors import CMYKColor
+def WM():
+    im=Image.open(U+'2afd8070-Si_mbolo_Bravonte_2.png').convert('RGBA').resize((1400,int(1400*5238/4928)),Image.LANCZOS)
+    r,g,b,a=im.split(); a=a.point(lambda v:int(v*.065)); im=Image.merge('RGBA',(r,g,b,a))
+    bf=io.BytesIO(); im.save(bf,'PNG'); bf.seek(0); return ImageReader(bf)
+WMK=WM()
+LIGHT=(.08,.07,.08,0)   # prata do logo
+SX=85*mm/1016; SY=54*mm/662   # referência (px da arte da Mariana) -> mm
+def P(o,px,py,H):           # px,py (topo-esq da referência) -> pt no PDF
+    return o+3*mm+px*SX, o+3*mm+(662-py)*SY
+def bg(c,o,cxp,cyp):
+    W,H=91*mm,60*mm; c.saveState(); p=c.beginPath(); p.rect(o,o,W,H); c.clipPath(p,stroke=0,fill=0)
+    x,y=P(o,cxp,cyp,H)
+    c.radialGradient(x,y,70*mm,[CMYKColor(1,.50,.14,.78),CMYKColor(*NAVY)],[0,1],extend=True)
+    c.restoreState()
+def wm(c,o,px,py,w):   # marca d'água: canto superior esquerdo (px,py), largura w px da referência
+    W,H=91*mm,60*mm; c.saveState(); p=c.beginPath(); p.rect(o,o,W,H); c.clipPath(p,stroke=0,fill=0)
+    x,y=P(o,px,py,H); ww=w*SX; hh=ww*5238/4928
+    c.drawImage(WMK,x,y-hh,ww,hh,mask='auto'); c.restoreState()
 def front(c,o):
-    W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
-    sh=15*mm; sw=sh*4928/5238
-    c.drawImage(SYM,o+(W-sw)/2,o+H/2-sh/2+2.5*mm,sw,sh,mask='auto')
-    lw=38*mm; lh=lw/WR
-    # nome da Bravonte abaixo do símbolo (só o texto do logotipo, recortado do horizontal)
-    c.drawImage(LBW,o+(W-lw)/2,o+H/2-sh/2+2.5*mm-6.5*mm-lh,lw,lh,mask='auto')
-    nfc(c,o+W/2-1.8*mm,o+H-10.5*mm,BEIGE,.8)
+    W,H=91*mm,60*mm; bg(c,o,508,330); wm(c,o,-60,-90,1130)
+    cx,cy=P(o,508,330,H)
+    c.setStrokeColorCMYK(*BEIGE); c.setLineWidth(.35*mm); c.ellipse(cx-18.4*mm,cy-18.2*mm,cx+18.4*mm,cy+18.2*mm,stroke=1,fill=0)
+    x,y=P(o,453,330,H); sw=110*SX; sh=117*SY
+    c.drawImage(SYM,x,y,sw,sh,mask='auto')
+    ww=445*SX; hh=ww/WR; x,y=P(o,285,392,H)
+    c.drawImage(LBW,x,y,ww,hh,mask='auto')
+    text(c,cx,P(o,0,432,H)[1],'INTELIGÊNCIA DE NEGÓCIOS','Inter-Medium',4.3,BEIGE,.85,'c')
 def back(c,o):
-    W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
-    x=o+8*mm; top=o+H-8*mm; base=o+8*mm
-    text(c,x,top-5*mm,'Ortega','Inter-SemiBold',14,BEIGE,-.1)
-    text(c,x,top-9.8*mm,'CEO','Inter-Regular',6.4,BEIGE,1.2)
-    for i,s in enumerate(['(11) 97641-2552','bravonte.com']):
-        text(c,x,o+H/2-3*mm-i*4.6*mm,s,'Inter-Regular',7.6,BEIGE,.1)
-    lw=27*mm; lh=lw*1086/8000
-    c.drawImage(LB,x,base,lw,lh,mask='auto')
+    W,H=91*mm,60*mm; bg(c,o,300,330); wm(c,o,580,-20,860)
+    x,y=P(o,135,208,H); c.drawImage(SYM,x,y,83*SX,88*SY,mask='auto')
+    nfc(c,*P(o,820,166,H),BEIGE,1.12)
+    x,y=P(o,135,460,H); text(c,x,y,'ORTEGA','Inter-Medium',9.2,LIGHT,3.0)
+    fill(c,BEIGE); x,y=P(o,135,486,H); c.rect(x,y,70*SX,.3*mm,stroke=0,fill=1)
+    x,y=P(o,135,530,H); text(c,x,y,'(11) 97641-2552','Inter-Regular',8.2,BEIGE,1.4)
     q=segno.make(URL,error='m'); m=q.matrix; n=len(m)
-    box=21*mm; bx=o+W-8*mm-box; by=o+H/2-box/2
-    fill(c,BEIGE); c.roundRect(bx,by,box,box,1.8*mm,stroke=0,fill=1)
-    pad=1.8*mm; cell=(box-2*pad)/n; fill(c,NAVY)
+    bx,by=P(o,716,540,H); box=168*SX; 
+    fill(c,(.12,.10,.10,0)); c.roundRect(bx,by,box,168*SY,1.6*mm,stroke=0,fill=1)
+    pad=1.5*mm; cell=(box-2*pad)/n; fill(c,NAVY)
     for r in range(n):
         for k in range(n):
-            if m[r][k]: c.rect(bx+pad+k*cell,by+box-pad-(r+1)*cell,cell+.02,cell+.02,stroke=0,fill=1)
+            if m[r][k]: c.rect(bx+pad+k*cell,by+168*SY-pad-(r+1)*cell,cell+.02,cell+.02,stroke=0,fill=1)
 def nfc(c,cx,cy,col=NAVY,k=1.0):
     # símbolo de aproximação (contactless): 4 ondas abrindo para a direita
     c.setStrokeColorCMYK(*col); c.setLineWidth(.55*mm*0.8*k); c.setLineCap(1)
