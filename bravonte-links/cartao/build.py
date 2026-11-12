@@ -37,37 +37,33 @@ def text(c,x,y,s,font,size,col,sp=0,anchor='l'):
     fill(c,col); t=c.beginText(); t.setFont(font,size); t.setCharSpace(sp); w=pdfmetrics.stringWidth(s,font,size)+sp*(len(s)-1)
     if anchor=='c': x-=w/2
     t.setTextOrigin(x,y); t.textOut(s); c.drawText(t)
+SYM=logo('2afd8070-Si_mbolo_Bravonte_2.png',900)
 def front(c,o):
+    # minimalista: só o símbolo, muito espaço livre
     W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
-    lw=54*mm; lh=lw*1086/8000
-    c.drawImage(LB,o+(W-lw)/2,o+H/2-lh/2+2*mm,lw,lh,mask='auto')
-    text(c,o+W/2,o+H/2-9*mm,'Do comum à história.','Inter-Regular',7.2,BEIGE,.4,'c')
+    sh=15*mm; sw=sh*4928/5238
+    c.drawImage(SYM,o+(W-sw)/2,o+(H-sh)/2,sw,sh,mask='auto')
 def back(c,o):
-    W,H=91*mm,60*mm; fill(c,BEIGE); c.rect(o,o,W,H,stroke=0,fill=1)
-    x=o+7*mm  # trim 3 + 4 safe
-    top=o+H-7*mm
-    text(c,x,top-7*mm,'Ortega','Inter-Bold',17,NAVY,-.2)
-    text(c,x,top-11.8*mm,'CEO','Inter-SemiBold',7.5,NAVY,.3)
-    y=o+H/2+1*mm
-    for i,s in enumerate(['(11) 97641-2552','bravonte.com']):
-        text(c,x,y-i*5*mm,s,'Inter-Medium',8.5,NAVY,.1)
-    lw=34*mm; lh=lw*1086/8000
-    c.drawImage(LN,x,o+7*mm,lw,lh,mask='auto')
-    # QR
-    q=segno.make(URL,error='m'); m=q.matrix; n=len(m); quiet=1
-    box=24*mm; bx=o+W-7*mm-box; by=o+H/2-box/2+3.5*mm
-    fill(c,WHITE); c.roundRect(bx,by,box,box,2*mm,stroke=0,fill=1)
-    pad=2.2*mm; cell=(box-2*pad)/n; fill(c,NAVY)
+    W,H=91*mm,60*mm; fill(c,NAVY); c.rect(o,o,W,H,stroke=0,fill=1)
+    x=o+8*mm; top=o+H-8*mm; base=o+8*mm
+    text(c,x,top-5*mm,'Ortega','Inter-Medium',13,BEIGE,-.1)
+    text(c,x,top-9.6*mm,'CEO','Inter-Regular',6.2,BEIGE,1.2)
+    lw=27*mm; lh=lw*1086/8000
+    c.drawImage(LB,x,base,lw,lh,mask='auto')
+    # QR discreto + símbolo de aproximação (obrigatório)
+    q=segno.make(URL,error='m'); m=q.matrix; n=len(m)
+    box=17*mm; bx=o+W-8*mm-box; by=base-1*mm
+    fill(c,BEIGE); c.roundRect(bx,by,box,box,1.6*mm,stroke=0,fill=1)
+    pad=1.6*mm; cell=(box-2*pad)/n; fill(c,NAVY)
     for r in range(n):
         for k in range(n):
             if m[r][k]: c.rect(bx+pad+k*cell,by+box-pad-(r+1)*cell,cell+.02,cell+.02,stroke=0,fill=1)
-    text(c,bx+box/2,by-3.4*mm,'APROXIME O CELULAR','Inter-SemiBold',4.6,NAVY,.5,'c')
-    nfc(c,bx+box/2-1.8*mm,by-8.6*mm)
-def nfc(c,cx,cy):
+    nfc(c,bx+box/2-2.1*mm,by+box+7.2*mm,BEIGE,1.0)
+def nfc(c,cx,cy,col=NAVY,k=1.0):
     # símbolo de aproximação (contactless): 4 ondas abrindo para a direita
-    c.setStrokeColorCMYK(*NAVY); c.setLineWidth(.55*mm*0.8); c.setLineCap(1)
+    c.setStrokeColorCMYK(*col); c.setLineWidth(.55*mm*0.8*k); c.setLineCap(1)
     for r in (1.1,2.2,3.3,4.4):
-        r*=mm; c.arc(cx-r,cy-r,cx+r,cy+r,-42,84)
+        r=r*k*mm; c.arc(cx-r,cy-r,cx+r,cy+r,-42,84)
 def marks(c,o,pw,ph):
     c.setLineWidth(.25); c.setStrokeColorCMYK(0,0,0,1); t=o+3*mm; L=3.5*mm
     xs=[t,t+85*mm]; ys=[t,t+54*mm]
