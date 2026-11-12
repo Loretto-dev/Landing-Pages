@@ -12,6 +12,11 @@ import os
 U='/root/.claude/uploads/2d3869ad-4003-59bb-b0a0-57bc85281475/'
 URL=sys.argv[1] if len(sys.argv)>1 else 'https://ortega.aproximebrasil.online/bravonte'
 OUT=sys.argv[2] if len(sys.argv)>2 else '.'
+NAME=sys.argv[3] if len(sys.argv)>3 else 'ORTEGA'
+PHONE=sys.argv[4] if len(sys.argv)>4 else '(11) 97641-2552'
+SLUG=sys.argv[5] if len(sys.argv)>5 else 'ortega'
+NAMESP=float(sys.argv[6]) if len(sys.argv)>6 else 3.0
+NAMESZ=float(sys.argv[7]) if len(sys.argv)>7 else 9.2
 def otf2ttf(src,dst):
     if os.path.exists(dst): return
     f=TTFont(src); gs=f.getGlyphSet(); glyf={}
@@ -79,9 +84,9 @@ def back(c,o):
     W,H=91*mm,60*mm; bg(c,o,300,330); wm(c,o,580,-20,860)
     x,y=P(o,135,208,H); c.drawImage(SYM,x,y,83*SX,88*SY,mask='auto')
     nfc(c,*P(o,820,166,H),BEIGE,1.12)
-    x,y=P(o,135,460,H); text(c,x,y,'ORTEGA','Inter-Medium',9.2,LIGHT,3.0)
+    x,y=P(o,135,460,H); text(c,x,y,NAME,'Inter-Medium',NAMESZ,LIGHT,NAMESP)
     fill(c,BEIGE); x,y=P(o,135,486,H); c.rect(x,y,70*SX,.3*mm,stroke=0,fill=1)
-    x,y=P(o,135,530,H); text(c,x,y,'(11) 97641-2552','Inter-Regular',8.2,BEIGE,1.4)
+    x,y=P(o,135,530,H); text(c,x,y,PHONE,'Inter-Regular',8.2,BEIGE,1.4)
     q=segno.make(URL,error='m'); m=q.matrix; n=len(m)
     bx,by=P(o,716,540,H); box=168*SX; 
     fill(c,(.12,.10,.10,0)); c.roundRect(bx,by,box,168*SY,1.6*mm,stroke=0,fill=1)
@@ -110,4 +115,4 @@ def build(path,with_marks):
         if with_marks: marks(c,o,pw,ph)
         c.showPage()
     c.save()
-build(OUT+'/cartao-ortega-grafica.pdf',True); build(OUT+'/cartao-ortega-sem-marcas.pdf',False)
+build(OUT+f'/cartao-{SLUG}-grafica.pdf',True); build(OUT+f'/cartao-{SLUG}-sem-marcas.pdf',False)
