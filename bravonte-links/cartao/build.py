@@ -55,13 +55,19 @@ def back(c,o):
     c.drawImage(LN,x,o+7*mm,lw,lh,mask='auto')
     # QR
     q=segno.make(URL,error='m'); m=q.matrix; n=len(m); quiet=1
-    box=26*mm; bx=o+W-7*mm-box; by=o+H/2-box/2+1.5*mm
+    box=24*mm; bx=o+W-7*mm-box; by=o+H/2-box/2+3.5*mm
     fill(c,WHITE); c.roundRect(bx,by,box,box,2*mm,stroke=0,fill=1)
     pad=2.2*mm; cell=(box-2*pad)/n; fill(c,NAVY)
     for r in range(n):
         for k in range(n):
             if m[r][k]: c.rect(bx+pad+k*cell,by+box-pad-(r+1)*cell,cell+.02,cell+.02,stroke=0,fill=1)
-    text(c,bx+box/2,by-3.6*mm,'APROXIME O CELULAR','Inter-SemiBold',4.6,NAVY,.5,'c')
+    text(c,bx+box/2,by-3.4*mm,'APROXIME O CELULAR','Inter-SemiBold',4.6,NAVY,.5,'c')
+    nfc(c,bx+box/2-1.8*mm,by-8.6*mm)
+def nfc(c,cx,cy):
+    # símbolo de aproximação (contactless): 4 ondas abrindo para a direita
+    c.setStrokeColorCMYK(*NAVY); c.setLineWidth(.55*mm*0.8); c.setLineCap(1)
+    for r in (1.1,2.2,3.3,4.4):
+        r*=mm; c.arc(cx-r,cy-r,cx+r,cy+r,-42,84)
 def marks(c,o,pw,ph):
     c.setLineWidth(.25); c.setStrokeColorCMYK(0,0,0,1); t=o+3*mm; L=3.5*mm
     xs=[t,t+85*mm]; ys=[t,t+54*mm]
