@@ -1,5 +1,5 @@
 // Avisa o Elivelton por e-mail (Resend) e WhatsApp (CallMeBot) a cada resposta na página de aprovação.
-// Quem chama é o gatilho do banco (pg_net) com {"id": "<id da resposta>"}. A função busca a resposta com a
+// Quem chama é o gatilho do banco (pg_net) com {"id": <id da resposta>}. A função busca a resposta com a
 // chave de serviço e só avisa uma vez, para respostas dos últimos 10 minutos (sem segredo compartilhado).
 // Segredos (painel Supabase > Edge Functions > Secrets): RESEND_API_KEY + AVISO_EMAIL, CALLMEBOT_APIKEY + CALLMEBOT_PHONE.
 // Canal sem segredo é pulado ("nao_configurado"). O resultado fica em aproxima_aprovacao_respostas.aviso_status.
