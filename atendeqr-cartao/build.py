@@ -1,8 +1,9 @@
-"""PDF final do cartão atendeQR (Elivelton A. Viveiro). 90 x 50 mm, sangria 3 mm.
+"""PDF final do cartão atendeQR (Elivelton, Mariana). 90 x 50 mm, sangria 3 mm.
 Mesmo padrão do cartão da Ana Beatriz: frente escura com a marca no centro, símbolo NFC
 no canto e faixa do grafismo; verso claro com nome, cargo e QR "Aproxime ou escaneie".
-Uso: python3 build.py URL_DO_QR
-Gera: cartao-atendeqr-grafica.pdf (sangria + marcas de corte) e cartao-atendeqr-sangria.pdf (sem marcas)."""
+Uso: python3 build.py [pessoa] [URL_DO_QR]     (pessoa: elivelton, o padrão, ou mariana)
+Gera: cartao-<pessoa>-grafica.pdf (sangria + marcas de corte) e cartao-<pessoa>-sangria.pdf (sem marcas).
+A arte é a mesma para todos; só mudam nome, cargo e o endereço do QR."""
 import os, sys, segno
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
@@ -16,7 +17,16 @@ shapes.STATE_DEFAULTS.update(fontName="FigM", fillColor=CMYKColor(0, 0, 0, 1), s
 # padrões do svglib em CMYK e com fonte embutida (sem Times nem RGB no PDF)
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://atendeqr.site/links"
+PESSOAS = {
+    "elivelton": dict(nome=("Elivelton A.", "Viveiro"), cargo=("Especialista em", "Tecnologia Empresarial"),
+                      url="https://atendeqr.site/links", arq="atendeqr", titulo="Elivelton A. Viveiro"),
+    "mariana": dict(nome=("Mariana Junqueira", "Munhoz"), cargo=("Especialista em", "Planejamento Empresarial"),
+                    url="https://atendeqr.site/mariana", arq="mariana", titulo="Mariana Junqueira Munhoz"),
+}
+args = sys.argv[1:]
+KEY = args.pop(0) if args and args[0] in PESSOAS else "elivelton"
+P = PESSOAS[KEY]
+URL = args[0] if args else P["url"]
 for n, f in (("Bric", "BricolageGrotesque-ExtraBold"), ("FigM", "Figtree-Medium"),
              ("FigS", "Figtree-SemiBold"), ("FigB", "Figtree-Bold")):
     pdfmetrics.registerFont(TTFont(n, f"fonts/{f}.ttf"))
@@ -91,10 +101,10 @@ def back(c, ox, oy):
     X = lambda v: ox + BLEED + v*mm                # mm a partir do corte esquerdo
     Y = lambda v: oy + H - BLEED - v*mm            # mm a partir do corte superior
     L = 6.5
-    text(c, X(L), Y(13.6), "Elivelton A.", "Bric", 13.5, PETROLEO, -0.01)
-    text(c, X(L), Y(18.9), "Viveiro", "Bric", 13.5, PETROLEO, -0.01)
-    text(c, X(L), Y(23.6), "Especialista em", "FigS", 7.4, MANGA_ESC)
-    text(c, X(L), Y(26.9), "Tecnologia Empresarial", "FigS", 7.4, MANGA_ESC)
+    text(c, X(L), Y(13.6), P["nome"][0], "Bric", 13.5, PETROLEO, -0.01)
+    text(c, X(L), Y(18.9), P["nome"][1], "Bric", 13.5, PETROLEO, -0.01)
+    text(c, X(L), Y(23.6), P["cargo"][0], "FigS", 7.4, MANGA_ESC)
+    text(c, X(L), Y(26.9), P["cargo"][1], "FigS", 7.4, MANGA_ESC)
     c.setFillColor(MANGA); c.rect(X(L), Y(30.1), 4.7*mm, .3*mm, stroke=0, fill=1)
     text(c, X(L), Y(33.4), "ATENDEQR", "FigB", 5.6, PETROLEO, 0.16)
     text(c, X(L), Y(36.7), "atendeqr.site", "FigM", 6.2, ARDOSIA, 0.02)
@@ -118,7 +128,7 @@ def back(c, ox, oy):
 def make(path, with_marks):
     M = 7*mm if with_marks else 0
     c = canvas.Canvas(path, pagesize=(W+2*M, H+2*M), initialFontName="FigM")
-    c.setTitle("Cartão NFC - atendeQR - Elivelton A. Viveiro")
+    c.setTitle("Cartão NFC - atendeQR - " + P["titulo"])
     for page in (front, back):
         page(c, M, M)
         if with_marks:
@@ -134,6 +144,6 @@ def make(path, with_marks):
     c.save()
 
 
-make("cartao-atendeqr-grafica.pdf", True)
-make("cartao-atendeqr-sangria.pdf", False)
+make(f"cartao-{P['arq']}-grafica.pdf", True)
+make(f"cartao-{P['arq']}-sangria.pdf", False)
 print("ok", URL)

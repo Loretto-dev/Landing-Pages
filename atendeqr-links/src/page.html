@@ -152,7 +152,7 @@ footer .col{display:flex;flex-direction:column;align-items:center;text-align:cen
       <a class="btn btn-ghost" id="btn-vcf" href="#"><svg class="i"><use href="#i-user"/></svg>Salvar contato</a>
       <a class="btn btn-ghost" id="btn-sec" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-cal"/></svg><span id="btn-sec-label"></span></a>
     </div>
-    <p class="note">WhatsApp e telefone · <a id="tel-top" href="#">(16) 99119-6610</a></p>
+    <p class="note">WhatsApp e telefone · <a id="tel-top" href="#">(16) 99309-6742</a></p>
   </div>
 </header>
 <svg class="strip" viewBox="0 0 460 64" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Grafismo da marca atendeQR">
@@ -192,10 +192,10 @@ footer .col{display:flex;flex-direction:column;align-items:center;text-align:cen
       <p class="eyebrow" id="h-ctt">Contato</p>
       <div class="contact">
         <div class="contact-row">
-          <div><small>WhatsApp e telefone</small><span id="tel-txt">(16) 99119-6610</span></div>
+          <div><small>WhatsApp e telefone</small><span id="tel-txt">(16) 99309-6742</span></div>
           <button class="copy" type="button" data-copy="tel"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
         </div>
-        <div class="contact-row">
+        <div class="contact-row" id="row-mail">
           <div><small>E-mail</small><span id="mail-txt">elivelton@bravonte.com</span></div>
           <button class="copy" type="button" data-copy="mail"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
         </div>
@@ -223,7 +223,7 @@ var NOME = "Elivelton Viveiro";
 var NOME_CURTO = "Elivelton";
 var EMPRESA = "atendeQR";
 var CARGO = "Especialista em Consultoria Empresarial e Tecnologia";
-var TELEFONE = "16991196610";               // DDD + número, só dígitos
+var TELEFONE = "16993096742";               // número único do atendeQR (todos os cartões); DDD + número, só dígitos
 var EMAIL = "elivelton@bravonte.com";
 var REGIAO = "Todo o Brasil";
 var SITE_EMPRESA = "https://atendeqr.site";
@@ -267,6 +267,7 @@ var FOTO = "{{FOTO}}";                       // foto em data URI; vazio mostra a
   $("btn-wa").href = wa(MSG_PRINCIPAL);
   $("tel-top").textContent = telFmt; $("tel-top").href = "tel:+55" + TELEFONE;
   $("tel-txt").textContent = telFmt; $("mail-txt").textContent = EMAIL;
+  if (!EMAIL) $("row-mail").hidden = true;                 // sem e-mail: esconde a linha
 
   if (BOTAO_SECUNDARIO && MSG_SECUNDARIA) {
     $("btn-sec").hidden = false; $("btn-sec-label").textContent = BOTAO_SECUNDARIO; $("btn-sec").href = wa(MSG_SECUNDARIA);
@@ -305,7 +306,8 @@ var FOTO = "{{FOTO}}";                       // foto em data URI; vazio mostra a
   function vcard(){
     var p = NOME.split(" "), last = p.length > 1 ? p.pop() : "", first = p.join(" ");
     var l = ["BEGIN:VCARD","VERSION:3.0","N:" + last + ";" + first + ";;;","FN:" + NOME,"ORG:" + EMPRESA,"TITLE:" + CARGO,
-      "TEL;TYPE=CELL,VOICE:+55" + TELEFONE,"EMAIL;TYPE=INTERNET:" + EMAIL];
+      "TEL;TYPE=CELL,VOICE:+55" + TELEFONE];
+    if (EMAIL) l.push("EMAIL;TYPE=INTERNET:" + EMAIL);
     if (SITE_EMPRESA) l.push("URL:" + SITE_EMPRESA);
     if (LINKEDIN_PESSOA) l.push("X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/" + LINKEDIN_PESSOA);
     l.push("NOTE:Atendimento: " + REGIAO, "END:VCARD");
