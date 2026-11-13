@@ -19,7 +19,7 @@ shapes.STATE_DEFAULTS.update(fontName="FigM", fillColor=CMYKColor(0, 0, 0, 1), s
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 PESSOAS = {
     "elivelton": dict(nome=("Elivelton A.", "Viveiro"), cargo=("Especialista em", "Tecnologia Empresarial"),
-                      url="https://atendeqr.site/links", arq="atendeqr", titulo="Elivelton A. Viveiro"),
+                      url="https://atendeqr.site/elivelton", arq="atendeqr", titulo="Elivelton A. Viveiro"),
     "mariana": dict(nome=("Mariana Junqueira", "Munhoz"), cargo=("Especialista em", "Planejamento Empresarial"),
                     url="https://atendeqr.site/mariana", arq="mariana", titulo="Mariana Junqueira Munhoz"),
 }
