@@ -1,0 +1,336 @@
+<style>
+/* Layout no modelo das páginas AproximaBrasil (Ana Beatriz): topo Petróleo centralizado com retrato grande no balão do símbolo, botões empilhados e telefone; faixa do grafismo da marca; corpo Nuvem com serviços, canais e contato; rodapé com o selo. Visual claro único, paleta atendeQR. */
+:root{
+  --petroleo:#0B2A33; --petroleo-deep:#071D24; --petroleo-2:#123B47; --line-on-dark:rgba(251,248,244,.14);
+  --manga:#FF9F2E; --manga-soft:#FFB95E; --manga-escura:#9C5200; --manga-wash:#FFF1DF;
+  --nuvem:#FBF8F4; --nuvem-2:#EFE8DE; --card:#FFFFFF; --ardosia:#3E5A60;
+  --turquesa:#2EC4B6; --turquesa-escura:#0F8B7F;
+  --f-display:"Bricolage Grotesque", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--nuvem)}
+body{margin:0;color:var(--petroleo);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+h1,h2{margin:0;font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+button{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.col{max-width:460px;margin-inline:auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+:focus-visible{outline:3px solid var(--manga);outline-offset:3px;border-radius:12px}
+main :focus-visible{outline-color:var(--manga-escura)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--manga-escura);display:flex;align-items:center;gap:12px;margin:0}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--manga)}
+
+/* topo */
+.top{position:relative;overflow:hidden;color:var(--nuvem);background:radial-gradient(ellipse 90% 70% at 50% 25%,var(--petroleo-2) 0%,var(--petroleo) 55%,var(--petroleo-deep) 100%)}
+.top-wm{position:absolute;right:-26%;top:4%;width:88%;height:auto;opacity:.07;pointer-events:none}
+.top .col{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:26px 34px}
+.logo{height:34px;width:auto;display:block}
+.portrait{width:min(62%,230px);margin:28px 0 0;display:block}
+.portrait svg{width:100%;height:auto;display:block;overflow:visible}
+.top h1{margin-top:22px;font-size:clamp(38px,11vw,48px);color:#fff}
+.role{margin-top:8px;font-weight:600;font-size:17px;line-height:1.35;color:var(--manga);max-width:30ch}
+.lede{margin-top:14px;color:rgba(251,248,244,.82);font-size:15.5px;max-width:34ch}
+
+/* botões */
+.cta{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;font-weight:700;font-size:16px;letter-spacing:.01em;padding:14px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;line-height:1.2;text-align:center}
+.btn svg.i{width:19px;height:19px}
+.btn-main{background:var(--manga);color:var(--petroleo-deep)}
+.btn-ghost{border-color:rgba(251,248,244,.4);color:#fff;background:transparent}
+.note{margin-top:16px;font-size:14px;color:rgba(251,248,244,.7)}
+.note a{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+/* faixa do grafismo */
+.strip{height:64px;display:block;width:100%;background:var(--manga)}
+
+/* corpo */
+main .col{display:flex;flex-direction:column;gap:30px;padding-block:34px 44px}
+.group{display:flex;flex-direction:column;gap:12px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.chip{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 14px 14px;background:var(--card);border-radius:var(--r);border:1px solid transparent}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--petroleo);color:var(--manga);display:grid;place-items:center}
+.chip-text{min-width:0}
+.chip strong{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.chip small{display:block;color:var(--ardosia);font-size:13.5px;overflow-wrap:anywhere}
+.chip .go{color:var(--manga-escura);width:18px;height:18px}
+
+/* serviços */
+.svc{background:var(--petroleo);color:var(--nuvem);border-radius:var(--r);position:relative;overflow:hidden}
+.svc-wm{position:absolute;right:-34px;bottom:-40px;width:170px;height:auto;opacity:.08;pointer-events:none}
+.svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 16px 16px 14px;position:relative;z-index:1;border-radius:var(--r)}
+.svc summary::-webkit-details-marker{display:none}
+.svc .ico{background:rgba(255,159,46,.16)}
+.svc summary b{display:block;font-weight:700;font-size:16px;color:#fff}
+.svc summary small{display:block;color:rgba(251,248,244,.7);font-size:13.5px}
+.plus{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-on-dark);position:relative}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--nuvem);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.svc[open] .plus{background:var(--manga);border-color:var(--manga)}
+.svc[open] .plus::before,.svc[open] .plus::after{background:var(--petroleo-deep)}
+.svc[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.svc ul{list-style:none;margin:0;padding:0 16px 8px;position:relative;z-index:1;border-top:1px solid var(--line-on-dark)}
+.svc li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line-on-dark)}
+.svc li:last-child a{border-bottom:0}
+.svc li a span{color:#fff;font-size:15.5px;min-width:0}
+.svc li a em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--manga);white-space:nowrap}
+.svc-note{padding:0 16px 16px;font-size:13px;color:rgba(251,248,244,.7);position:relative;z-index:1}
+
+/* contato */
+.contact{display:flex;flex-direction:column;border-radius:var(--r);border:1px dashed rgba(11,42,51,.35);padding:4px 18px}
+.contact-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0}
+.contact-row + .contact-row{border-top:1px dashed rgba(11,42,51,.2)}
+.contact-row small{display:block;font-size:12.5px;color:var(--ardosia)}
+.contact-row div span{display:block;font-weight:700;font-size:18px;letter-spacing:.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
+#mail-txt{font-size:15.5px;overflow-wrap:normal;word-break:normal}
+.copy{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--petroleo);background:var(--petroleo);color:#fff;cursor:pointer}
+.copy svg.i{width:15px;height:15px}
+.copy.done{background:var(--manga);border-color:var(--manga);color:var(--petroleo-deep)}
+
+/* rodapé */
+footer{background:var(--petroleo-deep);color:rgba(251,248,244,.7);font-size:13px}
+footer .col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-block:34px 40px}
+.seal{width:46px;height:46px;display:block}
+.tagline{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;font-size:21px;line-height:1.2;color:var(--manga);max-width:24ch}
+
+@media (hover:hover){
+  .btn-main:hover{background:var(--manga-soft)}
+  .btn-ghost:hover{border-color:var(--manga);color:var(--manga-soft)}
+  a.chip:hover{border-color:var(--manga)}
+  .svc li a:hover span{color:var(--manga-soft)}
+  .copy:hover{background:var(--petroleo-2)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip,.copy{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+  .btn:active,.chip:active{transform:scale(.98)}
+  .plus,.plus::after{transition:transform .25s ease,background-color .2s ease}
+  .portrait,.top h1,.role,.lede,.cta{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .top h1{animation-delay:.06s}.role{animation-delay:.1s}.lede{animation-delay:.14s}.cta{animation-delay:.18s}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6.5 6.5-6.5 1.4 0 2.7.4 3.7 1.2M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 3.5 1.5-3.5A3 3 0 0 1 3 14V6a3 3 0 0 1 3-3z"/><rect x="9" y="8" width="6" height="4.5" rx="1"/></symbol>
+</svg>
+
+<header class="top">
+  <img class="top-wm" src="{{SYMBOL_DARK}}" alt="" aria-hidden="true">
+  <div class="col">
+    <img class="logo" src="{{LOGO_DARK}}" alt="atendeQR" width="128" height="34">
+    <figure class="portrait">
+      <svg viewBox="-6 -6 112 112" role="img" aria-label="Foto de Elivelton Viveiro">
+        <defs><clipPath id="balao"><path d="M24 6H76A18 18 0 0 1 94 24V64A18 18 0 0 1 76 82H40L16 98L24 82A18 18 0 0 1 6 64V24A18 18 0 0 1 24 6Z"/></clipPath></defs>
+        <path d="M24 6H76A18 18 0 0 1 94 24V64A18 18 0 0 1 76 82H40L16 98L24 82A18 18 0 0 1 6 64V24A18 18 0 0 1 24 6Z" fill="none" stroke="#FF9F2E" stroke-width="1" stroke-linejoin="round" transform="translate(50 50) scale(1.1) translate(-50 -50)"/>
+        <g clip-path="url(#balao)">
+          <rect width="100" height="100" fill="#123B47"/>
+          <text id="foto-inicial" x="50" y="58" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, sans-serif" font-weight="800" font-size="40" fill="#FBF8F4">E</text>
+          <image id="foto-img" x="6" y="4" width="88" height="94" preserveAspectRatio="xMidYMid slice" href=""/>
+        </g>
+        <path d="M24 6H76A18 18 0 0 1 94 24V64A18 18 0 0 1 76 82H40L16 98L24 82A18 18 0 0 1 6 64V24A18 18 0 0 1 24 6Z" fill="none" stroke="#FF9F2E" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+    </figure>
+    <h1 id="nome">Elivelton</h1>
+    <p class="role" id="cargo">Especialista em Consultoria Empresarial e Tecnologia</p>
+    <p class="lede"><span id="frase">Gestão de atendimento para estabelecimentos comerciais</span>. Atendimento em <span id="regiao">todo o Brasil</span>.</p>
+    <div class="cta" id="row2">
+      <a class="btn btn-main" id="btn-wa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+      <a class="btn btn-ghost" id="btn-vcf" href="#"><svg class="i"><use href="#i-user"/></svg>Salvar contato</a>
+      <a class="btn btn-ghost" id="btn-sec" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-cal"/></svg><span id="btn-sec-label"></span></a>
+    </div>
+    <p class="note">WhatsApp e telefone · <a id="tel-top" href="#">(16) 99119-6610</a></p>
+  </div>
+</header>
+<svg class="strip" viewBox="0 0 460 64" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Grafismo da marca atendeQR">
+  <defs><pattern id="grafismo" width="46" height="64" patternUnits="userSpaceOnUse">
+    <g transform="translate(9 14) scale(.3)"><path fill-rule="evenodd" fill="#0B2A33" d="M24 6H76A18 18 0 0 1 94 24V64A18 18 0 0 1 76 82H40L16 98L24 82A18 18 0 0 1 6 64V24A18 18 0 0 1 24 6ZM30 19H70A11 11 0 0 1 81 30V58A11 11 0 0 1 70 69H30A11 11 0 0 1 19 58V30A11 11 0 0 1 30 19Z"/><rect x="35" y="32" width="30" height="24" rx="5" fill="#0B2A33"/></g>
+  </pattern></defs>
+  <rect width="460" height="64" fill="#FF9F2E"/><rect x="-23" width="506" height="64" fill="url(#grafismo)"/>
+</svg>
+
+<main>
+  <div class="col">
+    <section class="group" aria-labelledby="h-svc">
+      <p class="eyebrow" id="h-svc">Serviços</p>
+      <details class="svc" id="servicos">
+        <summary>
+          <span class="ico"><svg class="i"><use href="#i-bubble"/></svg></span>
+          <span><b>O que fazemos</b><small id="svc-count"></small></span>
+          <i class="plus" aria-hidden="true"></i>
+        </summary>
+        <ul id="svc-list"></ul>
+        <p class="svc-note">Toque em um serviço para conversar sobre ele no WhatsApp.</p>
+        <img class="svc-wm" src="{{SYMBOL_DARK}}" alt="" aria-hidden="true">
+      </details>
+    </section>
+
+    <section class="group" aria-labelledby="h-emp" id="sec-emp">
+      <p class="eyebrow" id="h-emp">Canais da empresa</p>
+      <div class="stack" id="links-emp"></div>
+    </section>
+
+    <section class="group" aria-labelledby="h-pes" id="sec-pes">
+      <p class="eyebrow" id="h-pes">Elivelton</p>
+      <div class="stack" id="links-pes"></div>
+    </section>
+
+    <section class="group" aria-labelledby="h-ctt">
+      <p class="eyebrow" id="h-ctt">Contato</p>
+      <div class="contact">
+        <div class="contact-row">
+          <div><small>WhatsApp e telefone</small><span id="tel-txt">(16) 99119-6610</span></div>
+          <button class="copy" type="button" data-copy="tel"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
+        </div>
+        <div class="contact-row">
+          <div><small>E-mail</small><span id="mail-txt">elivelton@bravonte.com</span></div>
+          <button class="copy" type="button" data-copy="mail"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="h-grp" id="sec-grp" hidden>
+      <p class="eyebrow" id="h-grp">Grupo</p>
+      <div class="stack" id="links-grp"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="col">
+    <img class="seal" src="{{SYMBOL_DARK}}" alt="" width="46" height="46">
+    <p class="tagline" id="slogan">Gestão de atendimento para estabelecimentos comerciais</p>
+    <p>atendeQR · Atendimento em todo o Brasil</p>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI ===== */
+var NOME = "Elivelton Viveiro";
+var NOME_CURTO = "Elivelton";
+var EMPRESA = "atendeQR";
+var CARGO = "Especialista em Consultoria Empresarial e Tecnologia";
+var TELEFONE = "16991196610";               // DDD + número, só dígitos
+var EMAIL = "elivelton@bravonte.com";
+var REGIAO = "Todo o Brasil";
+var SITE_EMPRESA = "https://atendeqr.site";
+var INSTAGRAM_EMPRESA = "atendeqr";          // @ sem o arroba; vazio esconde
+var LINKEDIN_PESSOA = "eliveltonalves";      // /in/...; vazio esconde
+var INSTAGRAM_PESSOA = "eliveltonalves";     // @ sem o arroba; vazio esconde
+var SITE_GRUPO = "";                         // site do grupo / empresa-mãe; vazio esconde
+var NOME_GRUPO = "";                         // nome que aparece na ficha do grupo
+var MSG_PRINCIPAL = "Olá, " + NOME_CURTO + "! Peguei seu contato pelo cartão da " + EMPRESA + " e gostaria de conversar.";
+var BOTAO_SECUNDARIO = "";                   // ex.: "Agendar diagnóstico"; vazio esconde
+var MSG_SECUNDARIA = "";                     // mensagem do botão secundário
+var SERVICOS = [
+  "CRM para empresas que atendem clientes pelo WhatsApp",
+  "Plataforma de atendimento na mesa para bares e restaurantes",
+  "Tags/cartões/displays/placas/chaveiros com tecnologia NFC",
+  "Softwares de gestão sob medida",
+  "Sites e landing pages de alto padrão"
+];
+var VCF_URL = "{{VCF_URL}}";                 // endereço do .vcf hospedado; vazio gera o arquivo na hora
+var FOTO = "{{FOTO}}";                       // foto em data URI; vazio mostra a inicial
+/* ====================== */
+
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function wa(msg){ return "https://wa.me/55" + TELEFONE + "?text=" + encodeURIComponent(msg); }
+  function fmtTel(t){ return t.length === 11 ? "(" + t.slice(0,2) + ") " + t.slice(2,7) + "-" + t.slice(7) : t; }
+  function host(u){ return u.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+  function assunto(s){ return /^[A-ZÀ-Ú][A-ZÀ-Ú]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+  function chip(href, icon, title, sub){
+    var a = document.createElement("a");
+    a.className = "chip"; a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span class="ico"><svg class="i"><use href="#' + icon + '"/></svg></span><span class="chip-text"><strong></strong><small></small></span><svg class="i go"><use href="#i-out"/></svg>';
+    a.querySelector("strong").textContent = title; a.querySelector("small").textContent = sub;
+    return a;
+  }
+
+  var telFmt = fmtTel(TELEFONE);
+  $("nome").textContent = NOME_CURTO;
+  $("cargo").textContent = CARGO;
+  $("regiao").textContent = REGIAO.charAt(0).toLowerCase() + REGIAO.slice(1);
+  $("btn-wa").href = wa(MSG_PRINCIPAL);
+  $("tel-top").textContent = telFmt; $("tel-top").href = "tel:+55" + TELEFONE;
+  $("tel-txt").textContent = telFmt; $("mail-txt").textContent = EMAIL;
+
+  if (BOTAO_SECUNDARIO && MSG_SECUNDARIA) {
+    $("btn-sec").hidden = false; $("btn-sec-label").textContent = BOTAO_SECUNDARIO; $("btn-sec").href = wa(MSG_SECUNDARIA);
+  }
+
+  if (FOTO && FOTO.indexOf("{{") !== 0) { $("foto-img").setAttribute("href", FOTO); $("foto-inicial").remove(); }
+  else { $("foto-img").remove(); $("foto-inicial").textContent = NOME_CURTO.charAt(0); }
+
+  var list = $("svc-list");
+  SERVICOS.forEach(function(s){
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = wa("Olá, " + NOME_CURTO + "! Quero saber mais sobre " + assunto(s) + ".");
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span></span><em>Saiba mais</em>';
+    a.querySelector("span").textContent = s.replace(/\//g, "/\u200B");
+    li.appendChild(a); list.appendChild(li);
+  });
+  $("svc-count").textContent = SERVICOS.length + " serviços · toque para ver";
+
+  var emp = $("links-emp");
+  if (SITE_EMPRESA) emp.appendChild(chip(SITE_EMPRESA, "i-globe", "Site da " + EMPRESA, host(SITE_EMPRESA)));
+  if (INSTAGRAM_EMPRESA) emp.appendChild(chip("https://instagram.com/" + INSTAGRAM_EMPRESA, "i-ig", "Instagram da " + EMPRESA, "@" + INSTAGRAM_EMPRESA));
+  if (!emp.children.length) $("sec-emp").hidden = true;
+
+  var pes = $("links-pes");
+  $("h-pes").textContent = "Redes de " + NOME_CURTO;
+  if (LINKEDIN_PESSOA) pes.appendChild(chip("https://linkedin.com/in/" + LINKEDIN_PESSOA, "i-in", "LinkedIn", "linkedin.com/in/" + LINKEDIN_PESSOA));
+  if (INSTAGRAM_PESSOA) pes.appendChild(chip("https://instagram.com/" + INSTAGRAM_PESSOA, "i-ig", "Instagram", "@" + INSTAGRAM_PESSOA));
+  if (!pes.children.length) $("sec-pes").hidden = true;
+
+  if (SITE_GRUPO) {
+    $("sec-grp").hidden = false;
+    $("links-grp").appendChild(chip(SITE_GRUPO, "i-building", NOME_GRUPO || host(SITE_GRUPO), host(SITE_GRUPO)));
+  }
+
+  function vcard(){
+    var p = NOME.split(" "), last = p.length > 1 ? p.pop() : "", first = p.join(" ");
+    var l = ["BEGIN:VCARD","VERSION:3.0","N:" + last + ";" + first + ";;;","FN:" + NOME,"ORG:" + EMPRESA,"TITLE:" + CARGO,
+      "TEL;TYPE=CELL,VOICE:+55" + TELEFONE,"EMAIL;TYPE=INTERNET:" + EMAIL];
+    if (SITE_EMPRESA) l.push("URL:" + SITE_EMPRESA);
+    if (LINKEDIN_PESSOA) l.push("X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/" + LINKEDIN_PESSOA);
+    l.push("NOTE:Atendimento: " + REGIAO, "END:VCARD");
+    return l.join("\r\n");
+  }
+  var vcf = $("btn-vcf");
+  if (VCF_URL && VCF_URL.indexOf("{{") !== 0) { vcf.href = VCF_URL; }
+  else {
+    vcf.addEventListener("click", function(e){
+      e.preventDefault();
+      var url = URL.createObjectURL(new Blob([vcard()], {type:"text/vcard;charset=utf-8"}));
+      var a = document.createElement("a"); a.href = url; a.download = NOME_CURTO.toLowerCase() + ".vcf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    });
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var text = b.dataset.copy === "tel" ? telFmt : EMAIL, label = b.querySelector("span");
+      function ok(){ b.classList.add("done"); label.textContent = "Copiado"; b.querySelector("use").setAttribute("href", "#i-check");
+        setTimeout(function(){ b.classList.remove("done"); label.textContent = "Copiar"; b.querySelector("use").setAttribute("href", "#i-copy"); }, 1800); }
+      function fallback(){ var s = window.getSelection(), r = document.createRange(); r.selectNodeContents(b.previousElementSibling.querySelector("span")); s.removeAllRanges(); s.addRange(r); }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+    });
+  });
+})();
+</script>
