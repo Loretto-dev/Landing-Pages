@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [

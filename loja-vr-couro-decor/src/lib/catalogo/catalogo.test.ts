@@ -86,3 +86,27 @@ describe("urls (SSRF)", () => {
   it.each(["http://x.com/a.jpg", "https://u:p@x.com/a", "https://x.com:8443/a", "https://localhost/a", "https://127.0.0.1/a", "https://[::1]/a", "https://api.internal/a", "nada"])("recusa %s", (u) => expect(validarUrlImagem(u).ok).toBe(false));
   it("aceita https público", () => expect(validarUrlImagem("https://cdn.exemplo.com/a.jpg").ok).toBe(true));
 });
+
+import { htmlParaTexto, textoParaHtml } from "./html";
+describe("descrição em texto simples", () => {
+  it("vai e volta", () => {
+    const t = "Cinto de couro.\nFivela de metal.\n\n- Largura 4 cm\n- Couro legítimo";
+    const h = textoParaHtml(t);
+    expect(h).toBe("<p>Cinto de couro.<br>Fivela de metal.</p><ul><li>Largura 4 cm</li><li>Couro legítimo</li></ul>");
+    expect(htmlParaTexto(h)).toBe(t);
+  });
+  it("escapa HTML digitado", () => {
+    expect(limparDescricao(textoParaHtml("<script>alert(1)</script> & oi"))).not.toContain("<script");
+    expect(htmlParaTexto(textoParaHtml("a < b & c"))).toBe("a < b & c");
+  });
+});
+
+describe("podeImportar", () => {
+  it("coluna desconhecida é só aviso, mas outro erro bloqueia", () => {
+    const ok = validarPlanilha(lerCsv("produto;sku;extra\nCarteira;CART-1;x"), []);
+    expect(ok.erros).toHaveLength(1);
+    expect(podeImportar(ok)).toBe(true);
+    const ruim = validarPlanilha(lerCsv("produto;sku\nCarteira;x"), []);
+    expect(podeImportar(ruim)).toBe(false);
+  });
+});

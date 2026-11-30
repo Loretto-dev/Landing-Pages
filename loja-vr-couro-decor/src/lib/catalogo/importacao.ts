@@ -120,7 +120,7 @@ export function validarPlanilha(linhas: string[][], categoriasExistentes: string
   return { produtos: [...produtos.values()], erros, categoriasNovas: [...catNovas.values()], totalLinhas: dados.length };
 }
 
-/** So pode importar se nao ha nenhum erro de linha (avisos da linha 1 nao impedem). */
+/** So pode importar se nao ha nenhum erro de linha (so o aviso de colunas ignoradas nao impede). */
 export function podeImportar(p: Previa): boolean {
-  return p.produtos.length > 0 && p.erros.every((e) => e.linha === 1);
+  return p.produtos.length > 0 && p.erros.every((e) => e.linha === 1 && e.mensagem.startsWith("Colunas ignoradas"));
 }

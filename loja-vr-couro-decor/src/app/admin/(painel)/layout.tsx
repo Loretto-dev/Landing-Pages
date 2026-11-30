@@ -4,6 +4,7 @@ import { SignOut } from "@phosphor-icons/react/dist/ssr";
 import { sair } from "../login/acoes";
 import { exigirEquipe } from "@/lib/admin-auth";
 import { NOME } from "@/lib/site";
+import { Menu } from "./menu";
 
 export const metadata: Metadata = { title: "Painel", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export default async function LayoutPainel({ children }: { children: React.React
           </form>
         </div>
       </header>
+      <Menu />
       <div className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6">{children}</div>
     </div>
   );
