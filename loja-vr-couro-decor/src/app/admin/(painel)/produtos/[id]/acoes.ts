@@ -18,6 +18,7 @@ const variacaoZ = z.object({
   sku: z.string().transform(normalizarSku).refine((s) => SKU_VALIDO.test(s), "SKU inválido. Use letras maiúsculas, números, ponto, hífen ou sublinhado (2 a 64)."),
   atributos: z.record(z.string().max(40), z.string().max(60)),
   custo: z.string().refine((s) => s.trim() === "" || parseReais(s) !== null, "Custo inválido. Exemplo: 45,90."),
+  preco: z.string().refine((s) => s.trim() === "" || parseReais(s) !== null, "Preço inválido. Exemplo: 89,90."),
   estoque: z.preprocess((v) => (v === "" || v == null ? 0 : Number(v)), z.number().int().min(0).max(100_000)),
   gtin: z.string().regex(/^(\d{8,14})?$/, "Código de barras: 8 a 14 números."),
 });
@@ -60,6 +61,18 @@ export async function salvarProduto(_: EstadoProduto, dados: FormData): Promise<
   if (error) {
     if (error.code === "23505") return { erro: "Esse SKU já existe em outro produto. Troque o SKU." };
     return { erro: "Não consegui salvar o produto. Confira os campos e tente de novo." };
+  }
+
+  // Preco da loja propria: fica em channel_listings (cada canal pode ter o seu).
+  const { data: todas } = await supabase.from("variants").select("id,sku").eq("product_id", id);
+  for (const v of p.variacoes) {
+    const linha = (todas ?? []).find((x) => x.sku === v.sku);
+    const preco = parseReais(v.preco);
+    if (linha && preco !== null) await supabase.from("channel_listings").upsert({ variant_id: linha.id, channel_id: "loja", price_cents: preco }, { onConflict: "variant_id,channel_id" });
+  }
+  if (p.status === "ativo" && p.variacoes.some((v) => parseReais(v.preco) === null)) {
+    revalidatePath("/admin/produtos");
+    redirect(`/admin/produtos/${id}?salvo=1&semPreco=1`);
   }
 
   // Estoque inicial so na criacao; depois, so pela tela de Estoque (com motivo).

@@ -8,7 +8,7 @@ import { gerarVariacoes, skuBase } from "@/lib/catalogo/sku";
 import { textoParaHtml } from "@/lib/catalogo/html";
 import { salvarProduto, type EstadoProduto } from "./acoes";
 
-export type VariacaoForm = { id: string | null; sku: string; atributos: Record<string, string>; custo: string; estoque: string; gtin: string; saldo?: number };
+export type VariacaoForm = { id: string | null; sku: string; atributos: Record<string, string>; custo: string; preco: string; estoque: string; gtin: string; saldo?: number };
 export type ProdutoForm = {
   id: string | null; titulo: string; descricaoTexto: string; categoria: string; material: string;
   pesoG: string; compMm: string; largMm: string; altMm: string; status: "rascunho" | "ativo" | "arquivado";
@@ -32,17 +32,17 @@ export function FormularioProduto({ inicial, categorias }: { inicial: ProdutoFor
       const existentes = new Map(f.variacoes.map((v) => [v.sku, v]));
       const base = linhas.length === 1 && Object.keys(linhas[0].atributos).length === 0 ? [] : linhas;
       if (base.length === 0) return setAviso("Digite pelo menos uma opção, por exemplo Cor: Caramelo, Preto.");
-      set("variacoes", base.map((l) => existentes.get(l.sku) ?? { id: null, sku: l.sku, atributos: l.atributos, custo: "", estoque: "", gtin: "" }));
+      set("variacoes", base.map((l) => existentes.get(l.sku) ?? { id: null, sku: l.sku, atributos: l.atributos, custo: "", preco: "", estoque: "", gtin: "" }));
     } catch (e) { setAviso(e instanceof Error ? e.message : "Não consegui gerar."); }
   }
   function simples() {
-    set("variacoes", [{ id: f.variacoes[0]?.id ?? null, sku: f.variacoes[0]?.sku || skuBase(f.titulo || "Produto"), atributos: {}, custo: f.variacoes[0]?.custo ?? "", estoque: f.variacoes[0]?.estoque ?? "", gtin: "" }]);
+    set("variacoes", [{ id: f.variacoes[0]?.id ?? null, sku: f.variacoes[0]?.sku || skuBase(f.titulo || "Produto"), atributos: {}, custo: f.variacoes[0]?.custo ?? "", preco: f.variacoes[0]?.preco ?? "", estoque: f.variacoes[0]?.estoque ?? "", gtin: "" }]);
   }
 
   const payload = JSON.stringify({
     id: f.id, titulo: f.titulo, descricao: textoParaHtml(f.descricaoTexto), categoria: f.categoria || null, material: f.material,
     pesoG: f.pesoG, compMm: f.compMm, largMm: f.largMm, altMm: f.altMm, status: f.status, tipo: f.tipo, prazo: f.prazo, minimo: f.minimo, cuidados: f.cuidados,
-    variacoes: f.variacoes.map((v) => ({ id: v.id, sku: v.sku, atributos: v.atributos, custo: v.custo, estoque: v.estoque, gtin: v.gtin })),
+    variacoes: f.variacoes.map((v) => ({ id: v.id, sku: v.sku, atributos: v.atributos, custo: v.custo, preco: v.preco, estoque: v.estoque, gtin: v.gtin })),
   });
   const lab = "grid gap-2";
 
@@ -153,9 +153,10 @@ export function FormularioProduto({ inicial, categorias }: { inicial: ProdutoFor
                     <Trash size={18} aria-hidden /> Remover
                   </button>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-4">
+                <div className="grid gap-3 sm:grid-cols-5">
                   <div className={lab}><label htmlFor={`sku-${i}`} className="text-sm">SKU</label><input id={`sku-${i}`} className={campo} value={v.sku} onChange={(e) => setVar(i, { sku: e.target.value.toUpperCase() })} /></div>
                   <div className={lab}><label htmlFor={`custo-${i}`} className="text-sm">Custo (R$)</label><input id={`custo-${i}`} inputMode="decimal" className={campo} value={v.custo} onChange={(e) => setVar(i, { custo: e.target.value })} placeholder="45,90" /></div>
+                  <div className={lab}><label htmlFor={`preco-${i}`} className="text-sm">Preço na loja (R$)</label><input id={`preco-${i}`} inputMode="decimal" className={campo} value={v.preco} onChange={(e) => setVar(i, { preco: e.target.value })} placeholder="89,90" /></div>
                   <div className={lab}>
                     <label htmlFor={`est-${i}`} className="text-sm">{novo ? "Estoque inicial" : "Estoque atual"}</label>
                     {novo ? (

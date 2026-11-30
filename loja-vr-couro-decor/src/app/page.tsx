@@ -65,7 +65,7 @@ export default async function Inicio() {
                 Cintos, carteiras, bolsas, selaria e peças de couro e madeira para a casa.
               </p>
               <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--i": 2 } as React.CSSProperties}>
-                <Botao href="#produtos">Ver produtos</Botao>
+                <Botao href="/produtos">Ver produtos</Botao>
                 {whatsappHref && (
                   <a
                     href={whatsappHref}
@@ -112,7 +112,7 @@ export default async function Inicio() {
                 return (
                   <Link
                     key={c.slug}
-                    href="#produtos"
+                    href={`/produtos?categoria=${encodeURIComponent(c.slug)}`}
                     className={`group flex min-h-[132px] flex-col justify-between overflow-hidden rounded-[6px] p-5 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none ${tom} ${claro ? "text-fg" : "on-leather"} ${grande ? "col-span-2 min-h-[200px] md:row-span-2 md:min-h-[260px] md:p-8" : ""} ${esticar}`}
                   >
                     <IconeCategoria nome={c.icone} className={`${grande ? "size-14 md:size-20" : "size-9"} ${claro ? "text-price" : "text-accent"}`} />
@@ -132,6 +132,7 @@ export default async function Inicio() {
               <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
                 {produtos.map((p) => (
                   <li key={p.id}>
+                    <Link href={`/produtos/${p.slug}`} className="block">
                     <div className="aspect-square overflow-hidden rounded-[6px] border border-line bg-surface">
                       {p.capa ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -143,6 +144,7 @@ export default async function Inicio() {
                       )}
                     </div>
                     <p className="mt-3 font-semibold leading-snug">{p.titulo}</p>
+                    </Link>
                     {p.categoria && <p className="text-sm text-muted">{p.categoria}</p>}
                   </li>
                 ))}

@@ -16,13 +16,13 @@ import { FormularioProduto, type ProdutoForm } from "./formulario";
 const vazio: ProdutoForm = {
   id: null, titulo: "", descricaoTexto: "", categoria: "", material: "", pesoG: "", compMm: "", largMm: "", altMm: "",
   status: "rascunho", tipo: "estoque", prazo: "", minimo: "2", cuidados: "",
-  variacoes: [{ id: null, sku: "", atributos: {}, custo: "", estoque: "", gtin: "" }],
+  variacoes: [{ id: null, sku: "", atributos: {}, custo: "", preco: "", estoque: "", gtin: "" }],
 };
 
-export default async function PaginaProduto({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ salvo?: string; foto?: string }> }) {
+export default async function PaginaProduto({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ salvo?: string; foto?: string; semPreco?: string }> }) {
   await exigirEquipe();
   const { id } = await params;
-  const { salvo, foto } = await searchParams;
+  const { salvo, foto, semPreco } = await searchParams;
   const supabase = (await criarClienteServidor())!;
   const { data: categorias } = await supabase.from("categories").select("id,name").order("position").order("name");
 
@@ -42,6 +42,7 @@ export default async function PaginaProduto({ params, searchParams }: { params: 
   if (!p) notFound();
   const { data: vars } = await supabase.from("variants").select("*").eq("product_id", id).eq("active", true).order("position");
   const { data: saldos } = await supabase.from("inventory_items").select("variant_id,on_hand,reserved").in("variant_id", (vars ?? []).map((v) => v.id));
+  const { data: precos } = await supabase.from("channel_listings").select("variant_id,price_cents").eq("channel_id", "loja").in("variant_id", (vars ?? []).map((v) => v.id));
   const { data: fotos } = await supabase.from("product_images").select("*").eq("product_id", id).order("position").order("created_at");
 
   const inicial: ProdutoForm = {
@@ -49,7 +50,7 @@ export default async function PaginaProduto({ params, searchParams }: { params: 
     pesoG: p.weight_g?.toString() ?? "", compMm: p.length_mm?.toString() ?? "", largMm: p.width_mm?.toString() ?? "", altMm: p.height_mm?.toString() ?? "",
     status: p.status, tipo: p.fulfillment, prazo: p.lead_time_days?.toString() ?? "", minimo: String(p.low_stock_threshold), cuidados: p.care_notes ?? "",
     variacoes: (vars ?? []).map((v) => ({
-      id: v.id, sku: v.sku, atributos: (v.attributes ?? {}) as Record<string, string>, custo: v.cost_cents ? centavosParaCampo(v.cost_cents) : "", estoque: "", gtin: v.gtin ?? "",
+      id: v.id, sku: v.sku, atributos: (v.attributes ?? {}) as Record<string, string>, custo: v.cost_cents ? centavosParaCampo(v.cost_cents) : "", preco: (precos ?? []).find((x) => x.variant_id === v.id)?.price_cents != null ? centavosParaCampo((precos ?? []).find((x) => x.variant_id === v.id)!.price_cents) : "", estoque: "", gtin: v.gtin ?? "",
       saldo: (saldos ?? []).filter((s) => s.variant_id === v.id).reduce((n, s) => n + s.on_hand - s.reserved, 0),
     })),
   };
@@ -78,6 +79,7 @@ export default async function PaginaProduto({ params, searchParams }: { params: 
       </div>
       {salvo && mensagens[salvo] && <p role="status" className={aviso}>{mensagens[salvo]}</p>}
 
+      {semPreco && <p role="alert" className="rounded-[6px] border-2 border-danger px-4 py-3 font-medium text-danger">Produto salvo, mas há variação sem preço. Ela não aparece na loja até você preencher o preço.</p>}
       <FormularioProduto inicial={inicial} categorias={categorias ?? []} />
 
       <section className={`${caixa} grid gap-5`} aria-labelledby="s-fotos">

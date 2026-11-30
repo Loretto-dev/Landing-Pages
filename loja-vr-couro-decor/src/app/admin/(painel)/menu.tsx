@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 
 const itens = [
   { href: "/admin", nome: "Visão geral" },
+  { href: "/admin/pedidos", nome: "Pedidos" },
   { href: "/admin/produtos", nome: "Produtos" },
   { href: "/admin/categorias", nome: "Categorias" },
   { href: "/admin/estoque", nome: "Estoque" },
   { href: "/admin/importar", nome: "Importar" },
+  { href: "/admin/loja", nome: "Loja" },
 ];
 
 export function Menu() {

@@ -7,6 +7,7 @@ export type VariacaoImportada = {
   sku: string;
   atributos: Record<string, string>;
   custoCentavos: number;
+  precoCentavos: number | null;
   estoque: number;
   gtin: string | null;
   fotos: string[];
@@ -74,6 +75,10 @@ export function validarPlanilha(linhas: string[][], categoriasExistentes: string
     const custo = custoTxt === "" ? 0 : parseReais(custoTxt);
     if (custo === null) erros.push({ linha: n, mensagem: `Custo "${custoTxt}" inválido. Exemplo: 45,90.` });
 
+    const precoTxt = col(l, "preco");
+    const preco = precoTxt === "" ? null : parseReais(precoTxt);
+    if (precoTxt !== "" && preco === null) erros.push({ linha: n, mensagem: `Preço "${precoTxt}" inválido. Exemplo: 89,90.` });
+
     const estTxt = col(l, "estoque");
     const estoque = inteiro(estTxt);
     if (Number.isNaN(estoque)) erros.push({ linha: n, mensagem: `Estoque "${estTxt}" inválido. Use um número inteiro, sem sinal.` });
@@ -114,7 +119,7 @@ export function validarPlanilha(linhas: string[][], categoriasExistentes: string
       };
       produtos.set(chave, p);
     }
-    p.variacoes.push({ linha: n, sku, atributos, custoCentavos: custo ?? 0, estoque: estoque ?? 0, gtin: gtin || null, fotos });
+    p.variacoes.push({ linha: n, sku, atributos, custoCentavos: custo ?? 0, precoCentavos: preco, estoque: estoque ?? 0, gtin: gtin || null, fotos });
   });
 
   return { produtos: [...produtos.values()], erros, categoriasNovas: [...catNovas.values()], totalLinhas: dados.length };

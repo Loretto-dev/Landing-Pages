@@ -4,8 +4,17 @@ Next.js (App Router) + TypeScript + Tailwind + Supabase. Loja própria, painel e
 
 ## Estado atual
 
-**Fase 1 (base) pronta:** banco com migrations e RLS, estoque em livro-razão com baixa atômica, login do painel, identidade visual e página inicial.
-Próximas: 2 catálogo e estoque, 3 loja própria com Mercado Pago, 4 preço por canal, 5 Mercado Livre, 6 Shopee, 7 operação e relatórios.
+**Fases 1 a 3 prontas:** base e banco, catálogo e estoque, e a loja própria (vitrine, produto, carrinho, checkout, pedido, painel de pedidos e ajustes).
+Próximas: 4 preço por canal, 5 Mercado Livre, 6 Shopee, 7 operação e relatórios.
+
+## Loja própria (Fase 3)
+
+- Preço, frete e estoque são sempre recalculados no servidor; o carrinho guarda só variação e quantidade.
+- O pedido reserva o estoque na hora; o pagamento confirmado baixa a reserva. Pedido não pago expira (`expire_unpaid_orders`): agende essa função a cada 15 minutos (Supabase cron / pg_cron).
+- Pagamento em **simulação** enquanto não houver `MERCADOPAGO_ACCESS_TOKEN` ou enquanto o modo de teste estiver ligado em `/admin/loja`.
+- Webhook do Mercado Pago: configure `https://SEU-DOMINIO/api/webhooks/mercadopago` no painel deles e guarde a assinatura secreta em `MERCADOPAGO_WEBHOOK_SECRET`.
+- E-mails dos pedidos: `RESEND_API_KEY` e `EMAIL_FROM` (domínio verificado). Sem eles, nada é enviado.
+- Frete é um valor fixo configurável até conectarmos o Melhor Envio.
 
 ## Como rodar
 

@@ -13,4 +13,6 @@ for f in ../migrations/*.sql; do echo "aplicando $(basename "$f")"; psql -q -v O
 psql -q -v ON_ERROR_STOP=1 -f testes.sql
 psql -q -v ON_ERROR_STOP=1 -c "drop schema testes cascade"
 psql -q -v ON_ERROR_STOP=1 -f testes_catalogo.sql
+psql -q -v ON_ERROR_STOP=1 -c "drop schema testes cascade"
+psql -q -v ON_ERROR_STOP=1 -f testes_loja.sql
 bash concorrencia.sh

@@ -32,13 +32,13 @@ export function lerCsv(texto: string): string[][] {
 
 export const COLUNAS_MODELO = [
   "produto", "descricao", "categoria", "material", "peso_g", "comprimento_mm", "largura_mm", "altura_mm",
-  "sku", "cor", "tamanho", "acabamento", "medida", "custo", "estoque", "gtin", "fotos_urls",
+  "sku", "cor", "tamanho", "acabamento", "medida", "custo", "preco", "estoque", "gtin", "fotos_urls",
 ] as const;
 
 export function modeloCsv(): string {
   const exemplo = [
-    ["Cinto Rústico", "Cinto de couro legítimo, fivela de metal.", "Cintos", "Couro", "300", "1100", "40", "5", "CINT-RUS-CAR-M", "Caramelo", "M", "", "", "45,90", "10", "", ""],
-    ["Cinto Rústico", "", "", "", "", "", "", "", "CINT-RUS-CAR-G", "Caramelo", "G", "", "", "47,90", "6", "", ""],
+    ["Cinto Rústico", "Cinto de couro legítimo, fivela de metal.", "Cintos", "Couro", "300", "1100", "40", "5", "CINT-RUS-CAR-M", "Caramelo", "M", "", "", "45,90", "89,90", "10", "", ""],
+    ["Cinto Rústico", "", "", "", "", "", "", "", "CINT-RUS-CAR-G", "Caramelo", "G", "", "", "47,90", "92,90", "6", "", ""],
   ];
   return "﻿" + [COLUNAS_MODELO.join(";"), ...exemplo.map((l) => l.join(";"))].join("\r\n") + "\r\n";
 }

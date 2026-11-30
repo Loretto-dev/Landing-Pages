@@ -79,6 +79,7 @@ export async function importarPlanilha(texto: string): Promise<ResultadoImport> 
       const linha = (vs ?? []).find((x) => x.sku === v.sku);
       if (!linha) continue;
       nVar++;
+      if (v.precoCentavos != null) await supabase.from("channel_listings").upsert({ variant_id: linha.id, channel_id: "loja", price_cents: v.precoCentavos }, { onConflict: "variant_id,channel_id" });
       if (v.estoque > 0) await admin.rpc("apply_stock_movement", { p_variant: linha.id, p_location: local.id, p_kind: "entrada", p_qty: v.estoque, p_reason: "Importação de planilha", p_user: equipe.userId, p_key: `import:${linha.id}` });
     }
     const urls = [...new Set(p.variacoes.flatMap((v) => v.fotos))];

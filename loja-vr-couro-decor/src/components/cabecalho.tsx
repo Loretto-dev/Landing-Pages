@@ -5,10 +5,11 @@ import { Container } from "./ui";
 import { NOME, whatsappHref } from "@/lib/site";
 
 const links = [
-  { href: "/#produtos", rotulo: "Produtos" },
+  { href: "/produtos", rotulo: "Produtos" },
   { href: "/#categorias", rotulo: "Categorias" },
   { href: "/#cuidados", rotulo: "Cuidados com o couro" },
   { href: "/#atendimento", rotulo: "Atendimento" },
+  { href: "/carrinho", rotulo: "Carrinho" },
 ];
 
 export function Cabecalho() {
