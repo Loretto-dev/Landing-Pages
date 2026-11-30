@@ -3,8 +3,9 @@
 
 const clean = (v: string | undefined) => (v ?? "").trim();
 
-export const NOME = "VR Couro e Decor";
-export const SLOGAN = "Artigos de couro e decorações rústicas";
+// Marca da loja. Para um novo cliente (copia white-label) basta trocar no ambiente e em public/marca/.
+export const NOME = clean(process.env.NEXT_PUBLIC_BRAND_NAME) || "VR Couro e Decor";
+export const SLOGAN = clean(process.env.NEXT_PUBLIC_BRAND_SLOGAN) || "Artigos de couro e decorações rústicas";
 
 export const site = {
   url: clean(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000",
