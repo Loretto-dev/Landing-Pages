@@ -22,10 +22,7 @@ Sem Supabase configurado a página inicial funciona (mostra o catálogo vazio) e
 
 1. Crie um projeto no Supabase e copie a URL e a chave publicável para o arquivo de configuração local. A chave secreta (`SUPABASE_SECRET_KEY`) só vai no servidor.
 2. Aplique `supabase/migrations/*.sql` (pelo CLI `supabase db push` ou colando no editor SQL).
-3. Crie o primeiro usuário em Authentication > Users e libere como dono:
-   ```sql
-   insert into public.staff (user_id, role) values ('<id do usuario>', 'dono');
-   ```
+3. Crie o primeiro usuário em Authentication > Users e rode `supabase/seed/liberar-dono.sql` no editor SQL (troque o e-mail dentro dele).
 4. Entre em `/admin/login`.
 
 ## Testes
