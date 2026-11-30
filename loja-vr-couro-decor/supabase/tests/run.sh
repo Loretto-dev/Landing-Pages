@@ -11,4 +11,6 @@ export PGDATABASE="$DB"
 psql -q -v ON_ERROR_STOP=1 -f stub_supabase.sql
 for f in ../migrations/*.sql; do echo "aplicando $(basename "$f")"; psql -q -v ON_ERROR_STOP=1 -f "$f"; done
 psql -q -v ON_ERROR_STOP=1 -f testes.sql
+psql -q -v ON_ERROR_STOP=1 -c "drop schema testes cascade"
+psql -q -v ON_ERROR_STOP=1 -f testes_catalogo.sql
 bash concorrencia.sh

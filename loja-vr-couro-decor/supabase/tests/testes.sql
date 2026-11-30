@@ -111,7 +111,7 @@ select case when passou then 'OK    ' else 'FALHOU' end || ' ' || nome as result
 select count(*) filter (where not passou) as falhas, count(*) as total from testes._r \gset
 \if :falhas
 \echo :falhas falhas de :total
-\q 1
+do $$ begin raise exception 'Testes falharam'; end $$;
 \else
 \echo Todos os :total testes passaram
 \endif
