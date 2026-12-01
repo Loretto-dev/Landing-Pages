@@ -4,8 +4,8 @@ Next.js (App Router) + TypeScript + Tailwind + Supabase. Loja própria, painel e
 
 ## Estado atual
 
-**Fases 1 a 3 prontas:** base e banco, catálogo e estoque, e a loja própria (vitrine, produto, carrinho, checkout, pedido, painel de pedidos e ajustes).
-Próximas: 4 preço por canal, 5 Mercado Livre, 6 Shopee, 7 operação e relatórios.
+**Fases 1 a 4 prontas:** base e banco, catálogo e estoque, loja própria e preço por canal (calculadora de margem em `/admin/precos`, só o dono).
+Próximas: 5 Mercado Livre, 6 Shopee, 7 operação e relatórios.
 
 ## Loja própria (Fase 3)
 
