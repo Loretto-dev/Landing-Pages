@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { Plus, Trash } from "@phosphor-icons/react";
 import { BotaoAcao } from "@/components/ui";
 import { campo, caixa, erroCaixa } from "@/components/campos";
@@ -21,6 +21,21 @@ export function FormularioProduto({ inicial, categorias }: { inicial: ProdutoFor
   const [f, setF] = useState(inicial);
   const [opcoes, setOpcoes] = useState<Opcao[]>([{ nome: "Cor", valores: "" }, { nome: "Tamanho", valores: "" }]);
   const [aviso, setAviso] = useState("");
+  const [erroLocal, setErroLocal] = useState("");
+  const caixaErro = useRef<HTMLParagraphElement>(null);
+  const erro = erroLocal || estado.erro || "";
+  useEffect(() => { if (erro) caixaErro.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, [erro, estado]);
+  function conferir(e: React.FormEvent<HTMLFormElement>) {
+    let msg = "";
+    if (f.titulo.trim().length < 3) msg = "Preencha o Nome do produto (pelo menos 3 letras), lá no topo da página.";
+    else if (f.variacoes.length === 0) msg = "Clique em \"Produto simples\" ou gere as variações antes de criar.";
+    else {
+      const ruim = f.variacoes.find((v) => !/^[A-Z0-9][A-Z0-9._-]{1,63}$/.test(v.sku.trim().toUpperCase()));
+      if (ruim) msg = `O SKU "${ruim.sku}" não vale. Use pelo menos 2 caracteres, por exemplo CINTO-01.`;
+    }
+    setErroLocal(msg);
+    if (msg) e.preventDefault();
+  }
   const novo = !inicial.id;
   const set = <K extends keyof ProdutoForm>(k: K, v: ProdutoForm[K]) => setF((x) => ({ ...x, [k]: v }));
   const setVar = (i: number, patch: Partial<VariacaoForm>) => setF((x) => ({ ...x, variacoes: x.variacoes.map((v, j) => (j === i ? { ...v, ...patch } : v)) }));
@@ -47,7 +62,7 @@ export function FormularioProduto({ inicial, categorias }: { inicial: ProdutoFor
   const lab = "grid gap-2";
 
   return (
-    <form action={acao} className="grid gap-6" noValidate>
+    <form action={acao} onSubmit={conferir} className="grid gap-6" noValidate>
       <input type="hidden" name="payload" value={payload} />
 
       <section className={`${caixa} grid gap-5`} aria-labelledby="s-dados">
@@ -173,7 +188,7 @@ export function FormularioProduto({ inicial, categorias }: { inicial: ProdutoFor
         </ul>
       </section>
 
-      {estado.erro && <p role="alert" className={erroCaixa}>{estado.erro}</p>}
+      {erro && <p ref={caixaErro} role="alert" className={erroCaixa}>{erro}</p>}
       <div className="flex flex-wrap gap-3">
         <BotaoAcao type="submit" disabled={enviando}>{enviando ? "Salvando..." : novo ? "Criar produto" : "Salvar alterações"}</BotaoAcao>
       </div>
