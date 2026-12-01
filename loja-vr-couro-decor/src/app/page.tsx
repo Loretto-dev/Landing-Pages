@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MarcaEtiqueta } from "@/components/marca";
 import Link from "next/link";
 import {
   Drop,
@@ -41,7 +41,7 @@ export default async function Inicio() {
     name: NOME,
     slogan: SLOGAN,
     url: site.url,
-    logo: `${site.url}/marca/selo-900.webp`,
+    logo: `${site.url}/marca/vr-etiqueta.png`,
     image: `${site.url}/og.png`,
     ...(site.email && { email: site.email }),
     ...(site.whatsapp && { telephone: `+55${site.whatsapp.replace(/^55/, "")}` }),
@@ -59,10 +59,10 @@ export default async function Inicio() {
           <Container className="grid items-center gap-10 py-10 md:py-14 lg:min-h-[640px] lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             <div>
               <h1 className="rise font-display text-[2.4rem] leading-[1.08] font-semibold tracking-normal text-balance sm:text-5xl lg:text-[3.6rem]" style={{ "--i": 0 } as React.CSSProperties}>
-                Artigos de couro e decorações rústicas
+                Couro legítimo, feito à mão
               </h1>
               <p className="rise mt-6 max-w-[46ch] text-lg text-muted" style={{ "--i": 1 } as React.CSSProperties}>
-                Cintos, carteiras, bolsas, selaria e peças de couro e madeira para a casa.
+                Peças criadas por artesãos brasileiros, uma a uma: cintos, carteiras, bolsas, selaria e objetos para a casa.
               </p>
               <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--i": 2 } as React.CSSProperties}>
                 <Botao href="/produtos">Ver produtos</Botao>
@@ -80,16 +80,8 @@ export default async function Inicio() {
             </div>
 
             <div className="rise relative mx-auto w-full max-w-[520px] lg:max-w-none" style={{ "--i": 2 } as React.CSSProperties}>
-              <div className="leather stitch rounded-[6px] px-8 py-10 shadow-[0_30px_60px_-30px_rgb(43_24_16/0.6)] sm:px-12">
-                <Image
-                  src="/marca/selo-900.webp"
-                  alt={`Selo da ${NOME}: cabeça de boi, monograma VR e a frase ${SLOGAN}`}
-                  width={900}
-                  height={1007}
-                  priority
-                  sizes="(min-width: 1024px) 460px, 90vw"
-                  className="mx-auto h-auto w-full max-w-[420px]"
-                />
+              <div className="leather rounded-[6px] px-8 py-10 shadow-[0_30px_60px_-30px_rgb(43_24_16/0.6)] sm:px-12">
+                <MarcaEtiqueta titulo={`${NOME}: ${SLOGAN}`} className="mx-auto h-auto w-full max-w-[420px] text-on-leather" />
               </div>
             </div>
           </Container>
@@ -116,7 +108,7 @@ export default async function Inicio() {
                     className={`group flex min-h-[132px] flex-col justify-between overflow-hidden rounded-[6px] p-5 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none ${tom} ${claro ? "text-fg" : "on-leather"} ${grande ? "col-span-2 min-h-[200px] md:row-span-2 md:min-h-[260px] md:p-8" : ""} ${esticar}`}
                   >
                     <IconeCategoria nome={c.icone} className={`${grande ? "size-14 md:size-20" : "size-9"} ${claro ? "text-price" : "text-accent"}`} />
-                    <span className={`font-display font-semibold ${grande ? "text-2xl md:text-3xl" : "text-lg"}`}>{c.nome}</span>
+                    <span className={`font-display font-semibold ${grande ? "text-2xl md:text-3xl" : "text-xl"}`}>{c.nome}</span>
                   </Link>
                 );
               })}
@@ -139,7 +131,7 @@ export default async function Inicio() {
                         <img src={p.capa} alt={p.altCapa} loading="lazy" decoding="async" className="size-full object-cover" />
                       ) : (
                         <div className="leather grid size-full place-items-center">
-                          <Image src="/marca/selo-160.webp" alt="" width={72} height={80} className="opacity-90" />
+                          <MarcaEtiqueta titulo="" className="w-3/5 max-w-[160px] text-on-leather opacity-80" />
                         </div>
                       )}
                     </div>
@@ -152,7 +144,7 @@ export default async function Inicio() {
             ) : (
               <div className="leather stitch mt-8 rounded-[6px] px-6 py-12 sm:px-12 md:py-16">
                 <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-                  <Image src="/marca/selo-160.webp" alt="" width={72} height={80} />
+                  <MarcaEtiqueta titulo="" className="w-[140px] text-on-leather" />
                   <p className="font-display mt-5 text-2xl font-semibold text-balance md:text-3xl">O catálogo está sendo montado</p>
                   <p className="mt-3 text-on-leather-muted">As primeiras peças aparecem aqui assim que forem cadastradas. Quer ver o que já existe? Chame no WhatsApp.</p>
                   {whatsappHref && (

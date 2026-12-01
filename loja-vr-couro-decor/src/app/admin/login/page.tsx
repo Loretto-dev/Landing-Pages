@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { MarcaHorizontal } from "@/components/marca";
 import { redirect } from "next/navigation";
 import { supabaseConfigurado, criarClienteServidor } from "@/lib/supabase/server";
 import { NOME } from "@/lib/site";
@@ -19,10 +19,9 @@ export default async function Entrada({ searchParams }: { searchParams: Promise<
     <main className="grid min-h-[100dvh] place-items-center px-4 py-10">
       <div className="w-full max-w-[420px]">
         <div className="mb-8 flex items-center gap-4">
-          <Image src="/marca/selo-160.webp" alt="" width={56} height={63} priority />
           <div>
-            <p className="font-display text-xl font-semibold">{NOME}</p>
-            <h1 className="text-muted">Painel de gestão</h1>
+            <MarcaHorizontal titulo={NOME} className="h-12 w-auto text-fg" />
+            <h1 className="mt-3 text-muted">Painel de gestão</h1>
           </div>
         </div>
         <div className="rounded-[6px] border border-line bg-surface p-6 sm:p-8">

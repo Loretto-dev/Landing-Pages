@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { List, WhatsappLogo, X } from "@phosphor-icons/react/dist/ssr";
 import { Container } from "./ui";
+import { MarcaHorizontal } from "./marca";
 import { NOME, whatsappHref } from "@/lib/site";
 
 const links = [
@@ -17,8 +17,7 @@ export function Cabecalho() {
     <header className="border-b border-line bg-bg/95">
       <Container className="flex h-[68px] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3" aria-label={`${NOME}, página inicial`}>
-          <Image src="/marca/selo-160.webp" alt="" width={44} height={49} priority className="h-[49px] w-[44px]" />
-          <span className="font-display text-lg leading-none font-semibold tracking-wide whitespace-nowrap">{NOME}</span>
+          <MarcaHorizontal titulo={NOME} className="h-12 w-auto text-fg" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">

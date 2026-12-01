@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${NOME} | ${SLOGAN}`, template: `%s | ${NOME}` },
   description:
-    "Cintos, carteiras, bolsas, selaria e decoração rústica em couro e madeira. Veja as peças e fale com a VR Couro e Decor.",
+    "Peças em couro legítimo, feitas à mão por artesãos brasileiros: cintos, carteiras, bolsas e decoração. Conheça a VR Couro e Decor.",
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: NOME,
     title: `${NOME} | ${SLOGAN}`,
-    description: "Artigos de couro e decorações rústicas.",
+    description: "Couro legítimo, feito à mão por artesãos brasileiros.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: `${NOME}, ${SLOGAN}` }],
   },
   alternates: { canonical: "/" },
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5ede0" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c100a" },
+    { media: "(prefers-color-scheme: light)", color: "#f2ece1" },
+    { media: "(prefers-color-scheme: dark)", color: "#14100c" },
   ],
   width: "device-width",
   initialScale: 1,

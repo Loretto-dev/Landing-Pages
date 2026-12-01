@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Container } from "./ui";
+import { MarcaEtiqueta } from "./marca";
 import { NOME, SLOGAN, site } from "@/lib/site";
 
 export function Rodape() {
@@ -9,11 +9,8 @@ export function Rodape() {
       <Container className="py-12 md:py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="flex items-center gap-5">
-            <Image src="/marca/selo-160.webp" alt="" width={72} height={80} className="h-20 w-[72px]" />
-            <div>
-              <p className="font-display text-xl font-semibold tracking-wide">{NOME}</p>
-              <p className="mt-1 text-[0.95rem] text-on-leather-muted">{SLOGAN}</p>
-            </div>
+            <MarcaEtiqueta titulo={NOME} className="h-24 w-auto text-on-leather" />
+            <p className="max-w-[22ch] text-[0.95rem] text-on-leather-muted">{SLOGAN}</p>
           </div>
           <dl className="grid gap-1 text-[0.95rem] text-on-leather-muted md:text-right">
             {site.cidadeUf && (
