@@ -20,7 +20,7 @@ Próximas: 6 Shopee, 7 operação e relatórios.
 
 - Tudo em simulação até existirem `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `CHANNEL_TOKEN_ENCRYPTION_KEY`. Conexão (OAuth) só pelo dono em `/admin/canais`; os tokens ficam criptografados (AES-GCM) no banco.
 - Webhook: `https://SEU-DOMINIO/api/webhooks/mercadolivre`. Ele só registra o aviso e entra na fila; o pedido é buscado na API do Mercado Livre (o corpo do aviso nunca é confiado).
-- Fila: `/api/cron/sync` (protegida por `CRON_SECRET`) roda a cada 15 min pelo `vercel.json` (o plano gratuito da Vercel só permite 1 vez por dia; use outro agendador se precisar de mais). Ela também libera reservas de pedidos não pagos.
+- Fila: `/api/cron/sync` (protegida por `CRON_SECRET`) roda 1 vez por dia (09:00 UTC) pelo `vercel.json`, porque o plano gratuito da Vercel não aceita mais que isso. Para rodar a cada 15 minutos use o plano Pro ou um agendador externo que chame a rota com o `CRON_SECRET`. Ela também libera reservas de pedidos não pagos.
 - Mudou o estoque ou o preço de um anúncio publicado: o banco enfileira o envio sozinho. Pedido do marketplace baixa o estoque uma única vez; cancelamento devolve.
 
 ## Como rodar
