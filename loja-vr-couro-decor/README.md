@@ -4,8 +4,8 @@ Next.js (App Router) + TypeScript + Tailwind + Supabase. Loja própria, painel e
 
 ## Estado atual
 
-**Fases 1 a 4 prontas:** base e banco, catálogo e estoque, loja própria e preço por canal (calculadora de margem em `/admin/precos`, só o dono).
-Próximas: 5 Mercado Livre, 6 Shopee, 7 operação e relatórios.
+**Fases 1 a 5 prontas (a 5 sem teste na API real):** base e banco, catálogo e estoque, loja própria, preço por canal e Mercado Livre (`/admin/canais`).
+Próximas: 6 Shopee, 7 operação e relatórios.
 
 ## Loja própria (Fase 3)
 
@@ -15,6 +15,13 @@ Próximas: 5 Mercado Livre, 6 Shopee, 7 operação e relatórios.
 - Webhook do Mercado Pago: configure `https://SEU-DOMINIO/api/webhooks/mercadopago` no painel deles e guarde a assinatura secreta em `MERCADOPAGO_WEBHOOK_SECRET`.
 - E-mails dos pedidos: `RESEND_API_KEY` e `EMAIL_FROM` (domínio verificado). Sem eles, nada é enviado.
 - Frete é um valor fixo configurável até conectarmos o Melhor Envio.
+
+## Mercado Livre (Fase 5)
+
+- Tudo em simulação até existirem `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `CHANNEL_TOKEN_ENCRYPTION_KEY`. Conexão (OAuth) só pelo dono em `/admin/canais`; os tokens ficam criptografados (AES-GCM) no banco.
+- Webhook: `https://SEU-DOMINIO/api/webhooks/mercadolivre`. Ele só registra o aviso e entra na fila; o pedido é buscado na API do Mercado Livre (o corpo do aviso nunca é confiado).
+- Fila: `/api/cron/sync` (protegida por `CRON_SECRET`) roda a cada 15 min pelo `vercel.json` (o plano gratuito da Vercel só permite 1 vez por dia; use outro agendador se precisar de mais). Ela também libera reservas de pedidos não pagos.
+- Mudou o estoque ou o preço de um anúncio publicado: o banco enfileira o envio sozinho. Pedido do marketplace baixa o estoque uma única vez; cancelamento devolve.
 
 ## Como rodar
 

@@ -10,6 +10,7 @@ const itens = [
   { href: "/admin/categorias", nome: "Categorias" },
   { href: "/admin/estoque", nome: "Estoque" },
   { href: "/admin/precos", nome: "Preços" },
+  { href: "/admin/canais", nome: "Canais" },
   { href: "/admin/importar", nome: "Importar" },
   { href: "/admin/loja", nome: "Loja" },
 ];

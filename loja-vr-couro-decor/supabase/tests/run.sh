@@ -15,4 +15,6 @@ psql -q -v ON_ERROR_STOP=1 -c "drop schema testes cascade"
 psql -q -v ON_ERROR_STOP=1 -f testes_catalogo.sql
 psql -q -v ON_ERROR_STOP=1 -c "drop schema testes cascade"
 psql -q -v ON_ERROR_STOP=1 -f testes_loja.sql
+psql -q -v ON_ERROR_STOP=1 -c "drop schema testes cascade"
+psql -q -v ON_ERROR_STOP=1 -f testes_canais.sql
 bash concorrencia.sh
