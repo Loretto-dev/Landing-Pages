@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { MarcaHorizontal } from "@/components/marca";
 import { SignOut } from "@phosphor-icons/react/dist/ssr";
 import { sair } from "../login/acoes";
 import { exigirEquipe } from "@/lib/admin-auth";
@@ -16,8 +16,7 @@ export default async function LayoutPainel({ children }: { children: React.React
       <header className="leather on-leather">
         <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <Image src="/marca/selo-160.webp" alt="" width={36} height={40} />
-            <span className="font-display font-semibold tracking-wide">{NOME}</span>
+            <MarcaHorizontal titulo={NOME} className="h-9 w-auto text-on-leather" />
           </div>
           <form action={sair} className="flex items-center gap-3">
             <span className="hidden truncate text-sm text-on-leather-muted sm:block">{equipe.email}</span>

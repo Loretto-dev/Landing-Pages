@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MarcaEtiqueta } from "./marca";
 import Link from "next/link";
 import { formatarReais } from "@/lib/dinheiro";
 import type { ProdutoLoja } from "@/lib/loja/vitrine";
@@ -21,7 +21,7 @@ export function CartaoProduto({ p }: { p: ProdutoLoja }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.capa.url} alt={p.capa.alt} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" />
           ) : (
-            <div className="leather grid size-full place-items-center"><Image src="/marca/selo-160.webp" alt="" width={72} height={80} /></div>
+            <div className="leather grid size-full place-items-center"><MarcaEtiqueta className="w-3/5 max-w-[160px] text-on-leather opacity-80" titulo="" /></div>
           )}
         </div>
         <p className="mt-3 font-semibold leading-snug underline-offset-2 group-hover:underline">{p.titulo}</p>
